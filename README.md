@@ -1,4 +1,4 @@
-# Сайт Lucy — https://kiyo-co.github.io
+# Сайт Lucy — https://kiyo-co.com
 
 Публичный сайт голосового помощника Lucy от Kiyo Co.
 
