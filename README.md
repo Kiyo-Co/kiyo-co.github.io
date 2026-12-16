@@ -1,4 +1,4 @@
-# Сайт Lucy — https://kiyo-co.com
+# Сайт Kiyo Co. — https://kiyo-co.com (Lucy — /lucy/, корень пока перекидывает на /lucy/)
 
 Публичный сайт голосового помощника Lucy от Kiyo Co.
 
