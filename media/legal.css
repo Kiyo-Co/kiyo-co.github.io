@@ -1,0 +1,74 @@
+/* Общий стиль страниц с документами (политика, условия) — тот же, что на /lucy/ */
+:root {
+  color-scheme: dark;
+  --bg: #000; --line: #2a2a2e; --text: #f5f5f7; --soft: #c7c7cc; --muted: #86868b; --dim: #7f7f85; --link: #2997ff;
+  --grad: linear-gradient(90deg, #4fa8ff, #8b6cff 50%, #ff6fb5);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); overflow-wrap: break-word;
+  font-family: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  font-size: 1.0625rem; line-height: 1.5; font-optical-sizing: auto; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* верхняя полоса */
+nav {
+  position: sticky; top: 0; z-index: 10; height: 52px;
+  display: flex; align-items: center; padding: 0 max(16px, calc((100% - 1000px) / 2));
+  background: rgba(0,0,0,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+nav::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,.45), transparent); }
+nav .home { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; letter-spacing: -.01em; }
+nav .home:hover { text-decoration: none; }
+nav img { width: 22px; height: 22px; display: block; }
+nav .links { margin-left: auto; display: flex; gap: 1.5rem; font-size: .8125rem; letter-spacing: .01em; }
+nav .links a { color: #d2d2d7; }
+nav .links a:hover { color: #fff; text-decoration: none; }
+nav .links a[aria-current] { color: var(--muted); }
+
+.wrap { max-width: 1000px; margin: 0 auto; padding-inline: 16px; }
+
+/* заголовок */
+.head { position: relative; padding-block: 6rem 4.5rem; text-align: center; }
+.head::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 26rem; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(139,108,255,.22), rgba(79,168,255,.07) 60%, transparent); }
+h1, h2 { margin: 0; font-weight: 700; }
+h1 { font-size: clamp(1.75rem, 8.2vw, 4.5rem); letter-spacing: -.035em; line-height: 1.08; }
+.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+.date { margin-top: 20px; font-size: .9375rem; color: var(--muted); }
+.lead { max-width: 760px; margin: 24px auto 0; font-size: clamp(1.0625rem, 2vw, 1.3125rem); line-height: 1.45; font-weight: 500; letter-spacing: -.01em; color: var(--soft); }
+
+/* пункты: слева название, справа текст */
+.card { display: grid; grid-template-columns: 280px minmax(0, 1fr); column-gap: 48px; padding: 2rem 0; border-top: 1px solid var(--line); }
+.card > h2 { grid-column: 1; grid-row: 1 / span 30; font-size: 1.3125rem; line-height: 1.25; letter-spacing: -.02em; }
+.card > :not(h2) { grid-column: 2; }
+.card p { margin: 0; color: var(--soft); }
+.card > :not(h2) + :not(h2) { margin-top: 12px; }
+.card ul { margin: 0; padding-left: 1.25rem; color: var(--soft); }
+.card li { margin: 6px 0; }
+.card li::marker { color: var(--dim); }
+.card ul.abc { list-style: none; padding-left: 0; }
+.card ul.abc li { padding-left: 2em; text-indent: -2em; }
+.card ul.abc .n { display: inline-block; width: 2em; text-indent: 0; color: var(--muted); }
+@media (max-width: 760px) {
+  .head { padding-block: 4rem 3rem; }
+  .card { display: block; padding: 1.5rem 0; }
+  .card > h2 { margin-bottom: 8px; }
+}
+.doc { padding-bottom: 5rem; scroll-margin-top: 52px; }
+.js .doc[hidden] { display: none; }
+
+footer { border-top: 1px solid var(--line); padding: 1.5rem max(16px, calc((100% - 1000px) / 2)); font-size: .75rem; letter-spacing: .01em; color: var(--dim);
+  display: flex; flex-wrap: wrap; gap: 8px 24px; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--text); text-decoration: none; }
+footer [hidden] { display: none; }
+
+:focus-visible { outline: 2px solid #5ac8fa; outline-offset: 3px; border-radius: 6px; }
+@media (prefers-reduced-transparency: reduce) { nav { background: #000; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@media (prefers-contrast: more) { nav { background: #000; border-bottom: 1px solid #fff; } nav::after { display: none; } .card p, .card ul, .lead { color: #fff; } }
+@media print { :root { --bg: #fff; --text: #000; --soft: #000; --muted: #444; } nav, footer { display: none; } .grad { color: #000; background: none; } }
