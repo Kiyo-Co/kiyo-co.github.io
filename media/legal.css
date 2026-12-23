@@ -67,6 +67,12 @@ footer { border-top: 1px solid var(--line); padding: 1.5rem max(16px, calc((100%
 footer a { color: var(--muted); }
 footer a:hover { color: var(--text); text-decoration: none; }
 footer [hidden] { display: none; }
+footer .social { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+footer .si { display: grid; place-items: center; width: 20px; height: 20px; transition: color .2s; }
+footer .si svg { width: 17px; height: 17px; display: block; }
+footer .more { white-space: nowrap; }
+@media (max-width: 700px) { footer .social { margin-left: 0; width: 100%; padding-top: 6px; } }
+footer .si, footer .more { text-decoration: none; }
 
 :focus-visible { outline: 2px solid #5ac8fa; outline-offset: 3px; border-radius: 6px; }
 @media (prefers-reduced-transparency: reduce) { nav { background: #000; backdrop-filter: none; -webkit-backdrop-filter: none; } }
