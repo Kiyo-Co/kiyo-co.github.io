@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://kiyo-co.com/links/">
 <link rel="alternate" hreflang="ru" href="https://kiyo-co.com/links/">
 <link rel="alternate" hreflang="en" href="https://kiyo-co.com/links/en/">
-<script>try{var c=localStorage.getItem("links-lang");if(c?c==="en":!/^(ru|uk|be|kk|hy)/i.test(navigator.language||""))location.replace("/links/en/")}catch(e){}</script>
+<script>try{var c=localStorage.getItem("links-lang");if(document.referrer.indexOf(location.origin)!==0&&(c?c==="en":!/^(ru|uk|be|kk|hy)/i.test(navigator.language||"")))location.replace("/links/en/")}catch(e){}</script>
 <style>
   :root {
     --bg: #000; --tile: #101012; --tile2: #19191c; --line: #2a2a2e;
