@@ -31,21 +31,24 @@ h1, h2, h3 { font-weight: 700; text-wrap: balance; }
 .top { position: sticky; top: 0; z-index: 20; height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 max(20px, calc((100% - 1320px) / 2)); }
 /* Как в Telegram: текст под шапкой размывается и тает, линии нет. На время смены темы шапка плавно становится сплошной
    (.eclipse): размытие в этот миг пропадает в Firefox и мерцает на телефонах. */
-.top::before, .top::after { content: ""; position: absolute; inset: 0 0 auto; height: 68px; z-index: -1; pointer-events: none; }
-.top::before { background: linear-gradient(rgb(var(--glass) / calc(1 - var(--see) * .47)), rgb(var(--glass) / calc(1 - var(--see))) 42px, rgb(var(--glass) / calc(.52 - var(--see) * .52)) 58px, transparent);
-  backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur)); -webkit-mask-image: linear-gradient(#000 42px, transparent 60px); mask-image: linear-gradient(#000 42px, transparent 60px); }
-.top::after { background: linear-gradient(var(--bg) 60px, transparent); opacity: 0; transition: opacity .3s; }
-.eclipse .top::after, .tide .top::after { opacity: 1; } .tide .top::before { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.top { --fog: 84px; }
+.top::before, .top::after, .fog { content: ""; position: absolute; inset: 0 0 auto; height: var(--fog); z-index: -1; pointer-events: none; }
+/* Три слоя размытия, каждый следующий слабее и ниже: границы не видно. */
+.fog { --b: calc(var(--blur) / 4); backdrop-filter: blur(var(--b)); -webkit-backdrop-filter: blur(var(--b)); -webkit-mask-image: linear-gradient(#000 var(--m), transparent var(--n)); mask-image: linear-gradient(#000 var(--m), transparent var(--n)); --m: 52%; --n: 76%; }
+.fog + .fog { --b: calc(var(--blur) / 2); --m: 34%; --n: 62%; } .fog + .fog + .fog { --b: var(--blur); --m: 14%; --n: 50%; }
+.top::before { --a: calc(1 - var(--see)); background: linear-gradient(rgb(var(--glass) / calc(1 - var(--see) * .47)), rgb(var(--glass) / var(--a)) 46%, rgb(var(--glass) / calc(var(--a) * .74)) 64%, rgb(var(--glass) / calc(var(--a) * .34)) 82%, rgb(var(--glass) / calc(var(--a) * .1)) 93%, transparent); }
+.top::after { background: linear-gradient(var(--bg) 76%, transparent); opacity: 0; transition: opacity .3s; }
+.eclipse .top::after, .tide .top::after { opacity: 1; } .tide .fog { display: none; }
 .top .home { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; letter-spacing: -.01em; }
 .top .home:hover { text-decoration: none; }
 .top .home img { width: 24px; height: 24px; display: block; }
 .top .home span { color: var(--muted); font-weight: 400; }
 .top .right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-.find { display: flex; align-items: center; gap: 10px; width: 260px; height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--raise); color: var(--muted); font-size: .9375rem; transition: background .2s; }
+.find { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 10px; color: var(--text); font-size: .9375rem; font-weight: 500; transition: background .2s; }
 .find:hover { background: var(--hover); }
 .find svg { width: 16px; height: 16px; flex: none; display: block; }
 .find span { white-space: nowrap; }
-.find kbd { margin-left: auto; font: inherit; font-size: .75rem; white-space: nowrap; }
+.find kbd { font: inherit; font-size: .75rem; color: var(--muted); white-space: nowrap; }
 .lang { display: inline-flex; align-items: center; justify-content: center; height: 38px; min-width: 44px; padding: 0 10px; border-radius: 10px; color: var(--text); font-size: .9375rem; font-weight: 500; transition: background .2s; }
 .lang:hover { background: var(--hover); text-decoration: none; }
 
@@ -219,6 +222,8 @@ h2 .pen { top: calc(100% - 1px); }
 @media (max-width: 1180px) { .cols { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; } .toc { display: none; } .side { width: 200px; } .bare .cols { grid-template-columns: 0 minmax(0, 1fr); } }
 @media (max-width: 860px) {
   .cols { display: block; }
+  .top { --fog: 68px; } /* ниже прилипает меню страницы, поэтому слои плотнее */
+  .fog { --m: 66%; --n: 92%; } .fog + .fog { --m: 50%; --n: 82%; } .fog + .fog + .fog { --m: 36%; --n: 72%; } .top::after { background: linear-gradient(var(--bg) 92%, transparent); }
   .side { display: none; }
   .menu { display: block; position: sticky; top: 68px; z-index: 10; margin: 20px 0 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
   html { scroll-padding-top: 132px; }
