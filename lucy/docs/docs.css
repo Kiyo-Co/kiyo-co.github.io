@@ -2,14 +2,14 @@
 :root, .tide {
   color-scheme: dark;
   --bg: #000; --raise: #0e0e10; --hover: #18181b; --line: #2a2a2e; --text: #f5f5f7; --soft: #c7c7cc; --muted: #8e8e93; --link: #4da3ff;
-  --mark: rgba(77,163,255,.28); --glass: rgba(0,0,0,.72); --on: #5fd38a;
+  --mark: rgba(77,163,255,.28); --on: #5fd38a;
   --grad: linear-gradient(90deg, #4fa8ff, #8b6cff 50%, #ff6fb5);
   --ease: cubic-bezier(.2,.7,.2,1);
 }
 :root[data-theme="light"], .tide[data-theme="light"] {
   color-scheme: light;
   --bg: #fff; --raise: #f5f5f7; --hover: #ececef; --line: #d9d9de; --text: #1d1d1f; --soft: #424245; --muted: #6e6e73; --link: #0066cc;
-  --mark: rgba(0,102,204,.16); --glass: rgba(255,255,255,.78); --on: #1c7c43;
+  --mark: rgba(0,102,204,.16); --on: #1c7c43;
   --grad: linear-gradient(90deg, #0a7cff, #6a48f2 50%, #e0458f);
 }
 * { box-sizing: border-box; }
@@ -28,7 +28,7 @@ h1, h2, h3 { font-weight: 700; text-wrap: balance; }
 
 /* верхняя полоса */
 .top { position: sticky; top: 0; z-index: 20; height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 max(20px, calc((100% - 1320px) / 2));
-  background: var(--glass); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
+  background: var(--bg); /* без стекла: размытие мигает при смене темы (Firefox, телефоны) */ border-bottom: 1px solid var(--line); }
 .top .home { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; letter-spacing: -.01em; }
 .top .home:hover { text-decoration: none; }
 .top .home img { width: 24px; height: 24px; display: block; }
@@ -210,7 +210,6 @@ h2 .pen { top: calc(100% - 1px); }
 @media (max-width: 1180px) { .cols { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; } .toc { display: none; } .side { width: 200px; } .bare .cols { grid-template-columns: 0 minmax(0, 1fr); } }
 @media (max-width: 860px) {
   .cols { display: block; }
-  .top { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; } /* на телефонах стекло мерцает при смене темы */
   .side { display: none; }
   .menu { box-shadow: 0 -10px 0 var(--bg); display: block; position: sticky; top: 68px; z-index: 10; margin: 20px 0 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
   html { scroll-padding-top: 132px; }
