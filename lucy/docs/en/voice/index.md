@@ -303,9 +303,9 @@ If a command isn't clear, Lucy offers two or three similar ones. Say “the firs
 
 Default: On.
 
-Understands “it” after the previous command.
+Understands short follow-ups to the previous command and to her own question: “close it”, “in an hour”, “no, 10”, “and now Discord”. She remembers the previous command for three minutes and her shutdown question for five. She never does anything risky without your “yes”.
 
-Example: “Lucy, open Steam”, then “Lucy, close it”. Steam closes.
+Example: “Lucy, open Steam”, then “Lucy, close it”. Steam closes. And if you answer “in an hour” to “Shut down the computer now?”, Lucy asks about shutting down in an hour.
 
 #### Understand by meaning
 

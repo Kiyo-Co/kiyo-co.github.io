@@ -277,21 +277,22 @@
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.("a"), id = a && !e.ctrlKey && !e.metaKey && !e.shiftKey && inside(a);
     if (!id) return;
-    e.preventDefault(); seek(false); drawer(false);
+    land(); e.preventDefault(); seek(false); drawer(false);
     keep(); push(id); ride(id, undefined, !!a.closest(".sub, .toc")); /* линия только по кнопкам подразделов */
   });
   addEventListener("popstate", (e) => {
+    land();
     if (!e.state) { if (location.hash.length > 1) ride(location.hash.slice(1)); else if (where.has(0)) { where.set(step, scrollY); step = 0; ride(null, where.get(0)); } return; }
     where.set(step, scrollY); step = e.state.i;
     const u = e.state.v, to = where.get(step);
     if (window.docsPath ? u !== path() : u !== here) {
-      if (window.docsPath) tongue(() => window.docsShow(u), to); else load(u).then((v) => tongue(() => put(u, v), to), () => location.reload());
+      if (window.docsPath) swap(() => window.docsShow(u), to); else load(u).then((v) => swap(() => put(u, v), to), () => location.reload());
       return;
     }
     ride(location.hash.slice(1), where.get(step));
   });
   addEventListener("pagehide", () => { history.scrollRestoration = "auto"; });
-  window.docsNav = (change, lang) => { keep(); if (lang) tongue(change); else { change(); rise(document.querySelector("main")); } push(null); };
+  window.docsNav = (change, lang) => { if (lang && flow) return turn(); land(); keep(); if (lang) swap(change); else { change(); rise(document.querySelector("main")); } push(null); };
 
   /* ---- смена языка: каждая строка расшифровывается слева направо, русское слово сразу становится английским ----
      Первый кадр точно такой, как был: прежние строки стоят на прежних местах. */
@@ -317,8 +318,17 @@
   };
   /* тот же ход, что у букв, чтобы соседи двигались вместе со словом */
   const soft = `linear(${Array.from({ length: 21 }, (_, i) => ease(i / 20).toFixed(4))})`;
-  const GLIDE = { duration: 640, easing: CSS.supports("animation-timing-function", soft) ? soft : "cubic-bezier(.45,.05,.55,.95)" };
-  let settleText = () => {};
+  const GLIDE = { duration: 640, fill: "both", easing: CSS.supports("animation-timing-function", soft) ? soft : "cubic-bezier(.45,.05,.55,.95)" };
+  /* Пока буквы меняются, flow помнит весь ход: второе нажатие на язык ведёт его назад с того же места. */
+  let flow = null;
+  const glide = (el, frames, o) => { const a = el.animate(frames, { ...GLIDE, ...o }); flow.all.push(a); return a; };
+  const land = () => { const f = flow; if (!f) return; flow = null; cancelAnimationFrame(f.run); if (f.way < 0) f.home(); else f.tidy(); for (const a of f.all) a.cancel(); };
+  function turn() {
+    const f = flow; f.away ??= [path(), location.href]; f.way = -f.way; f.t = Math.min(f.t, 730);
+    for (const a of f.all) { a.playbackRate = f.way; a.currentTime = Math.min(f.t, GLIDE.duration); }
+    const [v, href] = f.way > 0 ? f.away : f.from;
+    try { history.replaceState({ i: step, v }, "", href); } catch { /* в рамке без истории */ }
+  }
   const shots = () => [...document.querySelectorAll("main img")];
   function fade(old) {
     shots().forEach((img, i) => {
@@ -326,7 +336,7 @@
       const box = img.parentNode; if (getComputedStyle(box).position === "static") box.style.position = "relative";
       Object.assign(o.img.style, { position: "absolute", left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${img.offsetWidth}px`, height: `${img.offsetHeight}px`, margin: 0, pointerEvents: "none" });
       o.img.alt = ""; box.append(o.img);
-      o.img.animate([{ opacity: 1 }, { opacity: 0 }], { ...GLIDE, fill: "forwards" }).finished.then(() => o.img.remove(), () => o.img.remove());
+      glide(o.img, [{ opacity: 1 }, { opacity: 0 }]); flow.olds.push(o.img);
     });
   }
   function morph(was) {
@@ -337,6 +347,7 @@
       const flat = getComputedStyle(el).display === "inline";
       let dx = flat ? 0 : old.x - b.left - ux, dy = flat ? 0 : old.y - b.top - uy;
       if (Math.abs(dy) > innerHeight) return;
+      if (el === view()) dx = dy = 0; /* сдвиг всей страницы утащил бы за собой закреплённую шапку */
       if (Math.abs(dx) + Math.abs(dy) < 0.5) dx = dy = 0;
       const wide = el.matches("a.path, .lang") && Math.abs(old.h - b.height) < 2 && Math.abs(old.w - b.width) > 1;
       const tall = el.matches(".opt, .qa, .cmd td, .ex") && Math.abs(old.h - b.height) > 0.5;
@@ -349,9 +360,9 @@
     };
     walk(view(), was, 0, 0);
     for (const [el, dx, dy, w, h] of lift) {
-      if (h) el.animate([{ height: `${h[0]}px` }, { height: `${h[1]}px` }], { ...GLIDE, pseudoElement: "::after" });
-      if (dx || dy) el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], GLIDE);
-      if (w) el.animate([{ width: `${w[0]}px`, whiteSpace: "nowrap" }, { width: `${w[1]}px`, whiteSpace: "nowrap" }], GLIDE);
+      if (h) glide(el, [{ height: `${h[0]}px` }, { height: `${h[1]}px` }], { pseudoElement: "::after" });
+      if (dx || dy) glide(el, [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }]);
+      if (w) glide(el, [{ width: `${w[0]}px`, whiteSpace: "nowrap" }, { width: `${w[1]}px`, whiteSpace: "nowrap" }]);
     }
     const rows = [];
     for (const t of texts) {
@@ -362,7 +373,7 @@
         const a = t.from[i], b = t.to[i], s = document.createElement("x-l"); s.setAttribute("aria-hidden", "true");
         const ax = a ? a.x - t.ux : b.x, ay = a ? a.y - t.uy : b.y, bx = b ? b.x : ax, by = b ? b.y : ay;
         s.textContent = a?.text ?? ""; s.style.left = `${ax - zero.x}px`; s.style.top = `${ay - zero.y}px`;
-        if (Math.abs(bx - ax) + Math.abs(by - ay) > 0.5) s.animate([{ transform: "none" }, { transform: `translate(${bx - ax}px, ${by - ay}px)` }], { ...GLIDE, fill: "forwards" });
+        if (Math.abs(bx - ax) + Math.abs(by - ay) > 0.5) glide(s, [{ transform: "none" }, { transform: `translate(${bx - ax}px, ${by - ay}px)` }]);
         box.append(s); rows.push({ s, at: a, left: ax - zero.x, top: ay - zero.y, a: a?.text ?? "", b: b?.text ?? "", late: t.n.parentNode.closest("header") ? 0 : Math.random() * 90 });
       }
       t.n.replaceWith(box);
@@ -370,12 +381,13 @@
     /* шрифт и строка округляются по-разному: сверяем с прежним местом и подгоняем до доли пикселя */
     const off = rows.map((j) => { const b = j.at && j.s.getBoundingClientRect(); return b && [b.left - j.at.x, b.top - j.at.y]; });
     rows.forEach((j, i) => { const o = off[i]; if (o && Math.abs(o[0]) + Math.abs(o[1]) > 0.02 && Math.abs(o[1]) < 20) { j.s.style.left = `${j.left - o[0]}px`; j.s.style.top = `${j.top - o[1]}px`; } });
-    let run = 0, seen = 0; const t0 = performance.now();
-    settleText = () => { cancelAnimationFrame(run); settleText = () => {}; for (const t of texts) t.box?.replaceWith(t.text); };
+    let seen = 0, last = performance.now(); const f = flow;
+    f.tidy = () => { for (const t of texts) t.box?.replaceWith(t.text); for (const o of f.olds) o.remove(); };
     const tick = (now) => {
-      const t = now - t0;
-      if (t > 760) return settleText();
-      run = requestAnimationFrame(tick);
+      f.t = Math.max(0, f.t + Math.max(0, now - last) * f.way); last = now; const t = f.t;
+      if (t > 760 || (f.way < 0 && !t && !tide && f.still)) return land(); /* назад: сначала кадр с прежними буквами, потом сама прежняя страница */
+      f.run = requestAnimationFrame(tick);
+      if (f.way < 0 && !t) { f.still = true; seen = 0; } else f.still = false;
       if (now - seen < 30) return; seen = now;
       for (const j of rows) {
         const p = clamp((t - j.late) / 640), q = ease(j.b ? (j.a ? p : clamp(p * 2 - 1)) : clamp(p * 2)); /* лишняя строка уходит раньше, новая приходит позже */
@@ -386,7 +398,7 @@
         j.s.textContent = j.b.slice(0, n) + mid + j.a.slice(o + k);
       }
     };
-    run = requestAnimationFrame(tick);
+    f.run = requestAnimationFrame(tick);
   }
   /* Что у верхнего края: подраздел, настройка или вопрос и сколько до него. Якоря на обоих языках одинаковые. */
   const spot = () => {
@@ -394,20 +406,31 @@
     const el = [...document.querySelectorAll("main [id]")].findLast((x) => x.getBoundingClientRect().top < 160);
     return el ? { id: el.id, y: el.getBoundingClientRect().top } : null;
   };
-  function tongue(change, y) {
-    settleText(); root.classList.add("still");
+  function tongue(change, y, back) {
+    land(); root.classList.add("still");
     const old = shots().map((img) => ({ img }));
     const at = spot(), from = scrollY, was = shape(view()), side = document.querySelector(".side")?.scrollTop, pen = document.querySelector(".pen"), lined = pen?.closest("[id]").id, long = pen?.firstChild.getBoundingClientRect().width;
+    const u0 = window.docsPath ?? here, start = [u0, window.docsPath || history.state?.v === u0 ? location.href : u0];
     change();
     const el = at && document.getElementById(at.id);
     scrollTo({ top: y ?? (el ? el.getBoundingClientRect().top + scrollY - at.y : from), behavior: "instant" }); look();
     const s = document.querySelector(".side"); if (s) s.scrollTop = side;
+    const now = scrollY;
+    if (!calm.matches) flow = { way: 1, t: 0, run: 0, all: [], olds: [], from: start, home: () => {
+      /* Буквы вернулись: ставим саму прежнюю страницу на то же место. */
+      const q = box(), typed = document.activeElement === q ? q.value : null, top = from + scrollY - now, left = document.querySelector(".side")?.scrollTop;
+      root.classList.add("still"); back();
+      scrollTo({ top, behavior: "instant" }); look(); const s = document.querySelector(".side"); if (s) s.scrollTop = left;
+      if (lined) underline(lined, pen);
+      if (typed !== null) { box().focus({ preventScroll: true }); box().value = typed; show(); }
+      void view().offsetHeight; root.classList.remove("still");
+    } };
     if (lined) { /* та же линия, только тянется под новую длину */
       underline(lined, pen); const svg = document.querySelector(".pen svg");
-      if (svg && !calm.matches) svg.animate([{ transform: `scaleX(${long / svg.getBoundingClientRect().width})` }, { transform: "none" }], GLIDE);
+      if (svg && flow) glide(svg, [{ transform: `scaleX(${long / svg.getBoundingClientRect().width})` }, { transform: "none" }]);
     }
     void view().offsetHeight; root.classList.remove("still");
-    if (!calm.matches) { morph(was); fade(old); }
+    if (flow) { morph(was); fade(old); }
   }
 
   /* На сайте вторая страница подгружается заранее и встаёт на место этой, адрес меняется. В показе всё уже внутри. */
@@ -423,14 +446,16 @@
   };
   let here = path();
   const rise = (el) => { if (el && !calm.matches) el.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "cubic-bezier(.2,.7,.2,1)" }); };
-  const put = (u, v) => { here = u; root.lang = v.lang; document.title = v.title; view().innerHTML = v.html; mount(); };
+  const put = (u, v) => { here = u; page = v; root.lang = v.lang; document.title = v.title; view().innerHTML = v.html; mount(); };
+  let page = { lang: root.lang, title: document.title, html: view().innerHTML };
+  const swap = (change, y) => { const u = window.docsPath ?? here, v = page; tongue(change, y, () => (window.docsPath ? window.docsShow(u) : put(u, v))); };
   if (!window.docsPath) {
-    pages.set(here, Promise.resolve({ lang: root.lang, title: document.title, html: view().innerHTML }));
+    pages.set(here, Promise.resolve(page));
     addEventListener("load", () => setTimeout(() => { const a = document.querySelector(".lang"); if (a) load(a.pathname).catch(() => {}); }, 800));
     document.addEventListener("click", async (e) => {
       const a = e.target.closest?.(".lang"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault(); const u = a.pathname;
-      try { const v = await load(u); if (here === u) return; keep(); tongue(() => put(u, v)); step++; history.pushState({ i: step, v: u }, "", u); window.goatcounter?.count?.({ path: u, title: v.title }); } catch { location.href = u; }
+      e.preventDefault(); if (flow) return turn(); const u = a.pathname;
+      try { const v = await load(u); if (here === u) return; keep(); swap(() => put(u, v)); step++; history.pushState({ i: step, v: u }, "", u); window.goatcounter?.count?.({ path: u, title: v.title }); } catch { location.href = u; }
     });
   }
 
