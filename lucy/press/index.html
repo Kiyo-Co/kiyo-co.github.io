@@ -13,6 +13,10 @@
 <link rel="alternate" hreflang="ru" href="https://kiyo-co.com/lucy/press/">
 <link rel="alternate" hreflang="en" href="https://kiyo-co.com/lucy/press/en/">
 <style>
+  /* Segoe UI ставит буквы ниже середины строки: свои верх и низ шрифта, чтобы текст в плашках и кнопках стоял ровно */
+  @font-face { font-family: "Lucy Text"; font-weight: 400 500; src: local("Segoe UI"), local("SegoeUI"); ascent-override: 101%; descent-override: 32%; line-gap-override: 0%; }
+  @font-face { font-family: "Lucy Text"; font-weight: 600; src: local("Segoe UI Semibold"), local("SegoeUI-Semibold"); ascent-override: 101%; descent-override: 32%; line-gap-override: 0%; }
+  @font-face { font-family: "Lucy Text"; font-weight: 700; src: local("Segoe UI Bold"), local("SegoeUI-Bold"); ascent-override: 101%; descent-override: 32%; line-gap-override: 0%; }
   :root {
     --bg: #000;
     --tile: #101012;
@@ -28,7 +32,7 @@
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", sans-serif;
+    font-family: "Lucy Text", system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", sans-serif;
     font-size: 1.0625rem; line-height: 1.5; letter-spacing: 0; font-optical-sizing: auto; -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }

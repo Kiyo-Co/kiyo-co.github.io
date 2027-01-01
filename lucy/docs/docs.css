@@ -157,7 +157,7 @@ html:not(.win) a.path { pointer-events: none; }
 .win a.path:hover { text-decoration: none; }
 /* Плашка рисунком (build.py, tip_svg) и всегда своим слоем: выезжает вправо, чёткость в движении и в покое одна.
    Место до целого пикселя ставит docs.js, иначе Firefox в конце доводит её рывком. */
-.win a.path .tip { display: block; position: absolute; left: calc(100% + 8px); top: calc(50% - 22px); color: var(--text); pointer-events: none; will-change: transform, opacity;
+.win a.path .tip { display: block; position: absolute; left: calc(100% + 8px); top: calc(50% - 21px); color: var(--text); pointer-events: none; will-change: transform, opacity;
   transform: translateX(-10px); opacity: 0; visibility: hidden; transition: transform .35s var(--ease), opacity .2s, visibility .2s; }
 .win a.path:hover .tip, .win a.path:focus-visible .tip { transform: none; opacity: 1; visibility: visible; }
 /* путь можно выделить и скопировать, как обычный текст */

@@ -535,7 +535,7 @@
   const level = (e) => {
     const a = e.target.closest?.("a.path"), t = a?.querySelector(".tip"); if (!t || t.style.left) return;
     const r = a.getBoundingClientRect(), k = devicePixelRatio, at = (v) => Math.round(v * k) / k;
-    t.style.left = at(r.right + 8) - r.left + "px"; t.style.top = at(r.top + r.height / 2 - 22) - r.top + "px";
+    t.style.left = at(r.right + 8) - r.left + "px"; t.style.top = at(r.top + r.height / 2 - 21) - r.top + "px";
   };
   addEventListener("pointerover", level, { passive: true }); addEventListener("focusin", level);
   window.docsMount = mount;

@@ -18,6 +18,10 @@
 <link rel="alternate" hreflang="en" href="https://kiyo-co.com/links/en/">
 <script>try{var c=localStorage.getItem("links-lang");if(document.referrer.indexOf(location.origin)!==0&&(c?c==="en":!/^(ru|uk|be|kk|hy)/i.test(navigator.language||"")))location.replace("/links/en/")}catch(e){}</script>
 <style>
+  /* Segoe UI ставит буквы ниже середины строки: свои верх и низ шрифта, чтобы текст в плашках и кнопках стоял ровно */
+  @font-face { font-family: "Lucy Text"; font-weight: 400 500; src: local("Segoe UI"), local("SegoeUI"); ascent-override: 101%; descent-override: 32%; line-gap-override: 0%; }
+  @font-face { font-family: "Lucy Text"; font-weight: 600; src: local("Segoe UI Semibold"), local("SegoeUI-Semibold"); ascent-override: 101%; descent-override: 32%; line-gap-override: 0%; }
+  @font-face { font-family: "Lucy Text"; font-weight: 700; src: local("Segoe UI Bold"), local("SegoeUI-Bold"); ascent-override: 101%; descent-override: 32%; line-gap-override: 0%; }
   :root {
     --bg: #000; --tile: #101012; --tile2: #19191c; --line: #2a2a2e;
     --text: #f5f5f7; --muted: #86868b; --dim: #7f7f85;
@@ -27,7 +31,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", sans-serif;
+    font-family: "Lucy Text", system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", sans-serif;
     font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased;
   }
   main { flex: 1; width: 100%; max-width: 480px; margin: 0 auto; padding: 4.5rem 16px 3rem; text-align: center; }
