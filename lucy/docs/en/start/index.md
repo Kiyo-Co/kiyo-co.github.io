@@ -89,11 +89,11 @@ The main sections are on the left in Lucy's window. Here is what each one holds.
 |---|---|
 | Home | The microphone switch, your last phrase and tips |
 | Quick commands | Apps, games, folders and sites Lucy opens |
-| Macros | Keys in games from a single word |
 | Scenarios | Many actions from one phrase, integrations and app windows |
+| AI | Answers to any question |
 | Notes | Everything you asked her to remember |
 | Computer | Music, search, Windows commands, widget and request history |
-| AI | Answers to any question |
+| Macros | Keys in games from a single word |
 | Settings | Name, microphone, voice, character, phone and smart home |
 
 You don't have to look for it yourself. Ask Lucy “where do I change the voice” and she opens the right place.
