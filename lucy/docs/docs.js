@@ -22,6 +22,10 @@
   let tide = null;
   function draw(b, p) {
     if (tide && b !== tide.twin) draw(tide.twin, p);
+    /* Рамка меняет цвет вместе с ходом затмения, а не рывком в конце. */
+    const mix = (a, z) => `rgb(${a.map((c, i) => Math.round(c + (z[i] - c) * ease(p))).join(" ")})`;
+    b.style.setProperty("--ring", mix([42, 42, 46], [217, 217, 222])); b.style.setProperty("--ring-hot", mix([142, 142, 147], [110, 110, 115]));
+    b.classList.toggle("mid", p > 0 && p < 1);
     const set = (s, k, v) => b.querySelector(s).setAttribute(k, v);
     const near = ease(clamp(p / 0.4)), fire = ease(clamp(Math.min((p - 0.37) / 0.12, (0.84 - p) / 0.2)));
     /* Солнце меньше луны, чтобы вокруг лучей со всех сторон был одинаковый зазор. */
@@ -49,25 +53,53 @@
   let pos = isLight() ? 1 : 0, aim = pos, run = 0;
   const LONG = 900;
 
-  /* Новая тема расходится кругом от переключателя в миг затмения: круг показывает страницу в обратных цветах, а настоящая
-     тема встаёт, когда он закрыл всё. Без startViewTransition: он ронял страницу внутри рамки (Chromium 159). */
+  /* Новая тема расходится кругом от переключателя в миг затмения. Круг открывает вторую копию видимой части страницы,
+     уже в новой теме и на том же месте, поэтому в конце подмена не видна. Без фильтров на весь экран (на телефонах они
+     мерцают) и без startViewTransition: он ронял страницу внутри рамки (Chromium 159). */
+  function double(light) {
+    const veil = document.createElement("div");
+    veil.className = "tide"; veil.dataset.theme = light ? "light" : "dark"; veil.inert = true; veil.setAttribute("aria-hidden", "true");
+    veil.style.width = root.clientWidth + "px";
+    const host = sky().closest(".top").parentElement, H = innerHeight, skip = new Map();
+    /* Далёкие от экрана части держат только место: копия длинной страницы делается быстро. */
+    for (const el of host.querySelectorAll("main section")) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -H || r.top > 2 * H) skip.set(el, (el.nextElementSibling?.getBoundingClientRect().top ?? r.bottom) - r.top);
+    }
+    const from = [], copy = (el) => {
+      if (el.nodeType !== 1) return el.cloneNode();
+      const c = el.cloneNode(); c.removeAttribute("id");
+      if (skip.has(el)) { c.style.cssText = `height:${skip.get(el)}px;box-sizing:border-box;padding:0`; return c; }
+      if (el.matches(".sky")) { c.innerHTML = el.innerHTML; c.classList.toggle("hot", el.matches(":hover")); return c; }
+      if (el.tagName === "IMG") { c.decoding = "sync"; c.loading = "eager"; }
+      if (el.scrollTop) from.push([c, el.scrollTop]);
+      for (const k of el.childNodes) c.append(copy(k));
+      return c;
+    };
+    for (const k of host.children) if (!k.matches("script, style, dialog, .tide")) veil.append(copy(k));
+    document.body.append(veil);
+    veil.scrollTop = scrollY; for (const [c, y] of from) c.scrollTop = y;
+    return veil;
+  }
+  const follow = () => { if (tide) tide.veil.scrollTop = scrollY; };
+  addEventListener("scroll", follow, { passive: true });
   function spread(light) {
     if (tide) { if (tide.to !== light) { tide.to = light; tide.go.reverse(); } return; }
     if (isLight() === light) return;
-    const b = sky(), box = b.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
+    const box = sky().getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
     const far = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
-    const wave = document.createElement("div"), twin = document.createElement("div");
-    wave.className = "tide"; twin.className = "sky twin"; twin.innerHTML = b.innerHTML; /* сам переключатель остаётся поверх круга */
-    twin.style.cssText = `left:${box.left}px;top:${box.top}px`;
-    document.body.append(wave, twin); draw(twin, pos);
-    const go = wave.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 620, easing: "cubic-bezier(.4,0,.2,1)", fill: "both" });
-    tide = { to: light, go, twin };
+    const veil = double(light), twin = veil.querySelector(".sky"); draw(twin, pos);
+    const go = veil.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 620, easing: "cubic-bezier(.4,0,.2,1)", fill: "both" });
+    tide = { to: light, go, twin, veil };
     go.onfinish = () => {
       const t = tide.to; tide = null;
-      root.classList.add("still"); setTheme(t); draw(sky(), pos); wave.remove(); twin.remove();
-      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("still")));
+      root.classList.add("still"); setTheme(t); draw(sky(), pos);
+      /* Копия уходит через кадр: настоящая страница под ней уже перерисована. */
+      requestAnimationFrame(() => requestAnimationFrame(() => { veil.remove(); root.classList.remove("still"); }));
     };
   }
+  /* Снимок второй темы грузится сразу за первым, чтобы при смене темы не было пустого места. */
+  document.addEventListener("load", (e) => { const m = e.target; if (m.matches?.(".shot img")) for (const o of m.parentElement.querySelectorAll("img")) o.loading = "eager"; }, true);
   function toggle() {
     aim = aim ? 0 : 1;
     save("docs-theme", aim ? "light" : "dark");
