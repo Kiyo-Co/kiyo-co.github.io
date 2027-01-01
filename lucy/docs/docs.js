@@ -2,6 +2,7 @@
 (() => {
   const root = document.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const narrow = matchMedia("(max-width: 860px)");
   const isLight = () => root.dataset.theme === "light";
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const ease = (v) => (v < 0.5 ? 2 * v * v : 1 - (2 - 2 * v) ** 2 / 2);
@@ -57,9 +58,12 @@
      уже в новой теме и на том же месте, поэтому в конце подмена не видна. Без фильтров на весь экран (на телефонах они
      мерцают) и без startViewTransition: он ронял страницу внутри рамки (Chromium 159). */
   function double(light) {
-    const veil = document.createElement("div");
-    veil.className = "tide"; veil.dataset.theme = light ? "light" : "dark"; veil.inert = true; veil.setAttribute("aria-hidden", "true");
-    veil.style.width = root.clientWidth + "px";
+    const layer = (cls) => {
+      const d = document.createElement("div");
+      d.className = cls; d.dataset.theme = light ? "light" : "dark"; d.inert = true; d.setAttribute("aria-hidden", "true");
+      d.style.width = root.clientWidth + "px"; return d;
+    };
+    const veil = layer("tide"), cap = layer("tide cap");
     const host = sky().closest(".top").parentElement, H = innerHeight, skip = new Map();
     /* Далёкие от экрана части держат только место: копия длинной страницы делается быстро. */
     for (const el of host.querySelectorAll("main section")) {
@@ -72,31 +76,38 @@
       if (skip.has(el)) { c.style.cssText = `height:${skip.get(el)}px;box-sizing:border-box;padding:0`; return c; }
       if (el.matches(".sky")) { c.innerHTML = el.innerHTML; c.classList.toggle("hot", el.matches(":hover")); return c; }
       if (el.tagName === "IMG") { c.decoding = "sync"; c.loading = "eager"; }
+      if (el.matches(".side") && narrow.matches) { c.style.cssText = `top:${scrollY}px;bottom:auto;height:${H}px`; } /* внутри копии экран начинается отсюда */
       if (el.scrollTop) from.push([c, el.scrollTop]);
       for (const k of el.childNodes) c.append(copy(k));
       return c;
     };
-    for (const k of host.children) if (!k.matches("script, style, dialog, .tide")) veil.append(copy(k));
-    document.body.append(veil);
+    for (const k of host.children) {
+      if (k.matches("script, style, dialog, .tide, .glass")) continue;
+      if (k.matches(".top")) { cap.append(copy(k)); const gap = document.createElement("div"); gap.className = "gap"; veil.append(gap); } else veil.append(copy(k));
+    }
+    document.body.append(veil, cap);
     veil.scrollTop = scrollY; for (const [c, y] of from) c.scrollTop = y;
-    return veil;
+    return [veil, cap];
   }
-  const clear = () => { if (!tide && pos === aim && !document.querySelector(".sky.hold")) root.classList.remove("eclipse"); };
   const follow = () => { if (tide) tide.veil.scrollTop = scrollY; };
   addEventListener("scroll", follow, { passive: true });
   function spread(light) {
-    if (tide) { if (tide.to !== light) { tide.to = light; tide.go.reverse(); } return; }
+    if (tide) { if (tide.to !== light) { tide.to = light; for (const g of [tide.go, ...tide.rest]) g.reverse(); } return; }
     if (isLight() === light) return;
     const box = sky().getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
     const far = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
-    const veil = double(light), twin = veil.querySelector(".sky"); draw(twin, pos);
-    const go = veil.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 620, easing: "cubic-bezier(.4,0,.2,1)", fill: "both" });
-    tide = { to: light, go, twin, veil };
+    const [veil, cap] = double(light), twin = cap.querySelector(".sky"), top = sky().closest(".top"); draw(twin, pos);
+    /* Круг одним и тем же ходом открывает новую страницу и новую шапку и стирает старую шапку. */
+    const hole = (r) => `path(evenodd, "M-9 -9H9999V999H-9Z M${x - r} ${y}A${r} ${r} 0 1 0 ${x + r} ${y}A${r} ${r} 0 1 0 ${x - r} ${y}Z")`;
+    const ring = (r) => `circle(${r}px at ${x}px ${y}px)`;
+    const run = (el, shape) => el.animate({ clipPath: [shape(0), shape(far)] }, { duration: 620, easing: "cubic-bezier(.4,0,.2,1)", fill: "both" });
+    const go = run(veil, ring), rest = [run(cap, ring), run(top, hole)];
+    tide = { to: light, go, rest, twin, veil };
     go.onfinish = () => {
       const t = tide.to; tide = null;
-      root.classList.add("still"); setTheme(t); draw(sky(), pos);
+      root.classList.add("still"); setTheme(t); draw(sky(), pos); rest[1].cancel(); cap.remove();
       /* Копия уходит через кадр: настоящая страница под ней уже перерисована. */
-      requestAnimationFrame(() => requestAnimationFrame(() => { veil.remove(); root.classList.remove("still"); clear(); }));
+      requestAnimationFrame(() => requestAnimationFrame(() => { veil.remove(); root.classList.remove("still"); }));
     };
   }
   /* Снимок второй темы грузится сразу за первым, чтобы при смене темы не было пустого места. */
@@ -109,7 +120,6 @@
     play();
   }
   function play() {
-    root.classList.add("eclipse");
     let last = performance.now();
     const step = (now) => {
       /* Пока браузер снимает страницу, кадр длинный: не перепрыгиваем через затмение. */
@@ -119,7 +129,7 @@
       draw(sky(), pos);
       if ((was - 0.5) * (pos - 0.5) <= 0) spread(!!aim);
       if (pos !== aim) run = requestAnimationFrame(step);
-      else { if (!tide && isLight() !== !!aim) setTheme(!!aim); clear(); }
+      else if (!tide && isLight() !== !!aim) setTheme(!!aim);
     };
     run = requestAnimationFrame(step);
   }
@@ -140,7 +150,7 @@
       if (!from) return;
       const d = e.clientX - from.x;
       if (!moved && Math.abs(d) < 4) return;
-      if (!moved) { moved = true; cancelAnimationFrame(run); b.classList.add("hold"); root.classList.add("eclipse"); }
+      if (!moved) { moved = true; cancelAnimationFrame(run); b.classList.add("hold"); }
       pos = away(clamp(from.v + d / from.px / 28)); draw(b, pos);
     };
     const drop = () => { if (!from) return; from = null; b.classList.remove("hold"); if (moved) settle(pos >= 0.5 ? 1 : 0); };
@@ -248,8 +258,8 @@
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.("a"), id = a && !e.ctrlKey && !e.metaKey && !e.shiftKey && inside(a);
     if (!id) return;
-    e.preventDefault(); document.querySelector(".sd")?.close(); a.closest("details")?.removeAttribute("open");
-    keep(); push(id); ride(id, undefined, !!a.closest(".sub, .menu, .toc")); /* линия только по кнопкам подразделов */
+    e.preventDefault(); document.querySelector(".sd")?.close(); drawer(false);
+    keep(); push(id); ride(id, undefined, !!a.closest(".sub, .toc")); /* линия только по кнопкам подразделов */
   });
   addEventListener("popstate", (e) => {
     if (!e.state) { if (location.hash.length > 1) ride(location.hash.slice(1)); else if (where.has(0)) { where.set(step, scrollY); step = 0; ride(null, where.get(0)); } return; }
@@ -290,7 +300,6 @@
   const soft = `linear(${Array.from({ length: 21 }, (_, i) => ease(i / 20).toFixed(4))})`;
   const GLIDE = { duration: 640, easing: CSS.supports("animation-timing-function", soft) ? soft : "cubic-bezier(.45,.05,.55,.95)" };
   let settleText = () => {};
-  const plain = (el) => (el?.querySelector("x-r") ?? el)?.textContent; /* пока буквы меняются, в строке лежат оба языка */
   const shots = () => [...document.querySelectorAll("main img")];
   function fade(old) {
     shots().forEach((img, i) => {
@@ -416,8 +425,28 @@
     const d = x - main.getBoundingClientRect().left;
     if (d && !calm.matches) main.animate([{ transform: `translateX(${d}px)` }, { transform: "none" }], { duration: 350, easing: "cubic-bezier(.2,.7,.2,1)" });
   }
-  const said = () => { for (const [s, k] of [[".pane", "bare"], [".turn", "shut"]]) document.querySelector(s)?.setAttribute("aria-expanded", String(!root.classList.contains(k))); };
-  document.addEventListener("click", (e) => { const b = e.target.closest?.(".pane, .turn"); if (b) flip(b.matches(".pane") ? "bare" : "shut"); });
+  const said = () => {
+    const say = (s, on) => document.querySelector(s)?.setAttribute("aria-expanded", String(on));
+    say(".pane", narrow.matches ? root.classList.contains("drawer") : !root.classList.contains("bare")); say(".turn", !root.classList.contains("shut"));
+  };
+  /* На телефоне тот же столбец выезжает слева. Закрыть: кнопка, нажатие мимо, смахнуть влево, Esc. */
+  function drawer(on) {
+    if (on === root.classList.contains("drawer")) return;
+    const side = document.querySelector(".side"), a = side?.querySelector(".sub a.here") ?? side?.querySelector("[aria-current]");
+    if (on && a) side.scrollTop += a.getBoundingClientRect().top - side.clientHeight / 2;
+    root.classList.toggle("drawer", on); said();
+  }
+  narrow.addEventListener("change", () => { root.classList.remove("drawer"); said(); });
+  document.addEventListener("click", (e) => {
+    if (!root.classList.contains("drawer") || e.target.closest?.(".pane, .sky, .lang, .turn")) return;
+    const inSide = e.target.closest?.(".side");
+    if (!inSide && !e.target.closest?.(".top")) { e.preventDefault(); e.stopPropagation(); }
+    if (!inSide || e.target.closest("a")) drawer(false);
+  }, true);
+  let swipe = null;
+  addEventListener("touchstart", (e) => { const t = e.touches[0]; swipe = root.classList.contains("drawer") && e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
+  addEventListener("touchend", (e) => { const t = e.changedTouches[0]; if (swipe && swipe.x - t.clientX > 50 && Math.abs(t.clientY - swipe.y) < 60) drawer(false); swipe = null; }, { passive: true });
+  document.addEventListener("click", (e) => { const b = e.target.closest?.(".pane, .turn"); if (!b) return; if (b.matches(".pane") && narrow.matches) drawer(!root.classList.contains("drawer")); else flip(b.matches(".pane") ? "bare" : "shut"); });
 
   /* ---- «Открыть в Lucy» ---- */
   root.classList.toggle("win", /win/i.test(navigator.userAgentData?.platform ?? navigator.platform));
@@ -452,20 +481,18 @@
       else if (e.key === "ArrowUp") { e.preventDefault(); pick(sel - 1); }
       else if (e.key === "Enter" && e.target.matches("input")) { e.preventDefault(); d.querySelector("a.sel")?.click(); }
     };
-    /* где мы сейчас: подраздел слева, его содержимое справа, имя в полоске на телефоне */
+    /* где мы сейчас: подраздел слева, его содержимое справа, на телефоне то же в панели слева */
     const parts = [...document.querySelectorAll("main section")], side = document.querySelector(".side");
-    const say = document.querySelector(".menu summary span"), calmName = say?.textContent;
     let now = null;
     mark = (id) => {
       if (id === now) return; const fresh = now === null; now = id;
-      document.querySelectorAll(".sub a, .menu li a").forEach((a) => a.classList.toggle("here", a.hash.slice(1) === id));
+      document.querySelectorAll(".sub a").forEach((a) => a.classList.toggle("here", a.hash.slice(1) === id));
       document.querySelectorAll(".toc ul").forEach((u) => { const on = u.dataset.of === id; if (on && !fresh && !u.classList.contains("on")) rise(u); u.classList.toggle("on", on); });
       const a = side?.querySelector(".sub a.here");
-      if (a && !root.matches(".shut, .bare")) { const r = a.getBoundingClientRect(), s = side.getBoundingClientRect(); if (r.top < s.top + 40 || r.bottom > s.bottom - 40) side.scrollTop += r.top - s.top - s.height / 2; }
+      if (a && !root.matches(".shut") && (narrow.matches || !root.matches(".bare"))) { const r = a.getBoundingClientRect(), s = side.getBoundingClientRect(); if (r.top < s.top + 40 || r.bottom > s.bottom - 40) side.scrollTop += r.top - s.top - s.height / 2; }
     };
     look = () => {
       if (!parts.length) return;
-      if (say) say.textContent = scrollY > 300 ? plain(document.querySelector(`.menu a[href="#${now}"]`)) ?? calmName : calmName;
       if (hold > performance.now()) return;
       const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
       mark((end ? parts.at(-1) : parts.findLast((p) => p.getBoundingClientRect().top < 160) ?? parts[0]).id);
@@ -478,6 +505,7 @@
   addEventListener("keydown", (e) => {
     const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName);
     if ((e.ctrlKey || e.metaKey) && e.code === "KeyK") { e.preventDefault(); openSearch(); }
+    else if (e.key === "Escape") drawer(false);
     else if (e.key === "/" && !typing) { e.preventDefault(); openSearch(); }
   });
   window.docsMount = mount;

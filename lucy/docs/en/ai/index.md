@@ -156,7 +156,7 @@ A cloud AI gets the text of your question and, if you ask about notes or the scr
 
 Keys are stored only on your PC and sent only to their own service. Free plans may train on your questions, so don't ask anything private through them.
 
-Where: AI
+Where: AI → Settings
 
 #### Hide codes and cards
 

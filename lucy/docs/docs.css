@@ -1,10 +1,15 @@
 /* Документация Lucy. Тёмная тема основная, как весь сайт; светлая включается переключателем (html[data-theme=light]). */
+/* Segoe UI, но середина строки совпадает с серединой букв: иначе на Windows текст в любой плашке и кнопке сидит ниже
+   центра. Те же числа, что в Lucy (src/styles.css, проверены на ПК). Текст ничем не подпирать, он уже по центру. */
+@font-face { font-family: "Lucy Text"; font-weight: 400 500; src: local("Segoe UI"), local("SegoeUI"); ascent-override: 101%; descent-override: 32%; line-gap-override: 0%; }
+@font-face { font-family: "Lucy Text"; font-weight: 600; src: local("Segoe UI Semibold"), local("SegoeUI-Semibold"); ascent-override: 101%; descent-override: 32%; line-gap-override: 0%; }
+@font-face { font-family: "Lucy Text"; font-weight: 700; src: local("Segoe UI Bold"), local("SegoeUI-Bold"); ascent-override: 101%; descent-override: 32%; line-gap-override: 0%; }
 :root, .tide {
   color-scheme: dark;
   --bg: #000; --raise: #0e0e10; --hover: #18181b; --line: #2a2a2e; --text: #f5f5f7; --soft: #c7c7cc; --muted: #8e8e93; --link: #4da3ff;
   --mark: rgba(77,163,255,.28); --on: #5fd38a; --glass: 0 0 0;
   --grad: linear-gradient(90deg, #4fa8ff, #8b6cff 50%, #ff6fb5);
-  --see: .34; --blur: 9px; /* шапка: прозрачность и размытие */
+  --see: .45; --blur: 9px; /* шапка: прозрачность и размытие */
   --ease: cubic-bezier(.2,.7,.2,1);
 }
 :root[data-theme="light"], .tide[data-theme="light"] {
@@ -17,7 +22,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; background: var(--bg); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--bg); color: var(--text); overflow-wrap: break-word;
-  font: 400 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  font: 400 1.0625rem/1.55 "Lucy Text", system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 button, input { font: inherit; color: inherit; }
@@ -29,27 +34,28 @@ h1, h2, h3 { font-weight: 700; text-wrap: balance; }
 
 /* верхняя полоса */
 .top { position: sticky; top: 0; z-index: 20; height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 max(20px, calc((100% - 1320px) / 2)); }
-/* Как в Telegram: текст под шапкой размывается и тает, линии нет. На время смены темы шапка плавно становится сплошной
-   (.eclipse): размытие в этот миг пропадает в Firefox и мерцает на телефонах. */
-.top { --fog: 84px; }
-.top::before, .top::after, .fog { content: ""; position: absolute; inset: 0 0 auto; height: var(--fog); z-index: -1; pointer-events: none; }
+/* Как в Telegram: текст под шапкой размывается и тает, линии нет. Размытие (.glass) одно и отдельно от
+   шапки: при смене темы новая страница проходит под ним, оно не выключается ни на миг. Слои снизу вверх: страница,
+   копия страницы .tide, .glass, .top, копия шапки .cap. */
+.top, .glass { --fog: 84px; }
+.glass { position: fixed; inset: 0 0 auto; z-index: 17; height: 0; }
+.top::before, .fog { content: ""; position: absolute; inset: 0 0 auto; height: var(--fog); pointer-events: none; }
 /* Три слоя размытия, каждый следующий слабее и ниже: границы не видно. */
 .fog { --b: calc(var(--blur) / 4); backdrop-filter: blur(var(--b)); -webkit-backdrop-filter: blur(var(--b)); -webkit-mask-image: linear-gradient(#000 var(--m), transparent var(--n)); mask-image: linear-gradient(#000 var(--m), transparent var(--n)); --m: 52%; --n: 76%; }
 .fog + .fog { --b: calc(var(--blur) / 2); --m: 34%; --n: 62%; } .fog + .fog + .fog { --b: var(--blur); --m: 14%; --n: 50%; }
-.top::before { --a: calc(1 - var(--see)); background: linear-gradient(rgb(var(--glass) / calc(1 - var(--see) * .47)), rgb(var(--glass) / var(--a)) 46%, rgb(var(--glass) / calc(var(--a) * .74)) 64%, rgb(var(--glass) / calc(var(--a) * .34)) 82%, rgb(var(--glass) / calc(var(--a) * .1)) 93%, transparent); }
-.top::after { background: linear-gradient(var(--bg) 76%, transparent); opacity: 0; transition: opacity .3s; }
-.eclipse .top::after, .tide .top::after { opacity: 1; } .tide .fog { display: none; }
-.top .home { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; letter-spacing: -.01em; }
+.top::before { z-index: -1; --a: calc(1 - var(--see)); background: linear-gradient(rgb(var(--glass) / calc(1 - var(--see) * .47)), rgb(var(--glass) / var(--a)) 46%, rgb(var(--glass) / calc(var(--a) * .74)) 64%, rgb(var(--glass) / calc(var(--a) * .34)) 82%, rgb(var(--glass) / calc(var(--a) * .1)) 93%, transparent); }
+.top .home { line-height: 24px; display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; letter-spacing: -.01em; }
 .top .home:hover { text-decoration: none; }
 .top .home img { width: 24px; height: 24px; display: block; }
 .top .home span { color: var(--muted); font-weight: 400; }
+.top .home span svg { display: none; }
 .top .right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-.find { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 10px; color: var(--text); font-size: .9375rem; font-weight: 500; transition: background .2s; }
+.find { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 10px; color: var(--text); font-size: .9375rem; line-height: 16px; font-weight: 500; transition: background .2s; }
 .find:hover { background: var(--hover); }
 .find svg { width: 16px; height: 16px; flex: none; display: block; }
 .find span { white-space: nowrap; }
-.find kbd { font: inherit; font-size: .75rem; color: var(--muted); white-space: nowrap; }
-.lang { display: inline-flex; align-items: center; justify-content: center; height: 38px; min-width: 44px; padding: 0 10px; border-radius: 10px; color: var(--text); font-size: .9375rem; font-weight: 500; transition: background .2s; }
+.find kbd { margin-left: 5px; font: inherit; font-size: .8125rem; line-height: 0; font-weight: 400; color: var(--muted); } /* мельче, но стоит на одной нижней линии со словом */
+.lang { display: inline-flex; align-items: center; justify-content: center; height: 38px; min-width: 44px; padding: 0 10px; border-radius: 10px; color: var(--text); font-size: .9375rem; line-height: 16px; font-weight: 500; transition: background .2s; }
 .lang:hover { background: var(--hover); text-decoration: none; }
 
 /* переключатель темы: луна, затмение, солнце (рисует docs.js) */
@@ -61,7 +67,8 @@ h1, h2, h3 { font-weight: 700; text-wrap: balance; }
 .sky:focus-visible { border-radius: 12px; }
 .sky svg { width: 52px; height: 24px; display: block; border-radius: 12px; overflow: hidden; }
 .sky::after { content: ""; position: absolute; inset: -10px -6px; } /* нажимать легче, чем видно */
-.tide { position: fixed; inset: 0 auto 0 0; z-index: 90; overflow: hidden; pointer-events: none; background: var(--bg); color: var(--text); contain: strict; }
+.tide { position: fixed; inset: 0 auto 0 0; z-index: 16; overflow: hidden; pointer-events: none; background: var(--bg); color: var(--text); contain: strict; }
+.tide.cap { bottom: auto; height: 100px; z-index: 21; overflow: visible; background: none; contain: none; } .tide .gap { height: 60px; }
 .still *, .still *::before, .still *::after { transition: none !important; }
 /* смена языка: новый текст стоит невидимым и держит место, поверх него строки расшифровываются */
 x-t { position: relative; }
@@ -76,7 +83,7 @@ x-l { position: absolute; white-space: pre; line-height: normal; pointer-events:
 .side b, .toc b { display: block; margin: 0 12px 8px; font-weight: 600; font-size: .8125rem; color: var(--muted); }
 .side ul, .toc ul { list-style: none; padding: 0; }
 .side ul + b { margin-top: 28px; }
-.side a, .side li > span { display: block; padding: 7px 12px; border-radius: 8px; color: var(--soft); }
+.side a, .side li > span { display: block; line-height: 24px; padding: 7px 12px; border-radius: 8px; color: var(--soft); }
 .side li > span { color: var(--muted); opacity: .62; cursor: default; }
 .side a:hover { background: var(--hover); text-decoration: none; }
 .side a[aria-current] { background: var(--raise); color: var(--text); font-weight: 600; }
@@ -105,7 +112,6 @@ x-l { position: absolute; white-space: pre; line-height: normal; pointer-events:
 .side { width: 220px; transition: opacity .25s, transform .3s var(--ease), visibility .3s; }
 .bare .cols { grid-template-columns: 0 minmax(0, 1fr) 200px; }
 .bare .side { opacity: 0; visibility: hidden; transform: translateX(-24px); }
-.menu { display: none; }
 
 /* текст */
 main { min-width: 0; max-width: 760px; width: 100%; margin: 0 auto; padding: 48px 0 96px; }
@@ -118,7 +124,7 @@ h3 { font-size: 1.25rem; letter-spacing: -.015em; line-height: 1.25; margin: 40p
 h2 a, h4 a { color: inherit; } h2 a:hover, h4 a:hover { text-decoration: none; }
 main p { color: var(--soft); text-wrap: pretty; }
 main p + p { margin-top: 12px; }
-.path { display: inline-block; margin-bottom: 14px; padding: 5px 12px; border-radius: 8px; background: var(--raise); font-size: .875rem; color: var(--soft); }
+.path { display: inline-block; line-height: 22px; margin-bottom: 14px; padding: 5px 12px; border-radius: 8px; background: var(--raise); font-size: .875rem; color: var(--soft); }
 h3 + div > .path { margin-top: 8px; }
 a.path { text-decoration: none; }
 .path svg, .go svg { width: 12px; height: 12px; flex: none; }
@@ -133,11 +139,11 @@ html:not(.win) a.path { pointer-events: none; }
 .win a.path { position: relative; }
 .win a.path:hover { text-decoration: none; }
 /* Двигаем left и проявляем цветом: от opacity и transform в движении текст рисуется отдельной картинкой, а в конце рывком становится чётче. */
-.win .path .tip { display: block; position: absolute; left: calc(100% + 2px); top: 50%; padding: 4px 14px 5px; border: 1.6px solid currentColor; border-radius: 120px 14px 100px 12px / 12px 100px 14px 120px; background: transparent; color: transparent; font-style: normal; font-weight: 500; white-space: nowrap; pointer-events: none;
+.win .path .tip { display: block; position: absolute; left: calc(100% + 2px); top: 50%; padding: 4px 14px; line-height: 20px; border: 1.6px solid currentColor; border-radius: 120px 14px 100px 12px / 12px 100px 14px 120px; background: transparent; color: transparent; font-style: normal; font-weight: 500; white-space: nowrap; pointer-events: none;
   transform: translateY(-50%) rotate(-2.5deg); visibility: hidden;
   transition: color .2s, background .2s, left .35s var(--ease), visibility .2s; }
 .win a.path:hover .tip, .win a.path:focus-visible .tip { left: calc(100% + 12px); background: var(--bg); color: var(--text); visibility: visible; }
-.win .go { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .875rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+.win .go { display: inline-flex; line-height: 22px; align-items: center; gap: 6px; margin-top: 8px; font-size: .875rem; color: var(--muted); text-decoration: none; transition: color .2s; }
 .win .go:hover, .win a.path:hover { color: var(--text); }
 .tell { position: fixed; left: 50%; bottom: 24px; z-index: 50; translate: -50% 0; width: max-content; max-width: min(440px, calc(100vw - 32px)); padding: 12px 18px; border-radius: 12px; background: var(--text); color: var(--bg); font-size: .9375rem; text-align: center; animation: slide .25s var(--ease); }
 .steps { margin: 20px 0; padding-left: 1.5rem; color: var(--text); }
@@ -222,31 +228,30 @@ h2 .pen { top: calc(100% - 1px); }
 @media (max-width: 1180px) { .cols { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; } .toc { display: none; } .side { width: 200px; } .bare .cols { grid-template-columns: 0 minmax(0, 1fr); } }
 @media (max-width: 860px) {
   .cols { display: block; }
-  .top { --fog: 68px; } /* ниже прилипает меню страницы, поэтому слои плотнее */
-  .fog { --m: 66%; --n: 92%; } .fog + .fog { --m: 50%; --n: 82%; } .fog + .fog + .fog { --m: 36%; --n: 72%; } .top::after { background: linear-gradient(var(--bg) 92%, transparent); }
-  .side { display: none; }
-  .menu { display: block; position: sticky; top: 68px; z-index: 10; margin: 20px 0 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
-  html { scroll-padding-top: 132px; }
-  .pane { display: none; }
-  .menu summary { padding: 12px 16px; cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-  .menu summary::-webkit-details-marker { display: none; }
-  .menu summary svg { width: 16px; height: 16px; color: var(--muted); transition: transform .25s var(--ease); }
-  .menu[open] summary svg { transform: rotate(180deg); }
-  .menu ul { list-style: none; margin: 0; padding: 0 8px 8px; max-height: 60vh; overflow-y: auto; }
-  .menu li a.here { color: var(--text); font-weight: 600; }
-  .menu li a { display: block; padding: 9px 8px; color: var(--soft); }
+  /* разделы выезжают слева под шапку, той же кнопкой, что на ПК прячет столбец */
+  .pane { order: -1; width: 44px; height: 44px; margin: 0 -6px 0 -12px; color: var(--text); } .pane svg { width: 22px; height: 22px; }
+  .side, .bare .side { position: fixed; inset: 0 auto 0 0; z-index: 15; width: min(304px, 82vw); max-height: none; padding: 76px 12px 32px; font-size: 1rem; background: var(--bg); border-right: 1px solid var(--line);
+    opacity: 1; visibility: hidden; transform: translateX(-100%); overscroll-behavior: contain; box-shadow: 0 0 0 200vmax transparent; transition: transform .3s var(--ease), box-shadow .3s, visibility .3s; }
+  .drawer .side { visibility: visible; transform: none; box-shadow: 0 0 0 200vmax rgba(0,0,0,.5); }
+  .drawer { overflow: hidden; }
+  .side a, .side li > span { padding: 10px 12px; } .side .sub a { padding: 8px 12px; }
+  .turn { width: 44px; height: 44px; right: 0; top: 0; }
   main { padding-top: 32px; }
   section { padding-top: 52px; }
 }
 @media (max-width: 640px) {
   .top { gap: 8px; padding: 0 16px; } .top .right { gap: 6px; }
-  .top .home span { display: none; }
-  .find { width: 44px; padding: 0; justify-content: center; background: none; border: 0; color: var(--text); } .find span, .find kbd { display: none; } .find svg { width: 19px; height: 19px; }
+  /* Lucy, а под ней мелко «Документация»: видно, что это её подраздел */
+  .top .home { display: grid; grid-template-columns: 28px auto; gap: 1px 9px; line-height: 19px; }
+  .top .home img { grid-row: 1 / 3; width: 28px; height: 28px; }
+  .top .home span { display: block; font-size: .75rem; line-height: 15px; letter-spacing: 0; } .top .home span svg { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: calc(.35em - 6px); } /* середина заглавных на любом шрифте */
+  .find { width: 44px; padding: 0; justify-content: center; background: none; border: 0; color: var(--text); } .find span { display: none; } .find svg { width: 19px; height: 19px; }
   .cols { padding: 0 16px; }
   .shot:not(.bar) img { aspect-ratio: 1036 / 868; object-fit: cover; object-position: 100% 0; } /* на телефоне только сами настройки, крупнее */
   .opt .row { display: block; } .opt .def { max-width: none; text-align: left; margin-top: 2px; }
   .cmd, .cmd tbody, .cmd tr, .cmd td { display: block; } .cmd thead { display: none; }
   .cmd tr { padding: 12px 0; border-bottom: 1px solid var(--line); } .cmd td { border: 0; padding: 0; } .cmd td::after { display: none; } .cmd td:first-child { width: auto; padding: 0 0 4px; }
 }
+@media (max-width: 350px) { .top .home span svg { display: none !important; } .top .right { gap: 0; } .find { width: 38px; } }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-@media print { .top, .side, .toc, .menu, .foot, .help { display: none; } .cols { display: block; } }
+@media print { .top, .side, .toc, .foot, .help { display: none; } .cols { display: block; } }
