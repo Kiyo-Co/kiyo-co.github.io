@@ -1,0 +1,127 @@
+# Getting started in Lucy
+
+First launch, first command and where to find things in Lucy.
+
+Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/start/
+
+## What Lucy is
+
+Lucy controls your PC by voice: she opens apps, plays music, presses keys in games, sets timers and answers questions.
+
+Speech is recognized right on your PC, offline. The internet is needed for weather, exchange rates, cloud AI and for downloading voices and models.
+
+You need Windows 10 or 11 and a microphone. A built-in laptop one works too.
+
+## First launch
+
+Lucy walks you through the setup. It takes about a minute, and any step can be skipped and done later.
+
+1. Choose a microphone and say something. If the bar moves, Lucy hears you.
+2. Set your city and currency, so weather and exchange rates work without extra words.
+3. Choose the voice Lucy answers with.
+4. Say her name a few times so Lucy hears you better.
+5. Say your first command.
+
+## Your first command
+
+Every command works the same way: the name, then what to do. Lucy plays a short sound when she hears her name.
+
+| Say | What happens |
+|---|---|
+| “Lucy, open Notepad” | Opens the app |
+| “Lucy, volume 30” | Sets the PC volume to 30% |
+| “Lucy, what's the weather” | Tells the weather in your city |
+| “Lucy, timer for 5 minutes” | Sets a timer |
+| “Lucy, undo that” | Puts things back if the action can be undone |
+| “Lucy, stop” | Stops talking and stops what she is doing |
+
+You can say it all at once, or say the name, wait for the sound and then finish.
+
+## Command window
+
+When you can't talk, type the command instead. The command window opens on top of everything and understands the same phrases, no name needed.
+
+Where: Settings → Other → Command window
+
+#### Keyboard shortcut
+
+Default: Ctrl+Alt+O.
+
+Opens and hides the command window. You can set your own.
+
+#### How to open
+
+Default: With a shortcut.
+
+Instead of a shortcut, the window can open with a double press of Ctrl. Double Ctrl doesn't work in games.
+
+#### Hold to talk
+
+Default: On.
+
+Hold the shortcut for a second and speak without the name. Handy in games or when it's noisy.
+
+Example: You hold Ctrl+Alt+O and say “open discord”. Discord opens, no name needed.
+
+Who it's for: if you play games or spend time in calls.
+
+#### Where to open
+
+Default: As usual.
+
+The window appears in the middle of the screen or above the taskbar widget.
+
+#### Show replies on screen
+
+Default: Always.
+
+Shows the reply as a card: always, except in games and full-screen videos, or never.
+
+Who it's for: if the cards get in your way in games.
+
+## Where to find things
+
+The main sections are on the left in Lucy's window. Here is what each one holds.
+
+| Section | What it is |
+|---|---|
+| Home | The microphone switch, your last phrase and tips |
+| Quick commands | Apps, games, folders and sites Lucy opens |
+| Macros | Keys in games from a single word |
+| Scenarios | Many actions from one phrase, integrations and app windows |
+| Notes | Everything you asked her to remember |
+| Computer | Music, search, Windows commands, widget and request history |
+| AI | Answers to any question |
+| Settings | Name, microphone, voice, character, phone and smart home |
+
+You don't have to look for it yourself. Ask Lucy “where do I change the voice” and she opens the right place.
+
+Where: Settings
+
+## Starting with Windows
+
+Where: Settings → Other → Startup
+
+#### Start with Windows
+
+Default: On.
+
+Lucy starts in the tray with no window and listens right away.
+
+Who it's for: almost everyone: otherwise you have to open Lucy yourself.
+
+Closing the window doesn't turn Lucy off, she stays in the tray and keeps listening. To quit, right-click the tray icon and choose “Exit”.
+
+## Common problems
+
+### Lucy doesn't respond to her name
+
+Open Settings → Microphone and look at “Microphone level”. If it doesn't move, the wrong microphone is chosen or it's muted in Windows. If it moves but Lucy stays silent, set “Name sensitivity” to High and go through “Train name recognition”.
+
+### Lucy won't start
+
+After two crashes in a row Lucy opens in safe mode by herself: no widget, graphics card or plugins. Turn the parts on one at a time in Settings → Other → “Safe mode” to find the cause.
+
+### The PC is slow and Lucy uses a lot of memory
+
+Open Settings → Other → “Full saver” and press “Save everything”. “Restore previous” undoes it.

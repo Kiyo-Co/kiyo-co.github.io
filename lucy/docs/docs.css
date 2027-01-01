@@ -157,6 +157,7 @@ html:not(.win) a.path { pointer-events: none; }
 
 /* команды */
 .cmd { width: 100%; margin: 14px 0 8px; border-collapse: collapse; font-size: .9688rem; }
+.cmd + p { margin-top: 20px; }
 .cmd th { text-align: left; font-weight: 500; font-size: .8125rem; color: var(--muted); padding: 8px 0; border-bottom: 1px solid var(--line); }
 .cmd td { padding: 12px 0; border-bottom: 1px solid transparent; vertical-align: top; color: var(--soft); }
 .cmd td:first-child { width: 52%; padding-right: 24px; color: var(--text); font-weight: 500; }

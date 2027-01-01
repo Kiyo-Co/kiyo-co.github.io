@@ -6,11 +6,29 @@
 
 ## Docs
 
+- [Getting started](https://kiyo-co.com/lucy/docs/en/start/index.md): First launch, first command and where to find things in Lucy.
+- [Name and voice](https://kiyo-co.com/lucy/docs/en/voice/index.md): How to call Lucy so she hears you, which voice she answers with and what works without the name.
+- [Quick commands](https://kiyo-co.com/lucy/docs/en/commands/index.md): How to open and close apps, games, folders and sites with your own words.
 - [Music](https://kiyo-co.com/lucy/docs/en/music/index.md): How Lucy plays and pauses music, what every switch does and which words to use.
+- [Macros](https://kiyo-co.com/lucy/docs/en/macros/index.md): One word, and Lucy presses the keys in your game.
+- [Scenarios](https://kiyo-co.com/lucy/docs/en/scenarios/index.md): One phrase runs many actions in order. Or the scenario starts by itself.
+- [Notes](https://kiyo-co.com/lucy/docs/en/notes/index.md): Lucy remembers what you ask her to and answers from her notes.
+- [Computer](https://kiyo-co.com/lucy/docs/en/computer/index.md): Windows, screenshots, brightness, power, timers and instant answers by voice.
+- [AI](https://kiyo-co.com/lucy/docs/en/ai/index.md): How to connect AI for free, what it can do and what goes online.
+- [Phone and smart home](https://kiyo-co.com/lucy/docs/en/phone/index.md): How to control your PC from a phone and your lights from the PC.
 
 ## Документация
 
+- [Начало работы](https://kiyo-co.com/lucy/docs/start/index.md): Первый запуск, первая команда и где что лежит в Lucy.
+- [Имя и голос](https://kiyo-co.com/lucy/docs/voice/index.md): Как звать Lucy, чтобы она слышала, каким голосом она отвечает и что работает без имени.
+- [Быстрые команды](https://kiyo-co.com/lucy/docs/commands/index.md): Как открывать и закрывать программы, игры, папки и сайты своими словами.
 - [Музыка](https://kiyo-co.com/lucy/docs/music/index.md): Как Lucy включает и останавливает музыку, что делает каждый переключатель и какими словами её просить.
+- [Макросы](https://kiyo-co.com/lucy/docs/macros/index.md): Одно слово, и Lucy нажимает клавиши в игре.
+- [Сценарии](https://kiyo-co.com/lucy/docs/scenarios/index.md): Одна фраза запускает много действий по порядку. Или сценарий начинается сам.
+- [Заметки](https://kiyo-co.com/lucy/docs/notes/index.md): Lucy запоминает то, что вы попросили, и отвечает по своим заметкам.
+- [Компьютер](https://kiyo-co.com/lucy/docs/computer/index.md): Окна, скриншоты, яркость, питание, таймеры и мгновенные ответы голосом.
+- [ИИ](https://kiyo-co.com/lucy/docs/ai/index.md): Как подключить ИИ бесплатно, что он умеет и что уходит в интернет.
+- [Телефон и умный дом](https://kiyo-co.com/lucy/docs/phone/index.md): Как управлять компьютером с телефона и светом с компьютера.
 
 ## Website
 
