@@ -95,6 +95,16 @@ Example: You hold Ctrl+Alt+O and say “open discord”. Discord opens, no name 
 
 Who it's for: if you play games or spend time in calls.
 
+##### Answer with keys
+
+Default: On.
+
+When Lucy asks something, answer from the keyboard: Alt+1 presses Yes or the first option, Alt+2 No or the second, Alt+3 the third. The keys are shown on the buttons, and you can change them.
+
+Example: You type “shut down the pc” and press Alt+1. Lucy shuts the computer down, no mouse needed.
+
+Who it's for: if you type commands instead of speaking.
+
 ##### Where to open
 
 Default: As usual.
