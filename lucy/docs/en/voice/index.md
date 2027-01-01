@@ -326,6 +326,8 @@ Add the correct spelling of games, apps and names that Lucy gets wrong.
 | Say | What happens |
 |---|---|
 | “type hello, back in an hour” | Types the text at the cursor |
+| “start voice typing” | Types everything you say at the cursor |
+| “stop”, “cancel” | Turns voice typing off and keeps the text. Esc, the Stop shortcut and the “Stop voice typing” button in the widget and the command window do the same |
 
 #### Clean voice typing
 
