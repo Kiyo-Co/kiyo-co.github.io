@@ -2,7 +2,7 @@
 
 How Lucy plays and pauses music, what every switch does and which words to use.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/music/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/music/
 
 ## Getting started
 

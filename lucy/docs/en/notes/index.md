@@ -2,7 +2,7 @@
 
 Lucy remembers what you ask her to and answers from her notes.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/notes/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/notes/
 
 ## Adding a note
 

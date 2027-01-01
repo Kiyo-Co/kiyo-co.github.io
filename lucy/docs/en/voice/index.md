@@ -2,7 +2,7 @@
 
 How to call Lucy so she hears you, which voice she answers with and what works without the name.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/voice/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/voice/
 
 ## The name
 

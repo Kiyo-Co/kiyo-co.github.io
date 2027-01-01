@@ -2,7 +2,7 @@
 
 Окна, скриншоты, яркость, питание, таймеры и мгновенные ответы голосом.
 
-Обновлено: 2027-01-01. https://kiyo-co.com/lucy/docs/computer/
+Обновлено: 2027-01-02. https://kiyo-co.com/lucy/docs/computer/
 
 ## Команды Windows
 

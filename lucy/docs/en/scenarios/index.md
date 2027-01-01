@@ -2,7 +2,7 @@
 
 One phrase runs many actions in order. Or the scenario starts by itself.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/scenarios/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/scenarios/
 
 ## Your first scenario
 

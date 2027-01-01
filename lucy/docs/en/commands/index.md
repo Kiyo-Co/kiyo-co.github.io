@@ -2,7 +2,7 @@
 
 How to open and close apps, games, folders and sites with your own words.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/commands/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/commands/
 
 ## Getting started
 

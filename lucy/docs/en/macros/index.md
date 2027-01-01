@@ -2,7 +2,7 @@
 
 One word, and Lucy presses the keys in your game.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/macros/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/macros/
 
 ## Your first macro
 

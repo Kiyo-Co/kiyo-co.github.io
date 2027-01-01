@@ -2,7 +2,7 @@
 
 Первый запуск, первая команда и где что лежит в Lucy.
 
-Обновлено: 2027-01-01. https://kiyo-co.com/lucy/docs/start/
+Обновлено: 2027-01-02. https://kiyo-co.com/lucy/docs/start/
 
 ## Что такое Lucy
 

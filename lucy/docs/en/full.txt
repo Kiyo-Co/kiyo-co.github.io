@@ -4,7 +4,7 @@ What Lucy can do, what every setting does and which words to use.
 
 Lucy is a voice assistant for Windows by Kiyo Studio, published by Kiyo Co.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/
 
 ## What makes Lucy interesting
 
@@ -30,7 +30,7 @@ Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/
 
 First launch, first command and where to find things in Lucy.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/start/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/start/
 
 ### What Lucy is
 
@@ -161,7 +161,7 @@ Open Settings → Other → “Full saver” and press “Save everything”. �
 
 How to call Lucy so she hears you, which voice she answers with and what works without the name.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/voice/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/voice/
 
 ### The name
 
@@ -525,7 +525,7 @@ The voice may not be downloaded. Open Settings → Voice and sounds and check th
 
 How to open and close apps, games, folders and sites with your own words.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/commands/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/commands/
 
 ### Getting started
 
@@ -617,7 +617,7 @@ The word probably sounds like another one. Give the app a second word that's eas
 
 How Lucy plays and pauses music, what every switch does and which words to use.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/music/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/music/
 
 ### Getting started
 
@@ -1191,7 +1191,7 @@ If there are no lyrics, LRCLIB doesn't have them. If lines run early or late, us
 
 One phrase runs many actions in order. Or the scenario starts by itself.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/scenarios/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/scenarios/
 
 ### Your first scenario
 
@@ -1362,7 +1362,7 @@ A command, macro or another scenario already has it. Lucy shows which one. Choos
 
 How to connect AI for free, what it can do and what goes online.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/ai/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/ai/
 
 ### What AI is for
 
@@ -1559,7 +1559,7 @@ The model doesn't fit in video memory. Choose a smaller one marked “Runs fast 
 
 Lucy remembers what you ask her to and answers from her notes.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/notes/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/notes/
 
 ### Adding a note
 
@@ -1618,7 +1618,7 @@ A note is just stored. If you want Lucy to speak up at the right time, ask for a
 
 Windows, screenshots, brightness, power, timers and instant answers by voice.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/computer/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/computer/
 
 ### Windows commands
 
@@ -1865,7 +1865,7 @@ That window runs as administrator. Run Lucy as administrator too.
 
 One word, and Lucy presses the keys in your game.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/macros/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/macros/
 
 ### Your first macro
 
@@ -1968,7 +1968,7 @@ Use a word you rarely say on its own, or turn off “Macros” in Settings → N
 
 How to control your PC from a phone and your lights from the PC.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/phone/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/phone/
 
 ### Pairing your phone
 

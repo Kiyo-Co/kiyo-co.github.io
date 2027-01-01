@@ -2,7 +2,7 @@
 
 How to connect AI for free, what it can do and what goes online.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/ai/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/ai/
 
 ## What AI is for
 

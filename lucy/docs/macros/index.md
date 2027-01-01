@@ -2,7 +2,7 @@
 
 Одно слово, и Lucy нажимает клавиши в игре.
 
-Обновлено: 2027-01-01. https://kiyo-co.com/lucy/docs/macros/
+Обновлено: 2027-01-02. https://kiyo-co.com/lucy/docs/macros/
 
 ## Первый макрос
 

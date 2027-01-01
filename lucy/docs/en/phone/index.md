@@ -2,7 +2,7 @@
 
 How to control your PC from a phone and your lights from the PC.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/phone/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/phone/
 
 ## Pairing your phone
 

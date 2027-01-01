@@ -2,7 +2,7 @@
 
 First launch, first command and where to find things in Lucy.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/start/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/start/
 
 ## What Lucy is
 

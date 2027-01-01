@@ -2,7 +2,7 @@
 
 Windows, screenshots, brightness, power, timers and instant answers by voice.
 
-Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/computer/
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/computer/
 
 ## Windows commands
 
