@@ -129,9 +129,11 @@ html:not(.win) a.path { pointer-events: none; }
 .path .tip { display: none; }
 .win a.path { position: relative; }
 .win a.path:hover { text-decoration: none; }
-.win .path .tip { display: block; position: absolute; left: calc(100% + 12px); top: 50%; padding: 4px 14px 5px; border: 1.6px solid currentColor; border-radius: 120px 14px 100px 12px / 12px 100px 14px 120px; background: var(--bg); color: var(--text); font-style: normal; font-weight: 500; white-space: nowrap; pointer-events: none;
-  opacity: 0; transform: translate(-10px, -50%) rotate(1deg); transition: opacity .2s, transform .35s var(--ease); }
-.win a.path:hover .tip, .win a.path:focus-visible .tip { opacity: 1; transform: translate(0, -50%) rotate(-2.5deg); }
+/* Двигаем left и проявляем цветом: от opacity и transform в движении текст рисуется отдельной картинкой, а в конце рывком становится чётче. */
+.win .path .tip { display: block; position: absolute; left: calc(100% + 2px); top: 50%; padding: 4px 14px 5px; border: 1.6px solid currentColor; border-radius: 120px 14px 100px 12px / 12px 100px 14px 120px; background: transparent; color: transparent; font-style: normal; font-weight: 500; white-space: nowrap; pointer-events: none;
+  transform: translateY(-50%) rotate(-2.5deg); visibility: hidden;
+  transition: color .2s, background .2s, left .35s var(--ease), visibility .2s; }
+.win a.path:hover .tip, .win a.path:focus-visible .tip { left: calc(100% + 12px); background: var(--bg); color: var(--text); visibility: visible; }
 .win .go { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .875rem; color: var(--muted); text-decoration: none; transition: color .2s; }
 .win .go:hover, .win a.path:hover { color: var(--text); }
 .tell { position: fixed; left: 50%; bottom: 24px; z-index: 50; translate: -50% 0; width: max-content; max-width: min(440px, calc(100vw - 32px)); padding: 12px 18px; border-radius: 12px; background: var(--text); color: var(--bg); font-size: .9375rem; text-align: center; animation: slide .25s var(--ease); }
