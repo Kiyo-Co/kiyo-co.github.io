@@ -2,6 +2,8 @@
 
 What Lucy can do, what every setting does and which words to use.
 
+Lucy is a voice assistant for Windows by Kiyo Studio, published by Kiyo Co.
+
 Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/
 
 ## What makes Lucy interesting
