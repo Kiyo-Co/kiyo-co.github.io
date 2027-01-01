@@ -1303,7 +1303,12 @@ Where: Scenarios
 3. Put the steps in order and press “Save”.
 4. Say “Lucy, game mode”.
 
-A scenario like this can open Steam and Discord, switch the sound to headphones and set the volume to 40.
+This scenario opens Steam and Discord, turns the sound down and plays your music:
+
+1. Open: Steam
+2. Open: Discord
+3. Windows action: volume 40
+4. Yandex Music: Liked
 
 To stop a scenario, press Esc or say “Lucy, stop”.
 
@@ -1315,32 +1320,77 @@ Who it's for: if you're just starting.
 
 ### Blocks
 
-A scenario is made of blocks. They run from top to bottom.
+A scenario is made of blocks that run from top to bottom. The color and the icon show what a block is about.
 
-#### Basic
+#### Programs
 
-| Block | What it is |
-|---|---|
-| Open, Close | An app, game, folder or site |
-| Command | Any phrase Lucy understands by voice |
-| Windows action | Volume, brightness, desktop and more |
-| Pause | Waits seconds or minutes |
-| Keys, Hold, Spam, Text | Press, hold, press many times, type |
-| Click, Scroll | The mouse at a point on screen |
-| Press in app | Finds a button by its name and presses it without moving the mouse |
-| Window layout | Puts windows in the places you saved |
+| Block | Example | What it does |
+|---|---|---|
+| Open | Steam | Opens an app, game, folder or site. |
+| Close | Discord | Closes an app or game. |
+| Press in app | “Calm” | Finds a button in an app by its name and presses it without moving the mouse. |
+| Window layout | 3 windows | Puts windows in the places you saved. |
+| Warn | in 30 s | Shows a window before closing a game or shutting down the PC. |
+| Full screen | Active window | Makes a window full screen. |
+| Minimize window | Active window | Minimizes a window. |
+| Back to window |  | Brings back the window you had in front before the start. |
+
+#### Music
+
+| Block | Example | What it does |
+|---|---|---|
+| Yandex Music | Liked | Plays your liked songs or My Vibe in Yandex Music. |
+
+#### Keyboard
+
+| Block | Example | What it does |
+|---|---|---|
+| Keys | Ctrl+Shift+M | Presses a key or a shortcut. |
+| Hold | W, 2 s | Holds a key down. |
+| Spam | E, 5 times | Presses a key many times in a row. |
+| Text | gg wp | Types text for you. |
+
+#### Mouse
+
+| Block | Example | What it does |
+|---|---|---|
+| Click | A point on screen | Clicks the point you picked. |
+| Scroll | Down | Turns the mouse wheel. |
+| Back to cursor |  | Puts the cursor back where it was. |
+
+#### Control
+
+| Block | Example | What it does |
+|---|---|---|
+| If | music is playing | Runs the steps only if the condition is true. “Else” covers the other case. |
+| Ask | Play music? | Asks your question and waits for “yes” or “no”. |
+| While | music is playing | Repeats the steps while the condition is true. |
+| Together |  | Runs several steps at the same time. |
+| Pause | 5 s | Waits seconds or minutes. |
+| Sleep timer | 30 min | Sets a sleep timer for music. |
+| Command | what's the weather | Runs any phrase Lucy understands by voice. |
+| Lucy's mic | Turn off | Turns Lucy's listening off or on. |
+
+#### Windows
+
+| Block | Example | What it does |
+|---|---|---|
+| Windows action | volume 40 | Volume, brightness, desktop and more in Windows. |
+| Display | Second screen | Chooses which monitor shows the picture. |
+
+#### Smart home
+
+| Block | Example | What it does |
+|---|---|---|
+| Home scene | Evening | Runs a smart home scene. |
+
+#### Events
+
+| Block | Example | What it does |
+|---|---|---|
+| Event | Any game started | Goes first. The scenario starts by itself, without your voice. |
 
 If you can choose between “Click” and “Press in app”, take the second. A click hits a point and misses if the window moves.
-
-#### Smart
-
-| Block | What it is |
-|---|---|
-| If, Else | Runs steps only if music is playing, a game is running, it's evening and so on |
-| Ask | Lucy asks your question and waits for “yes” or “no” |
-| Together | Several steps at the same time |
-| While | Repeats steps while the condition is true |
-| Warn | Shows a window before closing a game or shutting down |
 
 ### Buttons in apps while you play
 
