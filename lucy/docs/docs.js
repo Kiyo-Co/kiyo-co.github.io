@@ -1,0 +1,452 @@
+/* Документация Lucy: тема, поиск, подсветка раздела. Без этого файла страница читается целиком. */
+(() => {
+  const root = document.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const isLight = () => root.dataset.theme === "light";
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const ease = (v) => (v < 0.5 ? 2 * v * v : 1 - (2 - 2 * v) ** 2 / 2);
+
+  /* ---- переключатель, чёрно-белый: 0 луна, 0,5 полное затмение, 1 чёрное солнце на белом ----
+     Тень закрывает луну, вокруг загорается белая корона, у края вспыхивает свет и разливается на весь переключатель,
+     а чёрный диск остаётся солнцем. */
+  const rays = Array.from({ length: 8 }, (_, i) => `<line y1="-9.6" y2="-11.7" transform="rotate(${i * 45})"/>`).join("");
+  const SVG = `<svg viewBox="0 0 52 24" aria-hidden="true"><defs>
+    <radialGradient id="sk-h"><stop offset=".56" stop-color="#fff" stop-opacity="0"/><stop offset=".58" stop-color="#fff"/><stop offset=".66" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sk-d"><stop stop-color="#fff"/><stop offset=".3" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="sk-m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="40" height="40"><circle r="6.5" fill="#fff"/><circle class="k" r="6.63" fill="#000"/></mask></defs>
+    <rect width="52" height="24" fill="#000"/>
+    <g fill="#fff"><circle class="s" cx="28" cy="8" r=".55"/><circle class="s" cx="36" cy="15.5" r=".75"/><circle class="s" cx="42" cy="8" r=".5"/></g>
+    <g class="d"><circle class="w" fill="#fff"/><circle class="h" r="11.3" fill="url(#sk-h)"/><circle class="o" r="6.5" fill="#fff" mask="url(#sk-m)"/><circle class="b" r="6.5" fill="#000"/>
+    <g transform="translate(4.7 -4.5)"><circle class="e" r="4.9" fill="url(#sk-d)"/></g><g class="r" stroke="#000" stroke-width="1.95" stroke-linecap="round">${rays}</g></g></svg>`;
+
+  let tide = null;
+  function draw(b, p) {
+    if (tide && b !== tide.twin) draw(tide.twin, p);
+    const set = (s, k, v) => b.querySelector(s).setAttribute(k, v);
+    const near = ease(clamp(p / 0.4)), fire = ease(clamp(Math.min((p - 0.37) / 0.12, (0.84 - p) / 0.2)));
+    /* Солнце меньше луны, чтобы вокруг лучей со всех сторон был одинаковый зазор. */
+    const size = 1 - 0.385 * ease(clamp((p - 0.62) / 0.38));
+    set(".k", "cx", 3.58 * (1 - near)); set(".k", "cy", -2.47 * (1 - near));
+    set(".d", "transform", `translate(${12 + 28 * ease(p) + 1.1 * (1 - near)} ${12 - 0.4 * (1 - near)}) scale(${size})`);
+    set(".o", "opacity", p < 0.42 ? 1 : 0);
+    set(".b", "opacity", p < 0.4 ? 0 : 1);
+    set(".h", "opacity", fire); set(".h", "transform", `scale(${0.97 + 0.03 * fire})`);
+    const spark = ease(clamp(1 - Math.abs(p - 0.58) / 0.1));
+    set(".e", "opacity", spark); set(".e", "transform", `scale(${0.3 + 0.7 * spark})`);
+    set(".w", "r", (p > 0.5 ? 6.2 : 0) + 52 / size * ease(clamp((p - 0.58) / 0.38)));
+    const r = ease(clamp((p - 0.74) / 0.26));
+    set(".r", "opacity", r); set(".r", "transform", `rotate(${-40 * (1 - r)}) scale(${0.72 + 0.28 * r})`);
+    b.querySelectorAll(".s").forEach((s, i) => s.setAttribute("opacity", 1 - 0.7 * ease(clamp(Math.min((p - 0.1 - i * 0.03) / (0.2 - i * 0.03), (0.6 - p) / 0.1)))));
+  }
+
+  const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* тема просто не запомнится */ } };
+  const sky = () => document.querySelector(".sky");
+  function setTheme(light) {
+    root.dataset.theme = light ? "light" : "dark";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#ffffff" : "#000000");
+    sky()?.setAttribute("aria-checked", String(light));
+  }
+  let pos = isLight() ? 1 : 0, aim = pos, run = 0;
+  const LONG = 900;
+
+  /* Новая тема расходится кругом от переключателя в миг затмения: круг показывает страницу в обратных цветах, а настоящая
+     тема встаёт, когда он закрыл всё. Без startViewTransition: он ронял страницу внутри рамки (Chromium 159). */
+  function spread(light) {
+    if (tide) { if (tide.to !== light) { tide.to = light; tide.go.reverse(); } return; }
+    if (isLight() === light) return;
+    const b = sky(), box = b.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
+    const far = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+    const wave = document.createElement("div"), twin = document.createElement("div");
+    wave.className = "tide"; twin.className = "sky twin"; twin.innerHTML = b.innerHTML; /* сам переключатель остаётся поверх круга */
+    twin.style.cssText = `left:${box.left}px;top:${box.top}px`;
+    document.body.append(wave, twin); draw(twin, pos);
+    const go = wave.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 620, easing: "cubic-bezier(.4,0,.2,1)", fill: "both" });
+    tide = { to: light, go, twin };
+    go.onfinish = () => {
+      const t = tide.to; tide = null;
+      root.classList.add("still"); setTheme(t); draw(sky(), pos); wave.remove(); twin.remove();
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("still")));
+    };
+  }
+  function toggle() {
+    aim = aim ? 0 : 1;
+    save("docs-theme", aim ? "light" : "dark");
+    cancelAnimationFrame(run);
+    if (calm.matches) { pos = aim; setTheme(!!aim); draw(sky(), pos); return; }
+    play();
+  }
+  function play() {
+    let last = performance.now();
+    const step = (now) => {
+      /* Пока браузер снимает страницу, кадр длинный: не перепрыгиваем через затмение. */
+      const d = Math.min(now - last, 34) / LONG; last = now;
+      const was = pos;
+      pos = aim ? Math.min(1, pos + d) : Math.max(0, pos - d);
+      draw(sky(), pos);
+      if ((was - 0.5) * (pos - 0.5) <= 0) spread(!!aim);
+      if (pos !== aim) run = requestAnimationFrame(step);
+      else if (!tide && isLight() !== !!aim) setTheme(!!aim);
+    };
+    run = requestAnimationFrame(step);
+  }
+
+  /* Тянуть мышкой или пальцем: диск идёт за указателем, отпустили: доезжает до ближней стороны. */
+  const away = (v) => (v < 0.5 ? Math.sqrt(v / 2) : 1 - Math.sqrt((1 - v) / 2)); /* обратное к ease */
+  function settle(to) {
+    aim = to; save("docs-theme", aim ? "light" : "dark"); cancelAnimationFrame(run);
+    if (calm.matches) { pos = aim; setTheme(!!aim); draw(sky(), pos); return; }
+    /* Тянули дальше середины: затмение уже показано, тема меняется сразу. */
+    if (aim ? pos >= 0.5 : pos <= 0.5) spread(!!aim);
+    play();
+  }
+  function grab(b) {
+    let from = null, moved = false;
+    b.onpointerdown = (e) => { if (e.button) return; from = { x: e.clientX, v: ease(pos), px: b.getBoundingClientRect().width / 52 }; moved = false; b.setPointerCapture(e.pointerId); };
+    b.onpointermove = (e) => {
+      if (!from) return;
+      const d = e.clientX - from.x;
+      if (!moved && Math.abs(d) < 4) return;
+      if (!moved) { moved = true; cancelAnimationFrame(run); b.classList.add("hold"); }
+      pos = away(clamp(from.v + d / from.px / 28)); draw(b, pos);
+    };
+    const drop = () => { if (!from) return; from = null; b.classList.remove("hold"); if (moved) settle(pos >= 0.5 ? 1 : 0); };
+    b.onpointerup = drop; b.onpointercancel = drop;
+    b.onclick = (e) => { if (moved && e.detail) { moved = false; return; } toggle(); };
+  }
+
+  /* ---- поиск ---- */
+  const fold = (s) => s.toLowerCase().replace(/ё/g, "е");
+  const words = (s) => fold(s).match(/[\p{L}\p{N}]+/gu) ?? [];
+  /* «лайки», «лайком» → «лайк»: у длинного слова не смотрим на последние буквы. */
+  const stem = (w) => (w.length > 7 ? w.slice(0, -3) : w.length > 5 ? w.slice(0, -2) : w.length > 4 ? w.slice(0, -1) : w);
+  const near = (a, b) => { /* одна опечатка */
+    if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, miss = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++miss > 1) return false;
+      if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; }
+    }
+    return miss + (a.length - i) + (b.length - j) <= 1;
+  };
+  let index = [];
+  const weigh = (q, list, full) => {
+    let best = 0;
+    for (const w of list) {
+      if (w === q) return full;
+      if (w.startsWith(q)) best = Math.max(best, full * 0.8);
+      else if (w.startsWith(stem(q))) best = Math.max(best, full * 0.6);
+      else if (near(q, w.slice(0, q.length)) || near(q, w)) best = Math.max(best, full * 0.3);
+    }
+    return best;
+  };
+  const LITTLE = new Set("и в на не по с у как что а или для из the a to is in on of how do i my".split(" "));
+  function search(text) {
+    let qs = words(text); const big = qs.filter((w) => !LITTLE.has(w)); if (big.length) qs = big;
+    if (!qs.length) return index.filter((e) => e.top);
+    return index.map((e, i) => {
+      let sum = 0;
+      for (const q of qs) { const s = Math.max(weigh(q, e.tw, 10), weigh(q, e.kw, 6), weigh(q, e.xw, 3)); if (!s) return null; sum += s; }
+      return { e, s: sum, i };
+    }).filter(Boolean).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 12).map((r) => r.e);
+  }
+  const safe = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const lit = (s, qs) => s.split(/([\p{L}\p{N}]+)/u).map((w) => (w && qs.some((q) => fold(w).startsWith(q.length > 2 ? stem(q) : q)) ? `<mark>${safe(w)}</mark>` : safe(w))).join("");
+  let sel = 0;
+  function show() {
+    const d = document.querySelector(".sd"), q = d.querySelector("input").value, hits = search(q), qs = words(q).filter((w) => !LITTLE.has(w));
+    sel = 0;
+    d.querySelector("ul").innerHTML = hits.map((e, i) => `<li><a href="${e.u}"${i ? "" : ' class="sel"'}><b>${lit(e.t, qs)}</b><span>${lit(e.x, qs)}</span></a></li>`).join("");
+    d.querySelector(".none").hidden = !!hits.length;
+  }
+  function pick(n) {
+    const all = [...document.querySelectorAll(".sd li a")]; if (!all.length) return;
+    all[sel]?.classList.remove("sel"); sel = (n + all.length) % all.length;
+    all[sel].classList.add("sel"); all[sel].scrollIntoView({ block: "nearest" });
+  }
+  function openSearch() { const d = document.querySelector(".sd"); if (d.open) return; d.showModal(); const i = d.querySelector("input"); i.value = ""; show(); i.focus(); }
+
+/* ---- линия от руки под названием, цветом текста ---- */
+  const pen = (w) => {
+    const r = (n) => (Math.random() - 0.5) * n, f = (n) => n.toFixed(1);
+    /* Длинный росчерк слева направо и короткий обратно, каждый раз чуть другой. */
+    const back = w * (0.3 + Math.random() * 0.15);
+    return `M2 ${f(6 + r(2))}C${f(w * 0.25)} ${f(2.5 + r(2))} ${f(w * 0.6)} ${f(3 + r(2.5))} ${f(w - 3)} ${f(4.5 + r(2))}C${f(w * 0.85)} ${f(5.5 + r(1))} ${f(w - back * 0.7)} ${f(7.5 + r(1.5))} ${f(w - back)} ${f(10 + r(1.5))}`;
+  };
+  function underline(id, same) {
+    document.querySelectorAll(".pen").forEach((e) => { e.style.opacity = 0; setTimeout(() => e.remove(), 250); });
+    const el = id && document.getElementById(id);
+    const t = el && (el.matches("h3") ? el : el.querySelector(":scope > h2 .t, h4 .t, td span"));
+    if (!t) return;
+    t.classList.add("penned");
+    const line = document.createRange(); line.selectNodeContents(t);
+    const w = Math.max(40, line.getBoundingClientRect().width), box = document.createElement("span");
+    box.className = "pen"; box.setAttribute("aria-hidden", "true");
+    box.innerHTML = `<svg width="${w}" height="14" viewBox="0 0 ${w} 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="${pen(w)}"/></svg>`;
+    t.append(box);
+    if (same) { const svg = box.firstChild, old = same.firstChild; svg.innerHTML = old.innerHTML; svg.setAttribute("viewBox", old.getAttribute("viewBox")); svg.setAttribute("preserveAspectRatio", "none"); return; }
+    if (!calm.matches) {
+      const p = box.querySelector("path"), n = p.getTotalLength();
+      p.style.strokeDasharray = n;
+      p.animate([{ strokeDashoffset: n }, { strokeDashoffset: 0 }], { duration: 750, easing: "cubic-bezier(.45,.05,.3,1)", fill: "backwards" }).finished.then(() => { p.style.strokeDasharray = ""; }, () => {});
+    }
+  }
+
+  /* ---- переходы внутри страницы: плавно туда и, по «назад», плавно обратно ---- */
+  const path = () => window.docsPath ?? location.pathname;
+  const where = new Map();
+  let step = history.state?.i ?? 0, hold = 0, look = () => {}, mark = () => {};
+  const keep = () => { where.set(step, scrollY); history.scrollRestoration = "manual"; try { history.replaceState({ i: step, v: path() }, ""); } catch { /* в рамке без истории просто едем */ } };
+  const push = (id) => { step++; try { history.pushState({ i: step, v: path() }, "", id ? `#${id}` : undefined); } catch { /* то же */ } };
+  function ride(id, y, draws) {
+    const el = id ? document.getElementById(id) : null, part = el?.closest("section");
+    const top = y ?? (el ? el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(root).scrollPaddingTop) : 0);
+    const far = Math.abs(Math.min(top, root.scrollHeight - innerHeight) - scrollY) > 2;
+    let done = false;
+    const end = () => { if (done) return; done = true; hold = 0; if (y == null && part) { mark(part.id); if (draws) underline(id); } else look(); };
+    underline(null);
+    if (part && y == null) mark(part.id);
+    hold = performance.now() + 1500;
+    scrollTo({ top, behavior: calm.matches ? "instant" : "smooth" });
+    if (!far || calm.matches) end(); else { addEventListener("scrollend", end, { once: true }); setTimeout(end, 1400); }
+  }
+  const inside = (a) => { const [u, h] = (a.getAttribute("href") ?? "").split("#"); return h && (!u || u === path()) && document.getElementById(h) ? h : null; };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.("a"), id = a && !e.ctrlKey && !e.metaKey && !e.shiftKey && inside(a);
+    if (!id) return;
+    e.preventDefault(); document.querySelector(".sd")?.close(); a.closest("details")?.removeAttribute("open");
+    keep(); push(id); ride(id, undefined, !!a.closest(".sub, .menu, .toc")); /* линия только по кнопкам подразделов */
+  });
+  addEventListener("popstate", (e) => {
+    if (!e.state) { if (location.hash.length > 1) ride(location.hash.slice(1)); else if (where.has(0)) { where.set(step, scrollY); step = 0; ride(null, where.get(0)); } return; }
+    where.set(step, scrollY); step = e.state.i;
+    const u = e.state.v, to = where.get(step);
+    if (window.docsPath ? u !== path() : u !== here) {
+      if (window.docsPath) tongue(() => window.docsShow(u), to); else load(u).then((v) => tongue(() => put(u, v), to), () => location.reload());
+      return;
+    }
+    ride(location.hash.slice(1), where.get(step));
+  });
+  addEventListener("pagehide", () => { history.scrollRestoration = "auto"; });
+  window.docsNav = (change, lang) => { keep(); if (lang) tongue(change); else { change(); rise(document.querySelector("main")); } push(null); };
+
+  /* ---- смена языка: каждая строка расшифровывается слева направо, русское слово сразу становится английским ----
+     Первый кадр точно такой, как был: прежние строки стоят на прежних местах. */
+  const ABC = { ru: "абвгдежзиклмнопрстуфхцчшыэюя", en: "abcdefghijklmnopqrstuvwxyz" };
+  const view = () => document.getElementById("view"), skip = (n) => n.nodeType === 1 && n.matches(".pen, .tip, svg, img, dialog, script");
+  const kids = (el) => [...el.childNodes].filter((n) => (n.nodeType === 1 || (n.nodeType === 3 && n.data.trim())) && !skip(n));
+  const seenBox = (b) => b.bottom > -60 && b.top < innerHeight + 60 && b.width > 0;
+  const ruler = document.createRange();
+  function lines(n) {
+    const all = [];
+    for (const m of n.data.matchAll(/\s*\S+\s*/g)) {
+      const lead = m[0].length - m[0].trimStart().length;
+      ruler.setStart(n, m.index + lead); ruler.setEnd(n, m.index + lead + 1);
+      const b = ruler.getBoundingClientRect(), last = all.at(-1), word = m[0].replace(/\s+/g, " ");
+      if (last && Math.abs(last.y - b.top) < 4) last.text += word; else all.push({ text: word.trimStart(), x: b.left, y: b.top });
+    }
+    return all;
+  }
+  /* Страницы на двух языках собраны одинаково, поэтому куски текста находим по месту в дереве. */
+  const shape = (el) => {
+    const b = el.getBoundingClientRect();
+    return { tag: el.tagName, x: b.left, y: b.top, w: b.width, h: b.height, kids: seenBox(b) ? kids(el).map((n) => (n.nodeType === 3 ? { all: n.data, lines: lines(n) } : shape(n))) : [] };
+  };
+  /* тот же ход, что у букв, чтобы соседи двигались вместе со словом */
+  const soft = `linear(${Array.from({ length: 21 }, (_, i) => ease(i / 20).toFixed(4))})`;
+  const GLIDE = { duration: 640, easing: CSS.supports("animation-timing-function", soft) ? soft : "cubic-bezier(.45,.05,.55,.95)" };
+  let settleText = () => {};
+  const plain = (el) => (el?.querySelector("x-r") ?? el)?.textContent; /* пока буквы меняются, в строке лежат оба языка */
+  const shots = () => [...document.querySelectorAll("main img")];
+  function fade(old) {
+    shots().forEach((img, i) => {
+      const o = old[i]; if (!o || o.img.src === img.src || !seenBox(img.getBoundingClientRect())) return;
+      const box = img.parentNode; if (getComputedStyle(box).position === "static") box.style.position = "relative";
+      Object.assign(o.img.style, { position: "absolute", left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${img.offsetWidth}px`, height: `${img.offsetHeight}px`, margin: 0, pointerEvents: "none" });
+      o.img.alt = ""; box.append(o.img);
+      o.img.animate([{ opacity: 1 }, { opacity: 0 }], { ...GLIDE, fill: "forwards" }).finished.then(() => o.img.remove(), () => o.img.remove());
+    });
+  }
+  function morph(was) {
+    const texts = [], lift = [], abc = ABC[root.lang];
+    const walk = (el, old, ux, uy) => {
+      if (!old || old.tag !== el.tagName) return;
+      const b = el.getBoundingClientRect(); if (!seenBox(b)) return;
+      const flat = getComputedStyle(el).display === "inline";
+      let dx = flat ? 0 : old.x - b.left - ux, dy = flat ? 0 : old.y - b.top - uy;
+      if (Math.abs(dy) > innerHeight) return;
+      if (Math.abs(dx) + Math.abs(dy) < 0.5) dx = dy = 0;
+      const wide = el.matches("a.path, .lang") && Math.abs(old.h - b.height) < 2 && Math.abs(old.w - b.width) > 1;
+      const tall = el.matches(".opt, .qa, .cmd td, .ex") && Math.abs(old.h - b.height) > 0.5;
+      if (dx || dy || wide || tall) lift.push([el, dx, dy, wide && [old.w, b.width], tall && [old.h, b.height]]);
+      kids(el).forEach((n, i) => {
+        const o = old.kids[i]; if (!o) return;
+        if (n.nodeType === 1) o.tag && walk(n, o, ux + dx, uy + dy);
+        else if (o.all && o.all !== n.data) texts.push({ n, from: o.lines, to: lines(n), ux: ux + dx, uy: uy + dy });
+      });
+    };
+    walk(view(), was, 0, 0);
+    for (const [el, dx, dy, w, h] of lift) {
+      if (h) el.animate([{ height: `${h[0]}px` }, { height: `${h[1]}px` }], { ...GLIDE, pseudoElement: "::after" });
+      if (dx || dy) el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], GLIDE);
+      if (w) el.animate([{ width: `${w[0]}px`, whiteSpace: "nowrap" }, { width: `${w[1]}px`, whiteSpace: "nowrap" }], GLIDE);
+    }
+    const rows = [];
+    for (const t of texts) {
+      if (!t.to.length || !t.from.length) continue;
+      const box = document.createElement("x-t"), real = document.createElement("x-r"), zero = t.to[0];
+      real.textContent = t.n.data; box.append(real); t.box = box; t.text = t.n.data;
+      for (let i = 0; i < Math.max(t.from.length, t.to.length); i++) {
+        const a = t.from[i], b = t.to[i], s = document.createElement("x-l"); s.setAttribute("aria-hidden", "true");
+        const ax = a ? a.x - t.ux : b.x, ay = a ? a.y - t.uy : b.y, bx = b ? b.x : ax, by = b ? b.y : ay;
+        s.textContent = a?.text ?? ""; s.style.left = `${ax - zero.x}px`; s.style.top = `${ay - zero.y}px`;
+        if (Math.abs(bx - ax) + Math.abs(by - ay) > 0.5) s.animate([{ transform: "none" }, { transform: `translate(${bx - ax}px, ${by - ay}px)` }], { ...GLIDE, fill: "forwards" });
+        box.append(s); rows.push({ s, at: a, left: ax - zero.x, top: ay - zero.y, a: a?.text ?? "", b: b?.text ?? "", late: t.n.parentNode.closest("header") ? 0 : Math.random() * 90 });
+      }
+      t.n.replaceWith(box);
+    }
+    /* шрифт и строка округляются по-разному: сверяем с прежним местом и подгоняем до доли пикселя */
+    const off = rows.map((j) => { const b = j.at && j.s.getBoundingClientRect(); return b && [b.left - j.at.x, b.top - j.at.y]; });
+    rows.forEach((j, i) => { const o = off[i]; if (o && Math.abs(o[0]) + Math.abs(o[1]) > 0.02 && Math.abs(o[1]) < 20) { j.s.style.left = `${j.left - o[0]}px`; j.s.style.top = `${j.top - o[1]}px`; } });
+    let run = 0, seen = 0; const t0 = performance.now();
+    settleText = () => { cancelAnimationFrame(run); settleText = () => {}; for (const t of texts) t.box?.replaceWith(t.text); };
+    const tick = (now) => {
+      const t = now - t0;
+      if (t > 760) return settleText();
+      run = requestAnimationFrame(tick);
+      if (now - seen < 30) return; seen = now;
+      for (const j of rows) {
+        const p = clamp((t - j.late) / 640), q = ease(j.b ? (j.a ? p : clamp(p * 2 - 1)) : clamp(p * 2)); /* лишняя строка уходит раньше, новая приходит позже */
+        if (q === j.q) continue; j.q = q;
+        const n = Math.round(q * j.b.length), o = Math.round(q * j.a.length), k = q === 0 || q === 1 ? 0 : Math.min(3, j.b.length - n, j.a.length - o);
+        let mid = ""; /* на границе три буквы ещё подбираются, пробелы и знаки свои */
+        for (let i = n; i < n + k; i++) { const c = j.b[i], x = abc[Math.floor(Math.random() * abc.length)]; mid += !/\p{L}/u.test(c) ? c : c === c.toLowerCase() ? x : x.toUpperCase(); }
+        j.s.textContent = j.b.slice(0, n) + mid + j.a.slice(o + k);
+      }
+    };
+    run = requestAnimationFrame(tick);
+  }
+  /* Что у верхнего края: подраздел, настройка или вопрос и сколько до него. Якоря на обоих языках одинаковые. */
+  const spot = () => {
+    if (scrollY < 200) return null;
+    const el = [...document.querySelectorAll("main [id]")].findLast((x) => x.getBoundingClientRect().top < 160);
+    return el ? { id: el.id, y: el.getBoundingClientRect().top } : null;
+  };
+  function tongue(change, y) {
+    settleText(); root.classList.add("still");
+    const old = shots().map((img) => ({ img }));
+    const at = spot(), from = scrollY, was = shape(view()), side = document.querySelector(".side")?.scrollTop, pen = document.querySelector(".pen"), lined = pen?.closest("[id]").id, long = pen?.firstChild.getBoundingClientRect().width;
+    change();
+    const el = at && document.getElementById(at.id);
+    scrollTo({ top: y ?? (el ? el.getBoundingClientRect().top + scrollY - at.y : from), behavior: "instant" }); look();
+    const s = document.querySelector(".side"); if (s) s.scrollTop = side;
+    if (lined) { /* та же линия, только тянется под новую длину */
+      underline(lined, pen); const svg = document.querySelector(".pen svg");
+      if (svg && !calm.matches) svg.animate([{ transform: `scaleX(${long / svg.getBoundingClientRect().width})` }, { transform: "none" }], GLIDE);
+    }
+    void view().offsetHeight; root.classList.remove("still");
+    if (!calm.matches) { morph(was); fade(old); }
+  }
+
+  /* На сайте вторая страница подгружается заранее и встаёт на место этой, адрес меняется. В показе всё уже внутри. */
+  const pages = new Map();
+  const load = (u) => {
+    if (!pages.has(u)) pages.set(u, (async () => {
+      const r = await fetch(u); if (!r.ok) throw new Error(r.status);
+      const d = new DOMParser().parseFromString(await r.text(), "text/html"), lang = d.documentElement.lang;
+      if (!window.DOCS?.[lang]) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = `/lucy/docs/search-${lang}.js`; s.onload = ok; s.onerror = no; document.head.append(s); });
+      return { lang, title: d.title, html: d.getElementById("view").innerHTML };
+    })().catch((e) => { pages.delete(u); throw e; }));
+    return pages.get(u);
+  };
+  let here = path();
+  const rise = (el) => { if (el && !calm.matches) el.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "cubic-bezier(.2,.7,.2,1)" }); };
+  const put = (u, v) => { here = u; root.lang = v.lang; document.title = v.title; view().innerHTML = v.html; mount(); };
+  if (!window.docsPath) {
+    pages.set(here, Promise.resolve({ lang: root.lang, title: document.title, html: view().innerHTML }));
+    addEventListener("load", () => setTimeout(() => { const a = document.querySelector(".lang"); if (a) load(a.pathname).catch(() => {}); }, 800));
+    document.addEventListener("click", async (e) => {
+      const a = e.target.closest?.(".lang"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); const u = a.pathname;
+      try { const v = await load(u); if (here === u) return; keep(); tongue(() => put(u, v)); step++; history.pushState({ i: step, v: u }, "", u); window.goatcounter?.count?.({ path: u, title: v.title }); } catch { location.href = u; }
+    });
+  }
+
+  /* ---- спрятать разделы слева или подразделы ---- */
+  function flip(k) {
+    const at = spot(), main = document.querySelector("main"), x = main.getBoundingClientRect().left;
+    const on = root.classList.toggle(k); save(`docs-${k}`, on ? "1" : "0"); said();
+    if (k !== "bare") return;
+    /* Место ставим сразу, а сдвиг рисуем: строки не перевёрстываются на каждом кадре. */
+    const el = at && document.getElementById(at.id); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - at.y, behavior: "instant" });
+    const d = x - main.getBoundingClientRect().left;
+    if (d && !calm.matches) main.animate([{ transform: `translateX(${d}px)` }, { transform: "none" }], { duration: 350, easing: "cubic-bezier(.2,.7,.2,1)" });
+  }
+  const said = () => { for (const [s, k] of [[".pane", "bare"], [".turn", "shut"]]) document.querySelector(s)?.setAttribute("aria-expanded", String(!root.classList.contains(k))); };
+  document.addEventListener("click", (e) => { const b = e.target.closest?.(".pane, .turn"); if (b) flip(b.matches(".pane") ? "bare" : "shut"); });
+
+  /* ---- «Открыть в Lucy» ---- */
+  root.classList.toggle("win", /win/i.test(navigator.userAgentData?.platform ?? navigator.platform));
+  let quiet = 0;
+  function tell(text) {
+    document.querySelector(".tell")?.remove(); clearTimeout(quiet);
+    const box = document.createElement("div"); box.className = "tell"; box.setAttribute("role", "status"); box.textContent = text;
+    document.body.append(box); quiet = setTimeout(() => box.remove(), 6000);
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.('a[href^="lucy:"]'); if (!a) return;
+    const ru = root.lang === "ru";
+    if (window.docsPath) { e.preventDefault(); return tell(ru ? "Здесь только показ. На сайте эта кнопка откроет место в Lucy." : "This is a preview. On the site this button opens the place in Lucy."); }
+    /* Lucy или вопрос браузера забирают окно себе. Ничего не случилось: её нет или она старая. */
+    let gone = false; const off = () => { gone = true; }; addEventListener("blur", off, { once: true });
+    setTimeout(() => { removeEventListener("blur", off); if (!gone && !document.hidden) tell(ru ? `Не открылось? Нужна последняя версия Lucy, хотя бы раз запущенная на этом ПК.` : `Didn't open? You need the latest Lucy, started at least once on this PC.`); }, 2000);
+  });
+
+  /* ---- страница ---- */
+  let spy;
+  function mount() {
+    const b = sky();
+    b.innerHTML = SVG; b.setAttribute("aria-checked", String(isLight())); draw(b, pos);
+    grab(b); said();
+    index = (window.DOCS?.[root.lang] ?? []).map((e) => ({ ...e, tw: words(e.t), kw: words(e.k ?? ""), xw: words(e.x) }));
+    document.querySelector(".find").onclick = openSearch;
+    const d = document.querySelector(".sd");
+    d.onclick = (e) => { if (e.target === d || e.target.closest("button")) d.close(); };
+    d.querySelector("input").oninput = show;
+    d.onkeydown = (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); pick(sel + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); pick(sel - 1); }
+      else if (e.key === "Enter" && e.target.matches("input")) { e.preventDefault(); d.querySelector("a.sel")?.click(); }
+    };
+    /* где мы сейчас: подраздел слева, его содержимое справа, имя в полоске на телефоне */
+    const parts = [...document.querySelectorAll("main section")], side = document.querySelector(".side");
+    const say = document.querySelector(".menu summary span"), calmName = say?.textContent;
+    let now = null;
+    mark = (id) => {
+      if (id === now) return; const fresh = now === null; now = id;
+      document.querySelectorAll(".sub a, .menu li a").forEach((a) => a.classList.toggle("here", a.hash.slice(1) === id));
+      document.querySelectorAll(".toc ul").forEach((u) => { const on = u.dataset.of === id; if (on && !fresh && !u.classList.contains("on")) rise(u); u.classList.toggle("on", on); });
+      const a = side?.querySelector(".sub a.here");
+      if (a && !root.matches(".shut, .bare")) { const r = a.getBoundingClientRect(), s = side.getBoundingClientRect(); if (r.top < s.top + 40 || r.bottom > s.bottom - 40) side.scrollTop += r.top - s.top - s.height / 2; }
+    };
+    look = () => {
+      if (!parts.length) return;
+      if (say) say.textContent = scrollY > 300 ? plain(document.querySelector(`.menu a[href="#${now}"]`)) ?? calmName : calmName;
+      if (hold > performance.now()) return;
+      const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      mark((end ? parts.at(-1) : parts.findLast((p) => p.getBoundingClientRect().top < 160) ?? parts[0]).id);
+    };
+    spy?.abort(); spy = new AbortController();
+    let wait = 0;
+    addEventListener("scroll", () => { wait ||= requestAnimationFrame(() => { wait = 0; look(); }); }, { passive: true, signal: spy.signal });
+    look();
+  }
+  addEventListener("keydown", (e) => {
+    const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName);
+    if ((e.ctrlKey || e.metaKey) && e.code === "KeyK") { e.preventDefault(); openSearch(); }
+    else if (e.key === "/" && !typing) { e.preventDefault(); openSearch(); }
+  });
+  window.docsMount = mount;
+  window.docsDraw = (p) => draw(sky(), p); /* для проверки кадров */
+  mount();
+})();

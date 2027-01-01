@@ -1,0 +1,19 @@
+# Lucy: Personal Voice Assistant
+
+> Voice assistant for Windows 10 and 11 by Kiyo Studio. Official documentation in Russian and English.
+
+Голосовой помощник для Windows 10 и 11. Официальная документация на русском и английском.
+
+## Docs
+
+- [Music](https://kiyo-co.com/lucy/docs/en/music/index.md): How Lucy plays and pauses music, what every switch does and which words to use.
+
+## Документация
+
+- [Музыка](https://kiyo-co.com/lucy/docs/music/index.md): Как Lucy включает и останавливает музыку, что делает каждый переключатель и какими словами её просить.
+
+## Website
+
+- [Lucy](https://kiyo-co.com/lucy/en/)
+- [Privacy policy](https://kiyo-co.com/privacy/)
+- [Terms of use](https://kiyo-co.com/terms/)
