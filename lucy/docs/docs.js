@@ -477,6 +477,8 @@
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.('a[href^="lucy:"]'); if (!a) return;
+    /* Вели мышкой, чтобы выделить и скопировать текст: это не нажатие. */
+    const picked = getSelection(); if (e.detail && picked && !picked.isCollapsed && picked.containsNode(a, true)) { e.preventDefault(); return; }
     const ru = root.lang === "ru";
     if (window.docsPath) { e.preventDefault(); return tell(ru ? "Здесь только показ. На сайте эта кнопка откроет место в Lucy." : "This is a preview. On the site this button opens the place in Lucy."); }
     /* Lucy или вопрос браузера забирают окно себе. Ничего не случилось: её нет или она старая. */
