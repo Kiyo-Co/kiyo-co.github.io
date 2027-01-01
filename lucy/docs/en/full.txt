@@ -1,0 +1,1998 @@
+# Lucy documentation
+
+What Lucy can do, what every setting does and which words to use.
+
+Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/
+
+## What makes Lucy interesting
+
+- **Music and buttons in the background while you play**: Lucy plays songs in Yandex Music and Spotify and presses buttons in other supported apps without bringing them forward. The game stays on screen, and the mouse, keyboard and gamepad stay yours. https://kiyo-co.com/lucy/docs/en/music/#music-in-game
+- **Voice macros**: One word, and Lucy presses the keys in your game. https://kiyo-co.com/lucy/docs/en/macros/
+- **Scenarios**: One phrase runs many actions in order. A scenario can also start by itself. https://kiyo-co.com/lucy/docs/en/scenarios/
+- **Speech is recognized on your PC**: Recognition works offline. AI is optional and connected separately. https://kiyo-co.com/lucy/docs/en/start/#what-is
+
+## Sections
+
+- Getting started: https://kiyo-co.com/lucy/docs/en/start/
+- Name and voice: https://kiyo-co.com/lucy/docs/en/voice/
+- Quick commands: https://kiyo-co.com/lucy/docs/en/commands/
+- Music: https://kiyo-co.com/lucy/docs/en/music/
+- Macros: https://kiyo-co.com/lucy/docs/en/macros/
+- Scenarios: https://kiyo-co.com/lucy/docs/en/scenarios/
+- Notes: https://kiyo-co.com/lucy/docs/en/notes/
+- Computer: https://kiyo-co.com/lucy/docs/en/computer/
+- AI: https://kiyo-co.com/lucy/docs/en/ai/
+- Phone and smart home: https://kiyo-co.com/lucy/docs/en/phone/
+
+## Getting started in Lucy
+
+First launch, first command and where to find things in Lucy.
+
+Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/start/
+
+### What Lucy is
+
+Lucy controls your PC by voice: she opens apps, plays music, presses keys in games, sets timers and answers questions.
+
+You don't have to leave your game. Lucy starts a song or presses a button in an app in the background, and the mouse, keyboard and gamepad stay yours. Read more: [Music stays out of your game](https://kiyo-co.com/lucy/docs/en/music/#music-in-game).
+
+Speech is recognized right on your PC, offline. The internet is needed for weather, exchange rates, cloud AI and for downloading voices and models.
+
+You need Windows 10 or 11 and a microphone. A built-in laptop one works too.
+
+### First launch
+
+Lucy walks you through the setup. It takes about a minute, and any step can be skipped and done later.
+
+1. Choose a microphone and say something. If the bar moves, Lucy hears you.
+2. Set your city and currency, so weather and exchange rates work without extra words.
+3. Choose the voice Lucy answers with.
+4. Say her name a few times so Lucy hears you better.
+5. Say your first command.
+
+### Your first command
+
+Every command works the same way: the name, then what to do. Lucy plays a short sound when she hears her name.
+
+| Say | What happens |
+|---|---|
+| “Lucy, open Notepad” | Opens the app |
+| “Lucy, volume 30” | Sets the PC volume to 30% |
+| “Lucy, what's the weather” | Tells the weather in your city |
+| “Lucy, timer for 5 minutes” | Sets a timer |
+| “Lucy, undo that” | Puts things back if the action can be undone |
+| “Lucy, stop” | Stops talking and stops what she is doing |
+
+You can say it all at once, or say the name, wait for the sound and then finish.
+
+### Command window
+
+When you can't talk, type the command instead. The command window opens on top of everything and understands the same phrases, no name needed.
+
+Where: Settings → Other → Command window
+
+##### Keyboard shortcut
+
+Default: Ctrl+Alt+O.
+
+Opens and hides the command window. You can set your own.
+
+##### How to open
+
+Default: With a shortcut.
+
+Instead of a shortcut, the window can open with a double press of Ctrl. Double Ctrl doesn't work in games.
+
+##### Hold to talk
+
+Default: On.
+
+Hold the shortcut for a second and speak without the name. Handy in games or when it's noisy.
+
+Example: You hold Ctrl+Alt+O and say “open discord”. Discord opens, no name needed.
+
+Who it's for: if you play games or spend time in calls.
+
+##### Where to open
+
+Default: As usual.
+
+The window appears in the middle of the screen or above the taskbar widget.
+
+##### Show replies on screen
+
+Default: Always.
+
+Shows the reply as a card: always, except in games and full-screen videos, or never.
+
+Who it's for: if the cards get in your way in games.
+
+### Where to find things
+
+The main sections are on the left in Lucy's window. Here is what each one holds.
+
+| Section | What it is |
+|---|---|
+| Home | The microphone switch, your last phrase and tips |
+| Quick commands | Apps, games, folders and sites Lucy opens |
+| Macros | Keys in games from a single word |
+| Scenarios | Many actions from one phrase, integrations and app windows |
+| Notes | Everything you asked her to remember |
+| Computer | Music, search, Windows commands, widget and request history |
+| AI | Answers to any question |
+| Settings | Name, microphone, voice, character, phone and smart home |
+
+You don't have to look for it yourself. Ask Lucy “where do I change the voice” and she opens the right place.
+
+Where: Settings
+
+### Starting with Windows
+
+Where: Settings → Other → Startup
+
+##### Start with Windows
+
+Default: On.
+
+Lucy starts in the tray with no window and listens right away.
+
+Who it's for: almost everyone: otherwise you have to open Lucy yourself.
+
+Closing the window doesn't turn Lucy off, she stays in the tray and keeps listening. To quit, right-click the tray icon and choose “Exit”.
+
+### Common problems
+
+#### Lucy doesn't respond to her name
+
+Open Settings → Microphone and look at “Microphone level”. If it doesn't move, the wrong microphone is chosen or it's muted in Windows. If it moves but Lucy stays silent, set “Name sensitivity” to High and go through “Train name recognition”.
+
+#### Lucy won't start
+
+After two crashes in a row Lucy opens in safe mode by herself: no widget, graphics card or plugins. Turn the parts on one at a time in Settings → Other → “Safe mode” to find the cause.
+
+#### The PC is slow and Lucy uses a lot of memory
+
+Open Settings → Other → “Full saver” and press “Save everything”. “Restore previous” undoes it.
+
+
+## Name and voice in Lucy
+
+How to call Lucy so she hears you, which voice she answers with and what works without the name.
+
+Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/voice/
+
+### The name
+
+Where: Settings → General
+
+##### Assistant name
+
+Default: Lucy.
+
+The name she answers to. You can type your own, names with two or three syllables work best. The default name is heard best because it has its own neural network.
+
+##### How to call me
+
+Default: Just the name.
+
+Just “Lucy”, “Hey, Lucy” or “Ok, Lucy”. With a word in front there are fewer accidental triggers.
+
+Who it's for: if someone at home has the same name.
+
+##### Gender
+
+Default: Match the name.
+
+Feminine or masculine. It matters in Russian, where verbs change.
+
+##### Name sensitivity
+
+Default: Normal.
+
+Not responding: set High. Waking up by mistake: set Low.
+
+##### Command right after the name
+
+Default: On.
+
+You can say the name and the command without a pause.
+
+Example: “Lucy, open Steam” in one breath. Steam opens, no need to wait for the sound.
+
+### Helping her hear you
+
+Where: Settings → Microphone
+
+1. Choose the right microphone. If it's unplugged, Lucy waits until it's back.
+2. Stay silent and watch “Microphone level”. If it's bright in silence, the microphone picks up other sound.
+3. Press “Train name recognition” and say the name 8 times the way you usually do. Everyone who calls her should record.
+
+##### Train name recognition
+
+Remembers how you say the name. The recording stays on the PC.
+
+Who it's for: if Lucy only hears you some of the time.
+
+##### Learn from my calls
+
+Default: On.
+
+Every successful call helps Lucy recognize you. The sound stays on this PC.
+
+##### Watch a movie with me
+
+Default: Off.
+
+While a movie or game runs, Lucy sometimes quietly asks you to call her to learn to hear you over noise.
+
+Who it's for: if you listen through speakers.
+
+##### What I heard
+
+Recent phrases as Lucy understood them. Use “That was the name” and “Wasn't me” to correct her.
+
+#### Noise and speakers
+
+Where: Settings → General → Hearing
+
+##### Noise suppression
+
+Default: On.
+
+Removes fan hum and background noise.
+
+##### Ignore own speakers
+
+Default: On.
+
+Removes your speakers' sound from the microphone, so you can call Lucy over music and interrupt her.
+
+##### Headphones mode
+
+Default: On.
+
+With headphones there's no echo to remove, so the name is heard better. With speakers it switches back by itself.
+
+##### Adapts to noise
+
+Default: Off.
+
+Listens harder for the name in noise and normally in silence. Uses a little CPU.
+
+##### Clean sound (trial)
+
+Default: Off.
+
+Removes microphone hiss and ringing. If Lucy hears you worse, turn it off.
+
+### Only known voices
+
+Where: Settings → Microphone → Only known voices
+
+Lucy can obey only people whose voice is recorded. Voices from Discord, videos and streams are ignored.
+
+1. Download the voice model. It runs on your PC, your voice never leaves it.
+2. Press “Add voice” and read the phrases on screen.
+3. Turn on “Check voice before every command”.
+
+##### Check voice before every command
+
+Default: Off.
+
+Compares the voice with the recorded ones. If it isn't recognized, the command doesn't run.
+
+Who it's for: if you don't live alone or you stream.
+
+##### Strictness
+
+Default: Normal.
+
+Not obeying you: Soft. Obeying others: Strict.
+
+##### Own phrases
+
+Default: Empty.
+
+The same phrase can mean different things for different people.
+
+Example: Two people say “my music”. Each one gets their own.
+
+Families sharing one PC.
+
+### Commands without the name
+
+Where: Settings → No name
+
+Short commands can work without the name. Say just the command: “pause” works, “pause it, I'm stepping away” doesn't. AI questions always need the name.
+
+##### Macros
+
+Default: On.
+
+Words from Macros, for example “shield”.
+
+Who it's for: gamers: there's no time for a name in a fight.
+
+##### Timer
+
+Default: Off.
+
+“Timer for 5 minutes”, “cancel timer”.
+
+##### Screenshot and clip
+
+Default: Off.
+
+“Screenshot”, “clip that”.
+
+##### Lock
+
+Default: Off.
+
+“Lock the computer”.
+
+##### Quick commands
+
+Default: Off.
+
+“Open …” and “close …” without the name.
+
+##### Your phrases
+
+Default: Empty.
+
+Any command Lucy knows, said in full.
+
+Example: You added “open discord” and say it. Discord opens without the name.
+
+##### Only short phrases in games
+
+Default: On.
+
+In games Lucy treats long phrases as conversation and skips them.
+
+Music and volume without the name are covered in Music.
+
+#### Other ways to call
+
+Where: Settings → General → More hearing settings
+
+##### Listen for a follow-up
+
+Default: No, only by name.
+
+For 7 seconds after a command you don't need the name. Turn it on after commands, or after commands and answers.
+
+Example: “Lucy, louder”, then just “louder”. The volume goes up again.
+
+##### Double clap (Beta)
+
+Default: Off.
+
+Two claps or snaps instead of the name. They can make Lucy listen, pause music or run your command.
+
+##### Gamepad push-to-talk
+
+Default: Off.
+
+Hold a button combo on the gamepad and speak without the name.
+
+Who it's for: if you play with a gamepad.
+
+### Reply voice
+
+Where: Settings → Voice and sounds
+
+##### Speak replies
+
+Default: On.
+
+AI answers, weather and timers are spoken. Turn it off and Lucy replies with text.
+
+##### Voices
+
+Choose and download a voice, each one has a “Listen” button. Download a Russian and an English voice and each reads its own language. They work offline.
+
+##### Speech rate
+
+Default: Normal.
+
+Slower, normal or faster.
+
+##### Quieter at night
+
+Default: Off.
+
+From 23:00 to 8:00 Lucy speaks quietly and briefly, the rest is on screen.
+
+Who it's for: if you stay up while others sleep.
+
+##### “Stop” with a shortcut
+
+Cuts off speech, an AI answer or a scenario at once. If it isn't set, Ctrl+Alt+Backspace works while Lucy is busy.
+
+#### Sounds
+
+##### Sounds
+
+Default: On.
+
+Short sounds for the name, a finished command, an error and a timer.
+
+##### Sound theme
+
+Changes all sounds at once. You can also change each one.
+
+##### Where Lucy plays
+
+Default: Same as Windows.
+
+The device for Lucy's voice and sounds.
+
+Example: You stream and choose headphones. Only you hear Lucy.
+
+Streamers.
+
+### How Lucy understands you
+
+Where: Settings → General → Hearing
+
+| Say | What happens |
+|---|---|
+| “no, I said open steam” | Corrects the last command and remembers the fix |
+| “what did you just do” | Tells how she understood your last phrase and what she did |
+
+##### Wait for the full command
+
+Default: 4 s.
+
+If you pause mid-sentence, Lucy waits.
+
+Who it's for: if you think mid-sentence.
+
+##### “Did you mean…”
+
+Default: On.
+
+If a command isn't clear, Lucy offers two or three similar ones. Say “the first one” or click.
+
+##### Remembers what you're talking about
+
+Default: On.
+
+Understands “it” after the previous command.
+
+Example: “Lucy, open Steam”, then “Lucy, close it”. Steam closes.
+
+##### Understand by meaning
+
+Default: Off.
+
+Understands your own wording offline and without AI. Downloads 135 MB once and uses about 200 MB of memory.
+
+Example: “Lucy, hide all the windows”. The windows minimize.
+
+##### My words
+
+Default: Empty.
+
+Add the correct spelling of games, apps and names that Lucy gets wrong.
+
+#### Voice typing
+
+| Say | What happens |
+|---|---|
+| “type hello, back in an hour” | Types the text at the cursor |
+| “start voice typing” | Types everything you say at the cursor |
+| “stop”, “cancel” | Turns voice typing off and keeps the text. Esc, the Stop shortcut and the “Stop voice typing” button in the widget and the command window do the same |
+
+##### Clean voice typing
+
+Default: On.
+
+Leaves out “um”, “uh” and repeated words.
+
+##### Numbers as digits
+
+Default: On.
+
+Types “twenty five” as “25”.
+
+##### No period in chats
+
+Default: On.
+
+In messengers there's no period at the end of a message.
+
+### Common problems
+
+#### Lucy wakes up by herself
+
+Press “Wasn't me” next to the phrase in Settings → Microphone → What I heard: Lucy saves the sound to learn to skip it. If it happens often, set the sensitivity to Low or use “Hey, Lucy”.
+
+#### Doesn't hear over music
+
+Check that “Ignore own speakers” is on and the sound comes from the PC Lucy runs on. She can't remove the sound of a TV or someone else's speaker.
+
+#### Lucy doesn't speak
+
+The voice may not be downloaded. Open Settings → Voice and sounds and check that a voice is downloaded and “Speak replies” is on.
+
+
+## Quick commands in Lucy
+
+How to open and close apps, games, folders and sites with your own words.
+
+Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/commands/
+
+### Getting started
+
+Where: Quick commands
+
+1. Press “Find apps”. Lucy looks in the Start menu, on the desktop, in Steam and Epic Games.
+2. Add the ones you use.
+3. Say “Lucy, open discord”.
+
+The “Close …” command appears by itself, you don't have to add it.
+
+| Say | What happens |
+|---|---|
+| “open discord” | Opens the app or shows its window |
+| “close discord” | Closes the app |
+| “switch to discord” | Brings the window to the front |
+| “open youtube” | Opens a popular site, no need to add it |
+| “open downloads” | Opens a Windows folder |
+
+### Your own command
+
+An app, shortcut, folder, game or site can become a command.
+
+1. Open “My apps”.
+2. Type the word after “Open” and choose a file, folder or link.
+3. Press “Add”.
+
+Even faster: drag an app, shortcut, folder or link onto Lucy's window and let go.
+
+##### Add another word for this app
+
+One app can have any number of words.
+
+Example: Visual Studio Code has the word “code”. “Lucy, open code” opens the editor.
+
+Who it's for: if you have your own names for apps.
+
+##### New section
+
+Sorts cards into sections: games, work, study. To move a card, choose the section on it.
+
+Who it's for: if you have a lot of commands.
+
+##### Keyboard shortcut
+
+Opens the app with keys, no voice.
+
+##### Desktop shortcut
+
+Puts the command on your desktop. A double-click runs it.
+
+##### Try it
+
+Type a phrase and see what Lucy does.
+
+### How windows open
+
+Where: Scenarios → App windows
+
+For each app you can choose how its window appears: full screen, minimized or in its own place.
+
+1. Choose an app and “In its own place”.
+2. Put the window where you like and press “Remember the place”.
+
+##### App windows
+
+The window takes its place when you open the app through Lucy.
+
+Example: You always want Discord on the second monitor. “Lucy, open discord” and it's there right away.
+
+Who it's for: if you have several monitors.
+
+### Common problems
+
+#### Lucy didn't find my app
+
+Drag its shortcut onto Lucy's window or add the path by hand in “My apps”.
+
+#### The card says the app was uninstalled
+
+The file is gone from the old path, which happens after an update or reinstall. Find the app again and press “Replace”.
+
+#### The wrong thing opens
+
+The word probably sounds like another one. Give the app a second word that's easier to say.
+
+
+## Music in Lucy
+
+How Lucy plays and pauses music, what every switch does and which words to use.
+
+Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/music/
+
+### Getting started
+
+Lucy controls the player already installed on your PC. Yandex Music and Spotify get full control. Pause, next track and volume work with any player and with videos in the browser.
+
+1. Add Yandex Music or Spotify to “Quick commands”.
+2. Open Computer → Main and turn on “Control music in the background”.
+3. Say “Lucy, play my liked songs”.
+
+If the player was opened without Lucy, the first command restarts it once. The song stops for a couple of seconds. After that everything happens in the background and your game stays on screen.
+
+##### Control music in the background
+
+Default: Off.
+
+Lucy presses buttons inside Yandex Music and Spotify without showing their windows. Without it “play my liked songs”, likes, playlists and startup with the PC don't work. Keep in mind: while it's on, other apps on this PC can control the player too.
+
+Example: You're in a game and say “Lucy, play my liked songs”. Music starts and the game stays on screen.
+
+Who it's for: anyone who listens to Yandex Music or Spotify.
+
+### Music stays out of your game
+
+You're playing and say “Lucy, play my liked songs”. Lucy presses the right buttons inside the player herself. The game stays on screen, and the mouse, keyboard and gamepad stay yours.
+
+| Player | What works in the background |
+|---|---|
+| Yandex Music, Spotify | Liked songs, playlists, song search, likes, repeat |
+| Another player, A video in the browser | Pause, next track and volume |
+
+Yandex Music and Spotify need two things: “Control music in the background” is on, and Lucy opened the player. If you opened it yourself, Lucy restarts it once. It's best to do this before you play.
+
+Lucy can press buttons in other apps the same way. How to set it up: [Buttons in apps while you play](https://kiyo-co.com/lucy/docs/en/scenarios/#scenario-press).
+
+### Voice commands
+
+Say Lucy's name before each phrase. You don't have to memorize exact words: “turn it down” and “quieter” mean the same.
+
+#### Any player
+
+| Say | What happens |
+|---|---|
+| “pause”, “resume” | Pauses or resumes a song or a video |
+| “next track”, “previous track” | Changes the track |
+| “skip forward 30 seconds”, “go back 10 seconds” | Seeks the song or video |
+| “what's playing” | Names the artist and the song |
+| “volume 30”, “louder”, “quieter” | Changes the volume of the whole PC |
+| “spotify volume 30” | Changes the volume of one app only |
+| “mute”, “unmute” | Mutes and unmutes the PC |
+
+#### Yandex Music
+
+| Say | What happens |
+|---|---|
+| “play my liked songs” | Plays your liked songs |
+| “play calm from my liked songs” | Plays liked songs that match a mood |
+| “play my vibe” | Plays My Vibe |
+| “play calm music for work” | Plays My Vibe with those settings |
+| “play song Believer”, “play music by Michael Jackson” | Finds it and plays the first match |
+| “play podcast history” | Finds and plays a podcast |
+| “play similar songs” | Plays songs like the current one |
+| “add Believer to the queue” | Puts the song next |
+| “what's in the queue” | Names the next tracks |
+| “like this song”, “remove the like”, “dislike this song” | Rates the current track |
+| “put this song on repeat”, “shuffle the songs” | Turns on repeat or shuffle |
+
+#### Spotify
+
+| Say | What happens |
+|---|---|
+| “play my liked songs on spotify” | Plays Liked Songs |
+| “play my mix”, “play daily mix 2” | Plays your mix |
+| “like this song” | Adds the track to Liked Songs |
+
+### Yandex Music
+
+Where: Scenarios → Integrations → Yandex Music
+
+The card works once Yandex Music is in Quick commands. The line under its name shows whether Lucy can see the player.
+
+#### Startup
+
+##### When the PC turns on
+
+Default: Off.
+
+Opens Yandex Music minimized right after you sign in to Windows. Lucy itself must start with Windows too. Doesn't work with the Microsoft Store version.
+
+Example: You turn on the PC and say “Lucy, play my liked songs”. The song starts right away, no need to open the player.
+
+Who it's for: if you listen to music every day.
+
+##### Together with Lucy
+
+Default: Off.
+
+Opens Yandex Music when you start Lucy.
+
+Who it's for: if you start Lucy yourself rather than with the PC.
+
+##### Window after launch
+
+Default: Minimized.
+
+How the player window appears: minimized, full screen or in its own place. For its own place, arrange the window and press “Remember the place”.
+
+Who it's for: if your player lives on a second monitor.
+
+#### What to play by voice
+
+##### Liked
+
+Default: Always.
+
+Plays your liked songs. Add a mood and Lucy picks only the matching tracks.
+
+Example: “Lucy, play calm from my liked songs”. Calm tracks from your likes start playing.
+
+##### My Vibe
+
+Default: Off.
+
+Lets you start My Vibe, an endless mix based on your taste.
+
+Example: “Lucy, play my vibe”. My Vibe starts.
+
+Who it's for: if you don't want to pick songs yourself.
+
+##### Mood
+
+Default: Off.
+
+Lets you ask for music by mood: energetic, fun, calm or sad.
+
+Example: “Lucy, play energetic music”. My Vibe switches to energetic tracks.
+
+##### Vibe settings
+
+Default: Off.
+
+Lets you fine-tune My Vibe: for work, sleep, sport, the road or the morning, or unfamiliar, popular and liked tracks.
+
+Example: “Lucy, play calm music for work”. My Vibe starts with calm tracks for work.
+
+##### Your playlists
+
+Default: Empty.
+
+Lucy finds a Yandex Music playlist by its name with no setup. Here you can give a playlist your own word if its name is long or awkward to say.
+
+Example: “Lucy, play the gaming playlist”. The playlist you named “gaming” starts playing.
+
+Who it's for: if you keep your own playlists.
+
+##### Where to look for a playlist
+
+Default: Everywhere.
+
+Where Lucy looks for a playlist by name. “Pinned”: only the ones pinned on the left, the fastest way. “My playlists”: the Collection, your own playlists and the ones you liked. “Everywhere”: pinned ones first, then the Collection. If you don't have such a playlist, Lucy searches all of Yandex Music.
+
+Example: “Lucy, play the workout playlist”. Your playlist with that name starts playing.
+
+#### Current song
+
+##### Repeat and shuffle
+
+Default: On.
+
+Turns repeat and shuffle on and off.
+
+Example: “Lucy, put this song on repeat”. The song plays on a loop.
+
+##### Similar songs and queue
+
+Default: On.
+
+Plays music like the current track and adds songs to the queue. A song normally goes next. Say “to the end of the queue” to put it last.
+
+Example: “Lucy, add Believer to the queue”. Believer plays after the current song.
+
+##### Like
+
+Default: On.
+
+Adds and removes a like on the current song.
+
+Example: “Lucy, like this song”. The song goes to your liked songs.
+
+##### Dislike
+
+Default: Off.
+
+Dislikes the song: the player skips it and stops suggesting it. Off by default so it can't happen by accident.
+
+Example: “Lucy, dislike this song”. The song changes and won't come back in My Vibe.
+
+Who it's for: if you train your recommendations.
+
+#### No name
+
+##### Like without the name
+
+Default: Off.
+
+While Yandex Music plays, just say “like”. No need to say Lucy's name. It may trigger if someone says the word nearby.
+
+Example: “Like”. Lucy likes the song.
+
+Who it's for: if you like songs often and sit alone.
+
+##### Dislike without the name
+
+Default: Off.
+
+The same for the word “dislike”. Turn on the regular Dislike first.
+
+#### Together
+
+##### Listen together (Beta)
+
+Default: Off.
+
+You and your friends hear the same song. One person presses “Create a room” and shares the code, the others enter it and press “Join”. Anyone can pause or change the track. PCs differ by about a second.
+
+Example: You and a friend share a game and a room. You start a song and it plays for both of you.
+
+Who it's for: everyone in the room needs Lucy and Yandex Music with a subscription.
+
+### Spotify
+
+Where: Scenarios → Integrations → Spotify
+
+Lucy controls the Spotify app on your PC. You don't need to sign in through Lucy.
+
+##### Startup
+
+Default: Off.
+
+“When the PC turns on”, “Together with Lucy” and “Window after launch” work the same way as for Yandex Music.
+
+##### Liked Songs
+
+Default: Always.
+
+Plays your Liked Songs.
+
+Example: “Lucy, play my liked songs on Spotify”. Your Liked Songs start in Spotify.
+
+##### My mix
+
+Default: Always.
+
+Plays your Daily Mix. You can name its number.
+
+Example: “Lucy, play daily mix 2”. Daily Mix 2 starts.
+
+##### Like in Spotify
+
+Default: On.
+
+Adds the song to your likes. Lucy can't remove a like there: do it in Spotify itself.
+
+Example: “Lucy, like this song”. The song appears in Liked Songs.
+
+### Volume and other sounds
+
+Where: Computer → Main
+
+##### Lower volume while I listen and reply
+
+Default: On.
+
+Music gets quieter while Lucy listens and replies. Then the volume comes back by itself.
+
+Example: A loud song is playing and you say “Lucy, what time is it”. The music fades, Lucy answers, the music returns.
+
+Who it's for: almost everyone. It helps Lucy hear you.
+
+##### When another app plays sound
+
+Default: Music quieter.
+
+What to do with music when a video or a voice message starts: leave it alone, make it quieter or pause it. The music comes back afterwards.
+
+Example: Music is playing and you open a voice message in Telegram. The music gets quieter while the message plays.
+
+Who it's for: if you watch videos or listen to voice messages over music.
+
+##### What triggers it
+
+Default: Music, video and voice messages.
+
+Which sounds count. “Voice messages only” ignores videos. “Any sound” reacts to games and notifications too.
+
+##### How much quieter
+
+Default: Much quieter.
+
+Three levels: “Barely audible”, “Much quieter” and “A bit quieter”.
+
+#### Volume step
+
+Where: Settings → Other
+
+##### “Louder” and “quieter” step
+
+Default: 10%.
+
+How much “louder” and “quieter” change the volume. From 1 to 25%.
+
+Example: Volume is 40 and you say “Lucy, louder”. It becomes 50.
+
+If 10% is too much or too little for your speakers.
+
+#### Commands without the name
+
+Where: Settings → No name
+
+##### Music and video
+
+Default: On.
+
+“Pause”, “next” and “back” work without Lucy's name.
+
+Example: “Pause”. The song pauses.
+
+Turn it off if Lucy pauses because of people talking nearby.
+
+##### Volume
+
+Default: On.
+
+Three switches inside. “Louder and quieter” is on. “Volume by number” and “Mute” are off.
+
+Example: “Quieter”. The volume drops by one step.
+
+### Music by name
+
+Where: Computer → Main → Music by name
+
+##### “Play song …”
+
+Default: Yandex Music.
+
+Where to look for a song you name: Yandex Music or Spotify. Lucy plays the first match.
+
+Example: “Lucy, play song Believer”. Believer plays in the chosen player.
+
+Switch it if you use Spotify.
+
+##### “What's playing”
+
+Default: Just say it.
+
+Lucy names the song. She can also open a search for it: only for music from the browser, or always.
+
+Example: A clip plays in the browser and you say “Lucy, what's playing”. Lucy names it. With “Look up music from the browser” she also finds it.
+
+### Recognize a song
+
+If a song plays in a video, a game or in the room, Lucy listens for about 10 seconds, names it and opens a search.
+
+| Say | What happens |
+|---|---|
+| “recognize this song”, “shazam this” | Listens to the PC sound |
+| “what song is playing in the room” | Listens through the microphone |
+
+Lucy sends Shazam a digital fingerprint, not a recording. Speech can't be restored from it.
+
+##### Recognize a song
+
+Default: On.
+
+Allows the command. You'll find it in Computer → Windows shortcuts → Sound and music.
+
+##### Recognize songs via the phone
+
+Default: On.
+
+If the PC can't recognize it, your phone with the Lucy app listens instead. The setting is in Settings → Phone.
+
+Who it's for: if your phone is connected.
+
+### Sleep timer
+
+Where: Computer → Main → Sleep timer
+
+The music fades out and pauses at the time you choose.
+
+| Say | What happens |
+|---|---|
+| “sleep timer for 30 minutes” | Starts the timer |
+| “how long until sleep” | Says how much is left |
+| “extend the sleep timer by 15 minutes” | Adds time |
+| “cancel the sleep timer” | Cancels the timer |
+
+##### Right away
+
+Default: Nothing.
+
+What to do right after the command: nothing, turn the screen off or lock the PC.
+
+Example: You're in bed and say “Lucy, sleep timer for 30 minutes”. With “Turn the screen off” the room goes dark at once and music plays for half an hour more.
+
+##### At the end
+
+Default: Pause only.
+
+What to do when time is up: just pause, turn the screen off, lock, sleep or shut down the PC.
+
+Pick “Shut the PC down” if you fall asleep to music.
+
+##### No time said
+
+Default: 30 minutes.
+
+How long the timer runs if you just say “sleep timer”.
+
+### Taskbar widget
+
+Where: Computer → Widget
+
+A small player right on the taskbar: artwork, title, buttons and progress. It hides in full-screen games.
+
+##### Taskbar widget
+
+Default: Off.
+
+Shows the widget. Works when the taskbar is at the bottom or top of the screen.
+
+Who it's for: if you want to see the song and change it with the mouse.
+
+##### Artwork, player buttons, track progress
+
+Default: On.
+
+What the widget is made of. Each part can be hidden separately.
+
+Hide parts if the taskbar is crowded.
+
+##### Like, dislike and shuffle buttons
+
+Default: Off.
+
+Add buttons to the widget. Like works with Yandex Music and Spotify, dislike only with Yandex Music.
+
+##### Seek with the bar
+
+Default: Off.
+
+Click the progress bar to seek. Off so you don't hit it by accident.
+
+##### Volume with the wheel
+
+Default: On.
+
+Scroll over the widget to change the volume.
+
+##### Equalizer
+
+Default: Off.
+
+Bars that move with the music. They don't change the sound.
+
+##### Hide music when paused
+
+Default: Off.
+
+Removes the player from the taskbar while music is paused. “Hide after pause in” sets a delay of up to 10 seconds.
+
+##### Match artwork color
+
+Default: On.
+
+Tints the widget with the artwork colors.
+
+##### Timer next to the music
+
+Default: On.
+
+Shows a running timer next to the player instead of replacing it.
+
+##### Whose music to show
+
+Default: All players.
+
+Which players to follow: all, only checked ones or all except checked.
+
+Example: You choose “All except checked” and check the browser. Browser videos no longer show up in the widget.
+
+##### Work more precisely
+
+Default: Off.
+
+Updates the widget, lyrics and in-game animations more often. Motion is smoother but the PC works harder.
+
+For powerful PCs only.
+
+### Song lyrics
+
+Where: Computer → Widget → Song lyrics
+
+Lucy shows lyrics in time with the song, karaoke style. Lyrics come from the open LRCLIB database, so some songs don't have them.
+
+| Say | What happens |
+|---|---|
+| “show the lyrics” | Shows lyrics in the widget |
+| “show the lyrics on screen” | Shows big lyrics on screen |
+| “hide the lyrics” | Hides the lyrics |
+
+##### In the widget (Beta)
+
+Default: Off.
+
+Shows the current line in the widget. “As the main line” puts it in place of the song title.
+
+##### Big on screen (Beta)
+
+Default: Off.
+
+Shows the line in big letters over all windows. Choose the place, bottom or top, and a text size from 18 to 72.
+
+Who it's for: if you like to sing along.
+
+##### Line style
+
+Default: Karaoke.
+
+How a line appears: Karaoke, Word by word, Smooth, Wave, Pop up, Typewriter or Neon.
+
+##### Wrong lyrics
+
+Buttons for the current song. “Earlier” and “Later” shift lines by half a second, “Another version” picks different lyrics, “Don't show lyrics for this song” hides them for good.
+
+### Common problems
+
+#### Lucy replies but music doesn't start
+
+Check that Yandex Music or Spotify is in Quick commands and that Computer → Main → “Control music in the background” is on. Then open the player's card in Scenarios → Integrations. If it says the player wasn't opened through Lucy, restart it with the button there.
+
+#### The player restarted by itself
+
+The player was opened without Lucy and she needed access to it. It happens once. To avoid it, turn on “When the PC turns on” in the player's card.
+
+#### The player starts with Windows on its own, not through Lucy
+
+Turn it off in Windows Settings → Apps → Startup. Then turn on “When the PC turns on” in Lucy.
+
+#### The wrong song plays
+
+Name the artist too: “Lucy, play song Believer by Imagine Dragons”. Lucy plays the first match the player finds.
+
+#### Music gets quieter by itself
+
+That's “When another app plays sound”: a video or a voice message started. Choose “Leave music alone” in Computer → Main.
+
+#### Music pauses while people talk
+
+Lucy heard “pause” without her name. Turn off “Music and video” in Settings → No name.
+
+#### Buttons and the widget don't see the player
+
+Sometimes the Windows service behind media players hangs. Say “Lucy, fix the media player” and Lucy restarts it. Windows will ask for permission.
+
+#### No lyrics, or they run late
+
+If there are no lyrics, LRCLIB doesn't have them. If lines run early or late, use “Earlier” and “Later”. Timing is best when Yandex Music is opened through Lucy.
+
+
+## Macros in Lucy
+
+One word, and Lucy presses the keys in your game.
+
+Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/macros/
+
+### Your first macro
+
+Where: Macros
+
+1. Type a word, for example “shield”.
+2. Click the field and press the keys Lucy should repeat.
+3. Press “Add”.
+4. In the game, say “shield” or “Lucy, shield”.
+
+A macro fires only when the word is said on its own. “Which shield is better” presses nothing.
+
+To stop a macro, press Esc or say “Lucy, stop”.
+
+### Steps by hand
+
+Press “Type manually” if you need pauses, holds or the mouse. Steps are separated by commas and run in order.
+
+| Type | What it is |
+|---|---|
+| 1, wait 100, Q | Presses 1, waits 100 ms and presses Q |
+| hold W 2s | Holds W for two seconds |
+| spam E 20 | Presses E 20 times in a row |
+| down Shift, 2, release Shift | Presses 2 with Shift held down |
+| right click, click 500 300 | Clicks the mouse, also at a point on screen |
+| scroll down 3 | Scrolls the wheel three notches |
+| type gg wp | Types the text |
+
+##### Type manually
+
+Default: Off.
+
+Switches the field from recording keys to text.
+
+Who it's for: if you need exact pauses.
+
+### Keys by voice, no macro
+
+You don't need a macro for a one-off press.
+
+| Say | What happens |
+|---|---|
+| “press enter” | Presses the key |
+| “hold shift 3 seconds” | Holds the key |
+| “spam Q 5 times” | Presses it several times in a row |
+
+### Game profiles
+
+Where: Macros → Game profiles
+
+The same word can press different keys in different games. Make a profile for each game, and its macros work only while it's on.
+
+1. Type the game's name and press “Add profile”.
+2. Set the game's exe and the profile turns on with the game.
+3. Choose the profile on your macros. “Always” means the macro works everywhere.
+
+| Say | What happens |
+|---|---|
+| “turn on Dota macros” | Turns on the game profile |
+| “turn off Dota macros” | Turns it off |
+
+##### Turn on automatically
+
+The profile turns on when the game starts and off when it closes.
+
+Who it's for: if you play several games.
+
+##### Profile
+
+Default: Always.
+
+Which game this macro works in.
+
+##### Keyboard shortcut
+
+Runs the macro with keys, no voice.
+
+##### Macro is on
+
+Default: On.
+
+Turns the macro off without deleting it.
+
+### Common problems
+
+#### I say the word but nothing happens in the game
+
+If the game runs as administrator, run Lucy as administrator too. Otherwise Windows won't let her press keys. Also check that the game's profile is on.
+
+#### Can macros get me banned
+
+Yes, in some games. Games with anti-cheat, such as Valorant and FACEIT, may forbid keys pressed by a program. Check your game's rules before turning macros on.
+
+#### A macro fired while I was talking
+
+Use a word you rarely say on its own, or turn off “Macros” in Settings → No name. Then the macro fires only after the name.
+
+
+## Scenarios in Lucy
+
+One phrase runs many actions in order. Or the scenario starts by itself.
+
+Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/scenarios/
+
+### Your first scenario
+
+Where: Scenarios
+
+1. Press “New scenario” and type a phrase, for example “game mode”.
+2. Add steps: click the blocks or drag them.
+3. Put the steps in order and press “Save”.
+4. Say “Lucy, game mode”.
+
+A scenario like this can open Steam and Discord, switch the sound to headphones and set the volume to 40.
+
+To stop a scenario, press Esc or say “Lucy, stop”.
+
+##### Suggested scenarios
+
+Ready-made scenarios for apps on your PC. One click adds them.
+
+Who it's for: if you're just starting.
+
+### Blocks
+
+A scenario is made of blocks. They run from top to bottom.
+
+#### Basic
+
+| Block | What it is |
+|---|---|
+| Open, Close | An app, game, folder or site |
+| Command | Any phrase Lucy understands by voice |
+| Windows action | Volume, brightness, desktop and more |
+| Pause | Waits seconds or minutes |
+| Keys, Hold, Spam, Text | Press, hold, press many times, type |
+| Click, Scroll | The mouse at a point on screen |
+| Press in app | Finds a button by its name and presses it without moving the mouse |
+| Window layout | Puts windows in the places you saved |
+
+If you can choose between “Click” and “Press in app”, take the second. A click hits a point and misses if the window moves.
+
+#### Smart
+
+| Block | What it is |
+|---|---|
+| If, Else | Runs steps only if music is playing, a game is running, it's evening and so on |
+| Ask | Lucy asks your question and waits for “yes” or “no” |
+| Together | Several steps at the same time |
+| While | Repeats steps while the condition is true |
+| Warn | Shows a window before closing a game or shutting down |
+
+### Buttons in apps while you play
+
+The “Press in app” block finds a button by its name and presses it. The mouse doesn't move, the keyboard and gamepad stay with the game, and the app's window doesn't come forward.
+
+1. Add the “Press in app” block to a scenario and show Lucy the button.
+2. Turn on “Control music in the background” in Computer → Main. It's not just for music players.
+3. Open the app through Lucy. Then buttons work even behind a full-screen game.
+
+Not every app fits. Apps built like a website in their own window work best, for example Yandex Music and Spotify. Some others may flash their window over the game for a moment. Background access is never used for Discord because its rules forbid it.
+
+### Starting without your voice
+
+A scenario can start by itself. Add an “Event” block to it.
+
+| Event | What it is |
+|---|---|
+| Time of day | Every day at this time if the PC is on |
+| An app or game opened | When you start it |
+| Any game started | When a Steam game or any full-screen game starts |
+| Headphones connected | When headphones or speakers appear |
+| PC woke up | When the PC wakes from sleep |
+
+##### Keyboard shortcut
+
+Runs the scenario with keys.
+
+##### Run
+
+A button on every scenario. Handy for testing.
+
+##### Turn the scenario off
+
+A scenario that's off stays in the list but never runs.
+
+##### New group
+
+Keeps scenarios together. A group can be collapsed or turned off as a whole.
+
+Who it's for: if you have many scenarios.
+
+### Sharing with a friend
+
+##### File on the desktop: run it or give it to a friend
+
+Saves the scenario as a .lucy file. A double-click runs it for you, and you can send the file to a friend. There's also a code that's easy to paste into a chat.
+
+##### Code or .lucy file
+
+Adds someone else's scenario. First Lucy shows its steps and warns you if it starts by itself, types text or shuts down the PC.
+
+Add scenarios only from people you trust. A scenario can open apps and press keys.
+
+### Common problems
+
+#### Blocks are red and the scenario won't save
+
+Something is missing in a red block, and it says what. Fill it in or remove it.
+
+#### Lucy can't find a button in an app
+
+The app was updated or the button is in another section. Press “Pick another” and show the button again. If the button may be missing, choose “Skip and go on”.
+
+#### The name is already taken
+
+A command, macro or another scenario already has it. Lucy shows which one. Choose another phrase.
+
+
+## Notes in Lucy
+
+Lucy remembers what you ask her to and answers from her notes.
+
+Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/notes/
+
+### Adding a note
+
+Where: Notes
+
+Start with “remember”. Lucy decides which list it goes to: Buy, Fix, Ideas or Other.
+
+| Say | What happens |
+|---|---|
+| “remember to buy milk” | Goes to Buy |
+| “remember to fix the tap” | Goes to Fix |
+| “remember idea: make a video” | Goes to Ideas |
+| “remember to call grandma” | Goes to Other |
+
+You can also type a note or add it from your phone. It's one shared list.
+
+### Asking
+
+| Say | What happens |
+|---|---|
+| “what do I need to buy” | Reads your shopping list |
+| “what did I ask you to remember yesterday” | Names yesterday's notes |
+| “is there a note about bread” | Finds a note by a word |
+
+##### Answer from notes
+
+Default: On.
+
+The AI sees matching notes and uses them in its answer. With a cloud AI those notes are sent along with your question.
+
+Example: “Lucy, what can I cook from my shopping list”. The AI suggests dishes from your list.
+
+### Editing and checking off
+
+| Say | What happens |
+|---|---|
+| “mark the note about bread” | Marks it as done |
+| “change the note about bread to toast” | Replaces the word in the note |
+| “delete the note about bread” | Deletes it |
+| “delete the last note” | Deletes the newest one |
+
+In the section itself, a double-click on a note opens it for editing, and the circle on the left marks it as done.
+
+You can't delete all notes at once by voice. It protects you from an accidental phrase.
+
+### Note or reminder
+
+A note is just stored. If you want Lucy to speak up at the right time, ask for a reminder.
+
+| Say | What happens |
+|---|---|
+| “remind me in 20 minutes to turn off the kettle” | Reminds you out loud and with a window |
+
+
+## Computer in Lucy
+
+Windows, screenshots, brightness, power, timers and instant answers by voice.
+
+Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/computer/
+
+### Windows commands
+
+These commands work right away, without AI and almost all of them offline. Say the name first.
+
+#### Windows and desktop
+
+| Say | What happens |
+|---|---|
+| “show desktop”, “minimize all” | Clears windows out of the way |
+| “restore all windows” | Brings them back |
+| “maximize the window”, “minimize this window” | Changes the active window |
+| “snap window left” | Snaps the window to half the screen |
+| “move window to the left monitor” | Moves the window |
+| “always on top” | The window stays above the others |
+| “new desktop”, “previous desktop” | Creates or switches a virtual desktop |
+
+#### Screenshots and clips
+
+| Say | What happens |
+|---|---|
+| “take a screenshot” | Captures the whole screen |
+| “screenshot a region”, “screenshot this window” | Captures a part of the screen or one window |
+| “clip that” | Saves the last seconds of gameplay with Xbox Game Bar |
+
+#### Text and browser
+
+| Say | What happens |
+|---|---|
+| “copy that”, “paste it”, “undo” | Same as Ctrl+C, Ctrl+V and Ctrl+Z |
+| “paste slot two” | Pastes what you copied before |
+| “new tab”, “close this tab”, “refresh the page” | Controls the browser |
+| “switch keyboard layout” | Changes the keyboard language |
+| “show numbers”, “click 5” | Puts numbers on a window's buttons and clicks one |
+
+#### System
+
+| Say | What happens |
+|---|---|
+| “brightness 50” | Changes the screen brightness |
+| “dark mode”, “turn on night light” | Changes how Windows looks |
+| “turn on wifi” | Turns Bluetooth and Wi-Fi on or off |
+| “do not disturb” | Hides notifications |
+| “switch to headphones” | Changes the sound device |
+| “disk space”, “cpu usage” | Tells how your PC is doing |
+
+#### Power
+
+| Say | What happens |
+|---|---|
+| “lock my pc” | Locks the screen |
+| “shut down the computer in an hour” | Asks “yes” or “no” first |
+| “cancel shutdown” | Cancels it |
+| “restart the computer”, “put the computer to sleep” | Also with a question |
+
+Before anything that can't be undone Lucy always asks. Answer by voice or with a button.
+
+### Choosing your commands
+
+Where: Computer → Windows shortcuts
+
+Every command can be turned off. Next to it are the keys it presses and a warning if it's risky.
+
+Off at the start: close window, turning on Magnifier and Narrator, HDR, emptying the recycle bin and temp files, signing out of Windows, Game Bar recording and AI rewriting of selected text. Turn on what you need.
+
+### Timers and quick answers
+
+#### Time
+
+| Say | What happens |
+|---|---|
+| “timer for 10 minutes”, “pizza timer 12 minutes” | Sets a timer, you can run several |
+| “how much time is left” | Tells what's left |
+| “remind me at 6 pm to call mom” | Reminds you at that time |
+| “wake me up at 7:30” | Sets an alarm. The PC must be on |
+| “what are my reminders” | Lists them |
+
+#### Instant answers
+
+| Say | What happens |
+|---|---|
+| “what's the weather”, “do I need an umbrella” | Weather in your city |
+| “dollar exchange rate” | The rate in your currency |
+| “what is 25 times 4”, “15 percent of 2000” | Does the math |
+| “5 feet in meters” | Converts units |
+| “what time is it in London” | Time in another city |
+| “how many days until December 15” | Counts the days |
+| “flip a coin”, “roll two dice” | Decides for you |
+
+You can end a question with “copy the answer” or “send it to my phone”.
+
+### Search and snippets
+
+Where: Computer → Main → Search
+
+##### “Search for …”
+
+Default: Open browser.
+
+What “search for” does: opens the browser or answers with AI.
+
+Example: “Lucy, search for a pancake recipe”. The browser opens with results.
+
+##### Search engine
+
+Default: Google.
+
+Google or Yandex. “Search YouTube for …” always uses YouTube.
+
+##### Text snippets
+
+Default: Empty.
+
+Your text by a short name. It's pasted at the cursor.
+
+Example: “Lucy, paste my email”. Your address appears.
+
+Who it's for: if you often type the same thing.
+
+### Request history
+
+Where: Computer → Request history
+
+See what Lucy did, what failed and who answered: Lucy herself, AI or your own command.
+
+##### Which requests to show
+
+Default: All.
+
+All, only those that worked or only failures.
+
+##### Clear
+
+Erases the whole history.
+
+### Taskbar widget
+
+Where: Computer → Widget
+
+The widget shows music, timers, volume and what Lucy heard. Its music part is covered in Music, here is the rest.
+
+##### What Lucy heard and replied
+
+Your phrase and Lucy's reply right on the taskbar.
+
+##### Timers and alarms
+
+Countdown and ringing.
+
+##### Taskbar position
+
+Left or right, by the tray. The “Offset” slider moves it precisely.
+
+##### Animations
+
+Smooth appearance and scrolling titles. Turn off on a slow PC.
+
+Who it's for: if your PC is slow.
+
+### Apps and quiet hours
+
+Where: Settings → Other → Quiet hours
+
+##### No sounds at night
+
+Default: Off.
+
+Reminders arrive silently, from 23:00 to 8:00 by default. The alarm always rings.
+
+##### Lucy sounds
+
+Default: Same as daytime.
+
+How much quieter Lucy sounds during quiet hours.
+
+#### Discord
+
+| Say | What happens |
+|---|---|
+| “mute me in discord” | Mutes your microphone in a call |
+
+##### Switch to Discord
+
+Default: On.
+
+To press the keys, Lucy opens Discord for a moment and returns to your window. If the shortcuts are already set in Discord, enter them and turn this off.
+
+##### Profile status
+
+Default: On.
+
+Friends see “Playing Lucy” and what she's doing.
+
+#### OBS
+
+Enter the WebSocket port and password from OBS. The password stays on this PC.
+
+| Say | What happens |
+|---|---|
+| “start streaming”, “stop recording” | Controls the stream and recording |
+| “scene game” | Switches the scene |
+
+##### “Make a clip” through OBS
+
+Default: Off.
+
+Saves the OBS replay buffer instead of using Xbox Game Bar.
+
+Streamers.
+
+#### Google Calendar
+
+Paste the secret iCal link from your Google Calendar settings. Lucy only reads events, and the link stays on this PC.
+
+| Say | What happens |
+|---|---|
+| “what's my day” | Weather, events and reminders in one phrase |
+| “what's in my calendar tomorrow” | Names the events |
+
+Where: Settings → Other → Google Calendar
+
+#### Back up and transfer
+
+Where: Settings → Other → Back up and transfer
+
+“Save to file” puts your commands, macros and settings in one file. Keys, notes and history aren't included.
+
+### Common problems
+
+#### The monitor's brightness doesn't change
+
+Turn on DDC/CI in the monitor's own menu. Without it Windows can't control the brightness.
+
+#### “Clip that” saves nothing
+
+Background recording must be on in Windows Settings → Gaming → Captures.
+
+#### A command doesn't work on one window
+
+That window runs as administrator. Run Lucy as administrator too.
+
+
+## AI in Lucy
+
+How to connect AI for free, what it can do and what goes online.
+
+Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/ai/
+
+### What AI is for
+
+Lucy's commands work without AI. It's for everything else: questions, writing and translation.
+
+| Say | What happens |
+|---|---|
+| “how do I cook rice” | Answers out loud and on screen |
+| “write a birthday wish for a friend and paste it in the chat” | Writes it and pastes it at the cursor |
+| “look at my screen, what does it say” | Reads, translates or explains what's on screen |
+| “and tomorrow” | Understands a follow-up to the last answer |
+
+### Connecting for free
+
+Where: AI → Keys and models
+
+There are two free ways: a key from an online service or AI right on your PC.
+
+#### A key from a service
+
+1. Press “Add an AI” and choose a service marked “free tier available”.
+2. Press “Get a key”. The site opens, sign in.
+3. Copy the key. Lucy fills it in and checks it herself.
+
+| Service | What it is |
+|---|---|
+| Gemini | Free, for ages 18+ and not in every country |
+| Groq | Free and very fast |
+| OpenRouter | Many different models, some of them free |
+| Mistral | Has a free plan, asks for a phone number |
+| Claude, OpenAI | Paid. Claude and ChatGPT subscriptions don't cover this |
+
+#### AI on this PC
+
+Works without the internet, a key or an account, and your questions stay here. Lucy shows which model suits your PC. The more video memory you have, the smarter the model can be.
+
+1. Open “AI on this PC”.
+2. Find the model marked “Best for your PC” and press “Download”.
+
+##### Free video memory in games
+
+Default: On.
+
+In games the model leaves video memory after 3 minutes without questions. The next answer takes a little longer.
+
+Who it's for: gamers.
+
+### Several AIs at once
+
+Add as many keys as you like, even from the same service. If the first one doesn't answer, Lucy asks the next and tells you.
+
+##### Move up / Move down
+
+Who to ask first and who is the fallback.
+
+Who it's for: if you run out of free requests.
+
+##### Model
+
+Each service has several models. The one marked “Recommended” suits most people.
+
+##### Test
+
+Sends a short question and shows how fast the answer came.
+
+##### Enabled
+
+Default: On.
+
+Turns a service off for a while without removing the key.
+
+##### Use cloud AI when the graphics card is busy
+
+Default: On.
+
+During a game an online AI answers instead of the model on your PC.
+
+##### Use cloud AI while AI on this PC is loading
+
+Default: On.
+
+The first answer comes from the internet, without waiting.
+
+### What it can do and how it answers
+
+##### Answer in the window
+
+Default: Same as spoken.
+
+“Detailed” shows a long answer in the window. Out loud Lucy always answers briefly.
+
+##### AI searches the web
+
+Default: On.
+
+News, prices and scores. Works with Claude, Gemini and Groq, a search may cost a few cents.
+
+##### Searches per day
+
+Default: 20.
+
+When they run out, the AI answers without searching.
+
+##### Look at my screen
+
+Default: On.
+
+Lucy takes a screenshot and sends it to an AI from your list. Only when you ask. Doesn't work in games.
+
+Example: There's an error and you say “Lucy, look at my screen, what happened”. The AI explains the error.
+
+##### Translate without AI
+
+Default: Off.
+
+If the AI doesn't answer, Lucy translates herself between English and Russian. The translation is rough. Downloads 47 MB once.
+
+#### AI helps with commands
+
+Where: Settings → General → Hearing
+
+##### Long phrases step by step
+
+Default: On.
+
+AI splits a long phrase into commands and Lucy runs them in order.
+
+##### AI fixes commands
+
+Default: On.
+
+Rewords a command that wasn't understood and fixes the artist's name.
+
+##### AI recognizes commands
+
+Default: On.
+
+Guesses a command that was hard to hear. It can never shut down the PC or close windows on a guess.
+
+##### AI sets up the PC for what you do
+
+Default: On.
+
+Adjusts the volume, music and theme to what you're doing.
+
+Example: “Lucy, I'm going to bed”. It gets quieter and the dark theme turns on.
+
+### What goes online
+
+A cloud AI gets the text of your question and, if you ask about notes or the screen, those too. Your voice stays on the PC. AI on this PC sends nothing.
+
+Keys are stored only on your PC and sent only to their own service. Free plans may train on your questions, so don't ask anything private through them.
+
+Where: AI → Settings
+
+##### Hide codes and cards
+
+Default: On.
+
+Card numbers, text message codes, passwords and keys are replaced with labels before sending.
+
+AI can be wrong. Double-check anything important.
+
+### Common problems
+
+#### The AI says the limit is used up
+
+Free plans have a request limit. Add a second key or AI on this PC, and Lucy switches to it by herself.
+
+#### Gemini won't give a key
+
+It isn't available in every country and is for ages 18+. Use Groq or turn on AI on this PC.
+
+#### AI on this PC answers slowly
+
+The model doesn't fit in video memory. Choose a smaller one marked “Runs fast on your PC”.
+
+
+## Phone and smart home in Lucy
+
+How to control your PC from a phone and your lights from the PC.
+
+Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/phone/
+
+### Pairing your phone
+
+Where: Settings → Phone
+
+#### Android
+
+1. Turn on “Control Lucy from your phone”. If Windows asks about the firewall, allow access on private networks.
+2. Point your phone's camera at the “Android app” code and install Lucy.
+3. In the app, tap “Scan QR code” and point the camera at the second code on the PC screen.
+
+At home the phone and PC talk over Wi-Fi. Elsewhere commands go over the internet, encrypted. The PC must be on.
+
+#### iPhone
+
+There's no iPhone app yet. Open the code with the camera and the remote appears in the browser. It works only at home over Wi-Fi and the connection isn't protected, so use it only on your own home network.
+
+### What the remote can do
+
+| Tab | What it is |
+|---|---|
+| Commands | Say or type any command, run a scenario |
+| Volume and music | Overall volume, volume of each app, pause and tracks |
+| Screen | A touchpad, a keyboard and a snapshot of the PC's screen |
+| Files | “Share → Lucy” sends a photo or file to the PC |
+
+It works the other way too, from the PC to the phone.
+
+| Say | What happens |
+|---|---|
+| “where's my phone” | Your phone rings, even on silent |
+| “send to my phone: buy bread” | Sends the text to your phone |
+
+### Phone settings
+
+##### Control Lucy from your phone (Beta)
+
+Default: Off.
+
+Turns on the link with your phone.
+
+##### Folder for files from the phone
+
+Where photos and files you send are saved.
+
+##### Link instead of the QR code
+
+If the code won't scan, send the link to your phone and paste it in the app.
+
+##### Unlink all phones
+
+The old code stops working and phones need to be paired again. Press it if you lost your phone.
+
+### Smart home
+
+Where: Settings → Smart home
+
+Lucy controls lights, plugs and switches from the Yandex smart home app and Smart Life.
+
+#### Yandex
+
+1. Press “Sign in”. Yandex's site opens.
+2. Enter the code Lucy shows. She never sees your password.
+
+#### Smart Life and Tuya
+
+1. Create a Smart Home project on iot.tuya.com.
+2. There, open Link App Account and scan the code with the Smart Life app.
+3. Paste the Access ID and Access Secret into Lucy and press “Connect”.
+
+| Say | What happens |
+|---|---|
+| “turn on the light”, “turn off the light” | Controls the lights |
+| “light to 30” | Changes the lights' brightness |
+| “run the movie scenario” | Runs a scenario from the Yandex app |
+
+##### Speaker directly (Beta)
+
+Lucy sends text, music and timers to a Yandex speaker. This way is unofficial and Yandex may turn it off.
+
+Example: “Lucy, say dinner is ready on the speaker”. The speaker says it out loud.
+
+Who it's for: if you have a Yandex speaker.
+
+### Common problems
+
+#### The phone won't connect
+
+Check that the PC is on, Lucy is running and “Control Lucy from your phone” is on. At home the phone must be on the same Wi-Fi, and Windows Firewall must allow Lucy on private networks.
+
+#### Lucy doesn't see a light
+
+Add it in the Yandex smart home app or Smart Life, then press “Refresh” in Lucy.

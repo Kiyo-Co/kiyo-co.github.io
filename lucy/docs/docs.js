@@ -531,6 +531,13 @@
     else if (e.key === "Escape") { seek(false); drawer(false); }
     else if (e.key === "/" && !typing) { e.preventDefault(); openSearch(); }
   });
+  /* плашка «Покажет в Люси» всегда на целом пикселе экрана, иначе в конце движения дёргается */
+  const level = (e) => {
+    const a = e.target.closest?.("a.path"), t = a?.querySelector(".tip"); if (!t || t.style.left) return;
+    const r = a.getBoundingClientRect(), k = devicePixelRatio, at = (v) => Math.round(v * k) / k;
+    t.style.left = at(r.right + 8) - r.left + "px"; t.style.top = at(r.top + r.height / 2 - 22) - r.top + "px";
+  };
+  addEventListener("pointerover", level, { passive: true }); addEventListener("focusin", level);
   window.docsMount = mount;
   window.docsDraw = (p) => draw(sky(), p); /* для проверки кадров */
   mount();

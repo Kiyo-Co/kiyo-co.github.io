@@ -8,6 +8,8 @@ Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/start/
 
 Lucy controls your PC by voice: she opens apps, plays music, presses keys in games, sets timers and answers questions.
 
+You don't have to leave your game. Lucy starts a song or presses a button in an app in the background, and the mouse, keyboard and gamepad stay yours. Read more: [Music stays out of your game](https://kiyo-co.com/lucy/docs/en/music/#music-in-game).
+
 Speech is recognized right on your PC, offline. The internet is needed for weather, exchange rates, cloud AI and for downloading voices and models.
 
 You need Windows 10 or 11 and a microphone. A built-in laptop one works too.

@@ -52,6 +52,16 @@ If you can choose between “Click” and “Press in app”, take the second. A
 | While | Repeats steps while the condition is true |
 | Warn | Shows a window before closing a game or shutting down |
 
+## Buttons in apps while you play
+
+The “Press in app” block finds a button by its name and presses it. The mouse doesn't move, the keyboard and gamepad stay with the game, and the app's window doesn't come forward.
+
+1. Add the “Press in app” block to a scenario and show Lucy the button.
+2. Turn on “Control music in the background” in Computer → Main. It's not just for music players.
+3. Open the app through Lucy. Then buttons work even behind a full-screen game.
+
+Not every app fits. Apps built like a website in their own window work best, for example Yandex Music and Spotify. Some others may flash their window over the game for a moment. Background access is never used for Discord because its rules forbid it.
+
 ## Starting without your voice
 
 A scenario can start by itself. Add an “Event” block to it.

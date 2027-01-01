@@ -155,11 +155,11 @@ html:not(.win) a.path { pointer-events: none; }
 .path .tip { display: none; }
 .win a.path { position: relative; }
 .win a.path:hover { text-decoration: none; }
-/* Плашка стоит на месте и проступает слева направо, как от руки. Ничего не сдвигать: Firefox двигает по целым пикселям,
-   и в конце виден скачок. От opacity и transform в движении меняется чёткость. */
-.win .path .tip { display: block; position: absolute; left: calc(100% + 12px); top: 50%; padding: 4px 14px; line-height: 20px; border: 1.6px solid currentColor; border-radius: 120px 14px 100px 12px / 12px 100px 14px 120px; background: var(--bg); color: var(--text); font-style: normal; font-weight: 500; white-space: nowrap; pointer-events: none; user-select: none; -webkit-user-select: none;
-  transform: translateY(-50%) rotate(-2.5deg); visibility: hidden; clip-path: inset(-4px 104% -4px -4px); transition: clip-path .2s ease-in, visibility .2s; }
-.win a.path:hover .tip, .win a.path:focus-visible .tip { clip-path: inset(-4px); visibility: visible; transition: clip-path .32s cubic-bezier(.3,.6,.4,1), visibility 0s; }
+/* Плашка рисунком (build.py, tip_svg) и всегда своим слоем: выезжает вправо, чёткость в движении и в покое одна.
+   Место до целого пикселя ставит docs.js, иначе Firefox в конце доводит её рывком. */
+.win a.path .tip { display: block; position: absolute; left: calc(100% + 8px); top: calc(50% - 22px); color: var(--text); pointer-events: none; will-change: transform, opacity;
+  transform: translateX(-10px); opacity: 0; visibility: hidden; transition: transform .35s var(--ease), opacity .2s, visibility .2s; }
+.win a.path:hover .tip, .win a.path:focus-visible .tip { transform: none; opacity: 1; visibility: visible; }
 /* путь можно выделить и скопировать, как обычный текст */
 a.path, a.go { user-select: text; -webkit-user-select: text; -webkit-user-drag: none; }
 .win .go { display: inline-flex; line-height: 22px; align-items: center; gap: 6px; margin-top: 8px; font-size: .875rem; color: var(--muted); text-decoration: none; transition: color .2s; }
@@ -204,7 +204,7 @@ a.path, a.go { user-select: text; -webkit-user-select: text; -webkit-user-drag: 
 .qa { padding: 24px 0; border-bottom: 1px solid transparent; }
 .qa h4 { font-size: 1.0625rem; font-weight: 600; margin-bottom: 6px; }
 .help { margin-top: 48px; padding: 24px; border-radius: 16px; background: var(--raise); }
-.help p { font-size: 1rem; }
+.help p { font-size: 1rem; margin-top: 6px; }
 
 /* начальная страница */
 .pages { margin-top: 48px; border-top: 1px solid var(--line); }

@@ -4,6 +4,23 @@
 
 Голосовой помощник для Windows 10 и 11. Официальная документация на русском и английском.
 
+- [All docs in one file, English](https://kiyo-co.com/lucy/docs/en/full.txt)
+- [Вся документация одним файлом, русский](https://kiyo-co.com/lucy/docs/full.txt)
+
+## What makes Lucy interesting
+
+- **Music and buttons in the background while you play**: Lucy plays songs in Yandex Music and Spotify and presses buttons in other supported apps without bringing them forward. The game stays on screen, and the mouse, keyboard and gamepad stay yours. https://kiyo-co.com/lucy/docs/en/music/#music-in-game
+- **Voice macros**: One word, and Lucy presses the keys in your game. https://kiyo-co.com/lucy/docs/en/macros/
+- **Scenarios**: One phrase runs many actions in order. A scenario can also start by itself. https://kiyo-co.com/lucy/docs/en/scenarios/
+- **Speech is recognized on your PC**: Recognition works offline. AI is optional and connected separately. https://kiyo-co.com/lucy/docs/en/start/#what-is
+
+## Чем интересна Lucy
+
+- **Музыка и кнопки в фоне, пока вы играете**: Lucy включает песни в Яндекс Музыке и Spotify и нажимает кнопки в других подходящих программах, не выводя их вперёд. Игра остаётся на экране, мышь, клавиатура и геймпад остаются у вас. https://kiyo-co.com/lucy/docs/music/#music-in-game
+- **Макросы голосом**: Одно слово, и Lucy нажимает клавиши в игре. https://kiyo-co.com/lucy/docs/macros/
+- **Сценарии**: Одна фраза запускает много действий по порядку. Сценарий может начаться и сам. https://kiyo-co.com/lucy/docs/scenarios/
+- **Речь распознаётся на вашем ПК**: Для распознавания не нужен интернет. ИИ подключается отдельно, по желанию. https://kiyo-co.com/lucy/docs/start/#what-is
+
 ## Docs
 
 - [Getting started](https://kiyo-co.com/lucy/docs/en/start/index.md): First launch, first command and where to find things in Lucy.

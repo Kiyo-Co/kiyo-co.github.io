@@ -24,6 +24,19 @@ Example: You're in a game and say “Lucy, play my liked songs”. Music starts 
 
 Who it's for: anyone who listens to Yandex Music or Spotify.
 
+## Music stays out of your game
+
+You're playing and say “Lucy, play my liked songs”. Lucy presses the right buttons inside the player herself. The game stays on screen, and the mouse, keyboard and gamepad stay yours.
+
+| Player | What works in the background |
+|---|---|
+| Yandex Music, Spotify | Liked songs, playlists, song search, likes, repeat |
+| Another player, A video in the browser | Pause, next track and volume |
+
+Yandex Music and Spotify need two things: “Control music in the background” is on, and Lucy opened the player. If you opened it yourself, Lucy restarts it once. It's best to do this before you play.
+
+Lucy can press buttons in other apps the same way. How to set it up: [Buttons in apps while you play](https://kiyo-co.com/lucy/docs/en/scenarios/#scenario-press).
+
 ## Voice commands
 
 Say Lucy's name before each phrase. You don't have to memorize exact words: “turn it down” and “quieter” mean the same.
