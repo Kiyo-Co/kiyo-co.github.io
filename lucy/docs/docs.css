@@ -10,12 +10,13 @@
   --mark: rgba(77,163,255,.28); --on: #5fd38a; --glass: 0 0 0;
   --grad: linear-gradient(90deg, #4fa8ff, #8b6cff 50%, #ff6fb5);
   --see: .45; --blur: 9px; /* шапка: прозрачность и размытие */
+  --fill: rgba(255,255,255,.08); --fill-hot: rgba(255,255,255,.13);
   --ease: cubic-bezier(.2,.7,.2,1);
 }
 :root[data-theme="light"], .tide[data-theme="light"] {
   color-scheme: light;
   --bg: #fff; --raise: #f5f5f7; --hover: #ececef; --line: #d9d9de; --text: #1d1d1f; --soft: #424245; --muted: #6e6e73; --link: #0066cc;
-  --mark: rgba(0,102,204,.16); --on: #1c7c43; --glass: 255 255 255;
+  --mark: rgba(0,102,204,.16); --fill: rgba(0,0,0,.05); --fill-hot: rgba(0,0,0,.085); --on: #1c7c43; --glass: 255 255 255;
   --grad: linear-gradient(90deg, #0a7cff, #6a48f2 50%, #e0458f);
 }
 * { box-sizing: border-box; }
@@ -50,13 +51,29 @@ h1, h2, h3 { font-weight: 700; text-wrap: balance; }
 .top .home span { color: var(--muted); font-weight: 400; }
 .top .home span svg { display: none; }
 .top .right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-.find { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 10px; color: var(--text); font-size: .9375rem; line-height: 16px; font-weight: 500; transition: background .2s; }
-.find:hover { background: var(--hover); }
-.find svg { width: 18px; height: 18px; flex: none; display: block; }
-.find span { white-space: nowrap; }
-.find kbd { margin-left: 5px; font: inherit; font-size: .8125rem; line-height: 0; font-weight: 400; color: var(--muted); } /* мельче, но стоит на одной нижней линии со словом */
+/* Поиск: пишешь прямо в поле шапки, ответы под ним, страница позади размыта (.haze) так же, как верх шапки.
+   Слово «Поиск» лежит под полем ввода и уходит с первой буквой. */
+.find { position: relative; width: 210px; height: 38px; border-radius: 10px; background: var(--fill); font-size: .9375rem; line-height: 16px; transition: width .35s var(--ease), background .2s, box-shadow .2s; }
+.find:hover { background: var(--fill-hot); }
+.find label { display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 12px; cursor: text; }
+.find label svg { width: 18px; height: 18px; flex: none; display: block; }
+.line { position: relative; flex: 1; min-width: 0; }
+.line input { position: absolute; z-index: 1; left: 0; top: 50%; width: 100%; height: 38px; margin-top: -19px; padding: 0; border: 0; outline: 0; background: none; font-weight: 400; }
+.ph { display: flex; align-items: baseline; justify-content: space-between; font-weight: 500; white-space: nowrap; transition: color .2s, opacity .2s; }
+.ph kbd { font: inherit; font-size: .8125rem; line-height: 0; font-weight: 400; color: var(--muted); } /* мельче, но стоит на одной нижней линии со словом */
+input:not(:placeholder-shown) + .ph { visibility: hidden; }
+.find .x { position: absolute; right: 0; top: 0; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; color: var(--muted); opacity: 0; visibility: hidden; transition: color .2s, opacity .2s, visibility .2s; }
+.find .x:hover { color: var(--text); } .find .x svg { width: 18px; height: 18px; display: block; }
+.seek .find { width: min(480px, 42vw); background: var(--fill-hot); }
+.seek .line { margin-right: 24px; } .seek .ph { color: var(--muted); font-weight: 400; } .seek .ph kbd { display: none; }
+.seek .find .x { opacity: 1; visibility: visible; }
+.haze { position: fixed; inset: 0; z-index: 19; background: rgb(var(--glass) / calc(1 - var(--see))); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur)); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.seek { scroll-padding-top: 0 !important; } /* иначе каждая буква в поле шапки подвозит страницу */
+.seek .haze { opacity: 1; visibility: visible; }
 .lang { display: inline-flex; align-items: center; justify-content: center; height: 38px; min-width: 44px; padding: 0 10px; border-radius: 10px; color: var(--text); font-size: .9375rem; line-height: 16px; font-weight: 500; transition: background .2s; }
 .lang:hover { background: var(--hover); text-decoration: none; }
+
+.top * { scroll-margin-top: -84px; } /* шапка всегда на виду: браузеру незачем везти страницу, когда в ней пишут */
 
 /* переключатель темы: луна, затмение, солнце (рисует docs.js) */
 .sky { flex: none; position: relative; width: 52px; height: 24px; border-radius: 12px; display: block; box-shadow: 0 0 0 1px var(--ring, var(--line)); transition: box-shadow .25s, transform .2s var(--ease); -webkit-tap-highlight-color: transparent; }
@@ -199,20 +216,12 @@ html:not(.win) a.path { pointer-events: none; }
 .foot { border-top: 1px solid var(--line); padding: 24px max(20px, calc((100% - 1320px) / 2)); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .8125rem; color: var(--muted); }
 .foot a { color: var(--muted); } .foot a:hover { color: var(--text); text-decoration: none; }
 
-/* поиск */
-dialog.sd { width: min(640px, calc(100vw - 32px)); max-height: min(560px, 76vh); margin: 12vh auto auto; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--text); overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,.45); }
-dialog.sd[open] { display: flex; flex-direction: column; animation: drop .22s var(--ease); }
-dialog.sd::backdrop { background: rgba(0,0,0,.5); animation: fade .2s; }
-@keyframes drop { from { opacity: 0; transform: translateY(-10px); } } @keyframes fade { from { opacity: 0; } }
-.sd label { display: flex; align-items: center; gap: 12px; padding: 0 18px; border-bottom: 1px solid var(--line); }
-.sd label svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
-.sd input { flex: 1; min-width: 0; height: 58px; border: 0; outline: 0; background: none; font-size: 1.0625rem; }
-.sd input::-webkit-search-cancel-button { display: none; }
-.sd label button { height: 30px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: var(--raise); color: var(--soft); font-size: .8125rem; line-height: 1; }
-.sd label button:hover { background: var(--hover); }
-.sd ul { list-style: none; margin: 0; padding: 8px; overflow-y: auto; }
+/* ответы поиска под полем */
+.sd { position: absolute; top: 46px; right: 0; width: min(480px, 42vw); max-height: min(560px, calc(var(--seen, 100dvh) - 72px)); display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; background: rgb(var(--glass) / .72); line-height: 1.5; overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .25s var(--ease), visibility .2s; }
+.seek .sd { opacity: 1; visibility: visible; transform: none; }
+.sd ul { list-style: none; margin: 0; padding: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; } .sd ul:empty { display: none; }
 .sd li a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--text); }
-.sd li a:hover { text-decoration: none; } .sd li a.sel { background: var(--hover); }
+.sd li a:hover { text-decoration: none; } .sd li a.sel { background: var(--fill-hot); }
 .sd li b { display: block; font-weight: 600; font-size: 1rem; }
 .sd li span { display: block; font-size: .875rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sd mark { background: var(--mark); color: inherit; border-radius: 3px; }
@@ -236,6 +245,18 @@ h2 .pen { top: calc(100% - 1px); }
   .drawer { overflow: hidden; }
   .side a, .side li > span { padding: 10px 12px; } .side .sub a { padding: 8px 12px; }
   .turn { width: 44px; height: 44px; right: 0; top: 0; }
+  /* поиск: лупа, по нажатию раскрывается в поле на всю шапку */
+  .top { --at: 140px; }
+  .find, .seek .find { position: static; width: 44px; height: 44px; background: none; font-size: 1.0625rem; }
+  .find label { position: absolute; top: 8px; right: var(--at); width: 44px; height: 44px; padding: 0 11.5px; gap: 10px; border-radius: 12px; overflow: hidden; cursor: pointer; transition: right .32s var(--ease), width .32s var(--ease), background .2s; }
+  .find label svg { width: 21px; height: 21px; }
+  .line input { height: 44px; margin-top: -22px; } .ph { opacity: 0; visibility: hidden; } .ph kbd { display: none; }
+  .seek .find label { right: 12px; width: calc(100% - 24px); background: var(--fill-hot); cursor: text; } .seek .ph { opacity: 1; visibility: visible; } .seek input:not(:placeholder-shown) + .ph { visibility: hidden; } .seek .line { margin-right: 32px; }
+  .find .x { top: 8px; right: 12px; width: 44px; height: 44px; }
+  .top .home, .top .pane, .top .lang, .top .sky { transition: opacity .2s, visibility .2s, background .2s; }
+  .seek .top .home, .seek .top .pane, .seek .top .lang, .seek .top .sky { opacity: 0; visibility: hidden; }
+  .sd { top: 60px; left: 12px; right: 12px; width: auto; }
+  .seek { overflow: hidden; }
   main { padding-top: 32px; }
   section { padding-top: 52px; }
 }
@@ -245,13 +266,13 @@ h2 .pen { top: calc(100% - 1px); }
   .top .home { display: grid; grid-template-columns: 28px auto; gap: 1px 9px; line-height: 19px; }
   .top .home img { grid-row: 1 / 3; width: 28px; height: 28px; }
   .top .home span { display: block; font-size: .75rem; line-height: 15px; letter-spacing: 0; } .top .home span svg { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: calc(.35em - 6px); } /* середина заглавных на любом шрифте */
-  .find { width: 44px; padding: 0; justify-content: center; background: none; border: 0; color: var(--text); } .find span { display: none; } .find svg { width: 21px; height: 21px; }
+  .top { --at: 124px; }
   .cols { padding: 0 16px; }
   .shot:not(.bar) img { aspect-ratio: 1036 / 868; object-fit: cover; object-position: 100% 0; } /* на телефоне только сами настройки, крупнее */
   .opt .row { display: block; } .opt .def { max-width: none; text-align: left; margin-top: 2px; }
   .cmd, .cmd tbody, .cmd tr, .cmd td { display: block; } .cmd thead { display: none; }
   .cmd tr { padding: 12px 0; border-bottom: 1px solid var(--line); } .cmd td { border: 0; padding: 0; } .cmd td::after { display: none; } .cmd td:first-child { width: auto; padding: 0 0 4px; }
 }
-@media (max-width: 350px) { .top .home span svg { display: none !important; } .top .right { gap: 0; } .find { width: 38px; } }
+@media (max-width: 350px) { .top .home span svg { display: none !important; } .top { --at: 109px; } .top .right { gap: 0; } .find, .seek .find { width: 38px; } }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-@media print { .top, .side, .toc, .foot, .help { display: none; } .cols { display: block; } }
+@media print { .top, .haze, .side, .toc, .foot, .help { display: none; } .cols { display: block; } }

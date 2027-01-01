@@ -25,11 +25,13 @@
 <body>
 <div id="view"><a class="skip" href="#main">К тексту</a>
 <div class="glass" aria-hidden="true"><i class="fog"></i><i class="fog"></i><i class="fog"></i></div>
+<div class="haze" aria-hidden="true"></div>
 <header class="top">
 <a class="home" href="/lucy/docs/"><img src="/media/lucy-logo.png" alt="">Lucy <span><svg viewBox="0 .5 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2Zm0 0v14"/></svg>Документация</span></a>
 <button class="pane" type="button" aria-label="Разделы слева"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M9.5 5v14"/></svg></button>
 <div class="right">
-<button class="find" type="button" aria-label="Поиск по документации"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7.75" cy="7.75" r="5.5"/><path d="m11.8 11.8 4 4"/></svg><span>Поиск <kbd>Ctrl K</kbd></span></button>
+<div class="find"><label><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7.75" cy="7.75" r="5.5"/><path d="m11.8 11.8 4 4"/></svg><span class="line"><input type="text" id="docs-q" placeholder=" " aria-label="Поиск по документации" role="combobox" aria-expanded="false" aria-controls="docs-hits" aria-autocomplete="list" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="ph"><span>Поиск</span> <kbd>Ctrl K</kbd></span></span></label><button class="x" type="button" aria-label="Закрыть"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4.5 4.5 9 9m0-9-9 9"/></svg></button>
+<div class="sd"><ul id="docs-hits" role="listbox" aria-label="Поиск по документации"></ul><p class="none" hidden>Ничего не нашлось. Попробуйте другое слово.</p></div></div>
 <a class="lang" href="/lucy/docs/en/ai/" hreflang="en" lang="en" title="English">EN</a>
 <button class="sky" type="button" role="switch" aria-checked="false" aria-label="Светлая тема" title="Светлая тема"></button>
 </div>
@@ -45,8 +47,7 @@
 </main>
 <aside class="toc" aria-label="В этом подразделе"><b>В этом подразделе</b><ul data-of="ai-why"></ul><ul data-of="ai-connect"><li><a href="#ai-free-memory">В игре освобождать видеопамять</a></li></ul><ul data-of="ai-several"><li><a href="#ai-queue">Выше / Ниже</a></li><li><a href="#ai-pick">Модель</a></li><li><a href="#ai-try">Проверить</a></li><li><a href="#ai-off">Включён</a></li><li><a href="#ai-busy">Отвечать через облако, когда видеокарта занята</a></li><li><a href="#ai-loading">Отвечать через облако, пока ИИ на этом ПК загружается</a></li></ul><ul data-of="ai-options"><li><a href="#ai-length">Ответ в окне</a></li><li><a href="#ai-web">ИИ ищет в интернете</a></li><li><a href="#ai-web-max">Поисков в день</a></li><li><a href="#ai-look">Посмотри на экран</a></li><li><a href="#ai-offline-translate">Переводить без ИИ</a></li><li><a href="#ai-long">Сложные фразы по шагам</a></li><li><a href="#ai-repair">ИИ поправляет команды</a></li><li><a href="#ai-guess">ИИ узнаёт команды</a></li><li><a href="#ai-mood">ИИ подстраивает ПК под дело</a></li></ul><ul data-of="ai-privacy"><li><a href="#ai-secrets">Прятать коды и карты</a></li></ul><ul data-of="ai-problems"><li><a href="#ai-limit">ИИ пишет, что кончился лимит</a></li><li><a href="#ai-country">Gemini не даёт ключ</a></li><li><a href="#ai-slow">ИИ на этом ПК отвечает медленно</a></li></ul></aside>
 </div>
-<footer class="foot"><span>© 2027 Kiyo Co.</span><a href="/lucy/">Сайт Lucy</a><a href="/privacy/#ru">Политика конфиденциальности</a><a href="/terms/#ru">Условия использования</a></footer>
-<dialog class="sd" aria-label="Поиск по документации"><label><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7.75" cy="7.75" r="5.5"/><path d="m11.8 11.8 4 4"/></svg><input type="search" id="docs-q" placeholder="Например, таймер сна" autocomplete="off" spellcheck="false"><button type="button">Закрыть</button></label><ul></ul><p class="none" hidden>Ничего не нашлось. Попробуйте другое слово.</p></dialog></div>
+<footer class="foot"><span>© 2027 Kiyo Co.</span><a href="/lucy/">Сайт Lucy</a><a href="/privacy/#ru">Политика конфиденциальности</a><a href="/terms/#ru">Условия использования</a></footer></div>
 <script src="/lucy/docs/search-ru.js"></script>
 <script src="/lucy/docs/docs.js"></script>
 </body>

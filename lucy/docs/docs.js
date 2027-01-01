@@ -82,7 +82,7 @@
       return c;
     };
     for (const k of host.children) {
-      if (k.matches("script, style, dialog, .tide, .glass")) continue;
+      if (k.matches("script, style, .tide, .glass, .haze")) continue;
       if (k.matches(".top")) { cap.append(copy(k)); const gap = document.createElement("div"); gap.className = "gap"; veil.append(gap); } else veil.append(copy(k));
     }
     document.body.append(veil, cap);
@@ -197,18 +197,37 @@
   const safe = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const lit = (s, qs) => s.split(/([\p{L}\p{N}]+)/u).map((w) => (w && qs.some((q) => fold(w).startsWith(q.length > 2 ? stem(q) : q)) ? `<mark>${safe(w)}</mark>` : safe(w))).join("");
   let sel = 0;
+  const box = () => document.getElementById("docs-q");
   function show() {
-    const d = document.querySelector(".sd"), q = d.querySelector("input").value, hits = search(q), qs = words(q).filter((w) => !LITTLE.has(w));
+    const d = document.querySelector(".sd"), q = box().value, hits = search(q), qs = words(q).filter((w) => !LITTLE.has(w));
     sel = 0;
-    d.querySelector("ul").innerHTML = hits.map((e, i) => `<li><a href="${e.u}"${i ? "" : ' class="sel"'}><b>${lit(e.t, qs)}</b><span>${lit(e.x, qs)}</span></a></li>`).join("");
-    d.querySelector(".none").hidden = !!hits.length;
+    const ul = d.querySelector("ul");
+    ul.innerHTML = hits.map((e, i) => `<li role="presentation"><a id="hit-${i}" role="option" aria-selected="${!i}" tabindex="-1" href="${e.u}"${i ? "" : ' class="sel"'}><b>${lit(e.t, qs)}</b><span>${lit(e.x, qs)}</span></a></li>`).join("");
+    ul.scrollTop = 0; d.querySelector(".none").hidden = !!hits.length;
+    if (hits.length) box().setAttribute("aria-activedescendant", "hit-0"); else box().removeAttribute("aria-activedescendant");
   }
-  function pick(n) {
+  function pick(n, mouse) {
     const all = [...document.querySelectorAll(".sd li a")]; if (!all.length) return;
-    all[sel]?.classList.remove("sel"); sel = (n + all.length) % all.length;
-    all[sel].classList.add("sel"); all[sel].scrollIntoView({ block: "nearest" });
+    all[sel]?.classList.remove("sel"); all[sel]?.setAttribute("aria-selected", "false"); sel = (n + all.length) % all.length;
+    all[sel].classList.add("sel"); all[sel].setAttribute("aria-selected", "true"); box().setAttribute("aria-activedescendant", all[sel].id);
+    if (!mouse) all[sel].scrollIntoView({ block: "nearest" });
   }
-  function openSearch() { const d = document.querySelector(".sd"); if (d.open) return; d.showModal(); const i = d.querySelector("input"); i.value = ""; show(); i.focus(); }
+  /* Поле в шапке и есть поиск: встал в него курсор, под ним ответы, страница размыта. */
+  function seek(on) {
+    if (on === root.classList.contains("seek")) return;
+    const q = box();
+    if (on) { drawer(false); show(); }
+    root.classList.toggle("seek", on); q.setAttribute("aria-expanded", String(on));
+    if (!on) { q.value = ""; q.blur(); }
+  }
+  function openSearch() { box().focus({ preventScroll: true }); box().select(); }
+  /* Сами, без прокрутки: телефон иначе везёт страницу к полю. */
+  document.addEventListener("click", (e) => { if (e.target.closest?.(".find label") && e.target !== box()) { e.preventDefault(); box().focus({ preventScroll: true }); } });
+  const fit = () => root.style.setProperty("--seen", `${visualViewport.height}px`); /* над клавиатурой телефона */
+  if (window.visualViewport) { visualViewport.addEventListener("resize", fit); fit(); }
+  const aside = (e) => { if (root.classList.contains("seek") && !e.target.closest?.(".find, .haze")) seek(false); };
+  document.addEventListener("pointerdown", aside, true); document.addEventListener("focusin", aside);
+  document.addEventListener("click", (e) => { if (e.target.closest?.(".haze, .find .x")) seek(false); });
 
 /* ---- линия от руки под названием, цветом текста ---- */
   const pen = (w) => {
@@ -258,7 +277,7 @@
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.("a"), id = a && !e.ctrlKey && !e.metaKey && !e.shiftKey && inside(a);
     if (!id) return;
-    e.preventDefault(); document.querySelector(".sd")?.close(); drawer(false);
+    e.preventDefault(); seek(false); drawer(false);
     keep(); push(id); ride(id, undefined, !!a.closest(".sub, .toc")); /* линия только по кнопкам подразделов */
   });
   addEventListener("popstate", (e) => {
@@ -277,7 +296,7 @@
   /* ---- смена языка: каждая строка расшифровывается слева направо, русское слово сразу становится английским ----
      Первый кадр точно такой, как был: прежние строки стоят на прежних местах. */
   const ABC = { ru: "абвгдежзиклмнопрстуфхцчшыэюя", en: "abcdefghijklmnopqrstuvwxyz" };
-  const view = () => document.getElementById("view"), skip = (n) => n.nodeType === 1 && n.matches(".pen, .tip, svg, img, dialog, script");
+  const view = () => document.getElementById("view"), skip = (n) => n.nodeType === 1 && n.matches(".pen, .tip, svg, img, .sd, .haze, script");
   const kids = (el) => [...el.childNodes].filter((n) => (n.nodeType === 1 || (n.nodeType === 3 && n.data.trim())) && !skip(n));
   const seenBox = (b) => b.bottom > -60 && b.top < innerHeight + 60 && b.width > 0;
   const ruler = document.createRange();
@@ -472,14 +491,16 @@
     b.innerHTML = SVG; b.setAttribute("aria-checked", String(isLight())); draw(b, pos);
     grab(b); said();
     index = (window.DOCS?.[root.lang] ?? []).map((e) => ({ ...e, tw: words(e.t), kw: words(e.k ?? ""), xw: words(e.x) }));
-    document.querySelector(".find").onclick = openSearch;
-    const d = document.querySelector(".sd");
-    d.onclick = (e) => { if (e.target === d || e.target.closest("button")) d.close(); };
-    d.querySelector("input").oninput = show;
-    d.onkeydown = (e) => {
+    root.classList.remove("seek");
+    const q = box(), d = document.querySelector(".sd");
+    q.onfocus = () => seek(true); q.oninput = show;
+    d.onmousedown = (e) => e.preventDefault(); /* курсор остаётся в поле */
+    d.onmousemove = (e) => { const a = e.target.closest("a"), n = a ? [...d.querySelectorAll("li a")].indexOf(a) : sel; if (n !== sel) pick(n, true); };
+    d.onclick = (e) => { if (e.target.closest("a") && !e.ctrlKey && !e.metaKey) setTimeout(() => seek(false)); };
+    q.onkeydown = (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); pick(sel + 1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); pick(sel - 1); }
-      else if (e.key === "Enter" && e.target.matches("input")) { e.preventDefault(); d.querySelector("a.sel")?.click(); }
+      else if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); d.querySelector("a.sel")?.click(); }
     };
     /* где мы сейчас: подраздел слева, его содержимое справа, на телефоне то же в панели слева */
     const parts = [...document.querySelectorAll("main section")], side = document.querySelector(".side");
@@ -505,7 +526,7 @@
   addEventListener("keydown", (e) => {
     const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName);
     if ((e.ctrlKey || e.metaKey) && e.code === "KeyK") { e.preventDefault(); openSearch(); }
-    else if (e.key === "Escape") drawer(false);
+    else if (e.key === "Escape") { seek(false); drawer(false); }
     else if (e.key === "/" && !typing) { e.preventDefault(); openSearch(); }
   });
   window.docsMount = mount;
