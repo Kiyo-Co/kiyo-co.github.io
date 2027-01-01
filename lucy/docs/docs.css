@@ -2,14 +2,15 @@
 :root, .tide {
   color-scheme: dark;
   --bg: #000; --raise: #0e0e10; --hover: #18181b; --line: #2a2a2e; --text: #f5f5f7; --soft: #c7c7cc; --muted: #8e8e93; --link: #4da3ff;
-  --mark: rgba(77,163,255,.28); --on: #5fd38a;
+  --mark: rgba(77,163,255,.28); --on: #5fd38a; --glass: 0 0 0;
   --grad: linear-gradient(90deg, #4fa8ff, #8b6cff 50%, #ff6fb5);
+  --see: .34; --blur: 9px; /* шапка: прозрачность и размытие */
   --ease: cubic-bezier(.2,.7,.2,1);
 }
 :root[data-theme="light"], .tide[data-theme="light"] {
   color-scheme: light;
   --bg: #fff; --raise: #f5f5f7; --hover: #ececef; --line: #d9d9de; --text: #1d1d1f; --soft: #424245; --muted: #6e6e73; --link: #0066cc;
-  --mark: rgba(0,102,204,.16); --on: #1c7c43;
+  --mark: rgba(0,102,204,.16); --on: #1c7c43; --glass: 255 255 255;
   --grad: linear-gradient(90deg, #0a7cff, #6a48f2 50%, #e0458f);
 }
 * { box-sizing: border-box; }
@@ -27,8 +28,14 @@ h1, h2, h3 { font-weight: 700; text-wrap: balance; }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 60px; z-index: 30; }
 
 /* верхняя полоса */
-.top { position: sticky; top: 0; z-index: 20; height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 max(20px, calc((100% - 1320px) / 2));
-  background: var(--bg); /* без стекла: размытие мигает при смене темы (Firefox, телефоны) */ border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 20; height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 max(20px, calc((100% - 1320px) / 2)); }
+/* Как в Telegram: текст под шапкой размывается и тает, линии нет. На время смены темы шапка плавно становится сплошной
+   (.eclipse): размытие в этот миг пропадает в Firefox и мерцает на телефонах. */
+.top::before, .top::after { content: ""; position: absolute; inset: 0 0 auto; height: 68px; z-index: -1; pointer-events: none; }
+.top::before { background: linear-gradient(rgb(var(--glass) / calc(1 - var(--see) * .47)), rgb(var(--glass) / calc(1 - var(--see))) 42px, rgb(var(--glass) / calc(.52 - var(--see) * .52)) 58px, transparent);
+  backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur)); -webkit-mask-image: linear-gradient(#000 42px, transparent 60px); mask-image: linear-gradient(#000 42px, transparent 60px); }
+.top::after { background: linear-gradient(var(--bg) 60px, transparent); opacity: 0; transition: opacity .3s; }
+.eclipse .top::after, .tide .top::after { opacity: 1; } .tide .top::before { backdrop-filter: none; -webkit-backdrop-filter: none; }
 .top .home { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; letter-spacing: -.01em; }
 .top .home:hover { text-decoration: none; }
 .top .home img { width: 24px; height: 24px; display: block; }
@@ -211,7 +218,7 @@ h2 .pen { top: calc(100% - 1px); }
 @media (max-width: 860px) {
   .cols { display: block; }
   .side { display: none; }
-  .menu { box-shadow: 0 -10px 0 var(--bg); display: block; position: sticky; top: 68px; z-index: 10; margin: 20px 0 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  .menu { display: block; position: sticky; top: 68px; z-index: 10; margin: 20px 0 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
   html { scroll-padding-top: 132px; }
   .pane { display: none; }
   .menu summary { padding: 12px 16px; cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; align-items: center; }

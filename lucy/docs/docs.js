@@ -81,6 +81,7 @@
     veil.scrollTop = scrollY; for (const [c, y] of from) c.scrollTop = y;
     return veil;
   }
+  const clear = () => { if (!tide && pos === aim && !document.querySelector(".sky.hold")) root.classList.remove("eclipse"); };
   const follow = () => { if (tide) tide.veil.scrollTop = scrollY; };
   addEventListener("scroll", follow, { passive: true });
   function spread(light) {
@@ -95,7 +96,7 @@
       const t = tide.to; tide = null;
       root.classList.add("still"); setTheme(t); draw(sky(), pos);
       /* Копия уходит через кадр: настоящая страница под ней уже перерисована. */
-      requestAnimationFrame(() => requestAnimationFrame(() => { veil.remove(); root.classList.remove("still"); }));
+      requestAnimationFrame(() => requestAnimationFrame(() => { veil.remove(); root.classList.remove("still"); clear(); }));
     };
   }
   /* Снимок второй темы грузится сразу за первым, чтобы при смене темы не было пустого места. */
@@ -108,6 +109,7 @@
     play();
   }
   function play() {
+    root.classList.add("eclipse");
     let last = performance.now();
     const step = (now) => {
       /* Пока браузер снимает страницу, кадр длинный: не перепрыгиваем через затмение. */
@@ -117,7 +119,7 @@
       draw(sky(), pos);
       if ((was - 0.5) * (pos - 0.5) <= 0) spread(!!aim);
       if (pos !== aim) run = requestAnimationFrame(step);
-      else if (!tide && isLight() !== !!aim) setTheme(!!aim);
+      else { if (!tide && isLight() !== !!aim) setTheme(!!aim); clear(); }
     };
     run = requestAnimationFrame(step);
   }
@@ -138,7 +140,7 @@
       if (!from) return;
       const d = e.clientX - from.x;
       if (!moved && Math.abs(d) < 4) return;
-      if (!moved) { moved = true; cancelAnimationFrame(run); b.classList.add("hold"); }
+      if (!moved) { moved = true; cancelAnimationFrame(run); b.classList.add("hold"); root.classList.add("eclipse"); }
       pos = away(clamp(from.v + d / from.px / 28)); draw(b, pos);
     };
     const drop = () => { if (!from) return; from = null; b.classList.remove("hold"); if (moved) settle(pos >= 0.5 ? 1 : 0); };
