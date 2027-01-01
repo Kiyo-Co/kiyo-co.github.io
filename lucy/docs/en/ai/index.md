@@ -6,14 +6,18 @@ Updated: 2027-01-01. https://kiyo-co.com/lucy/docs/en/ai/
 
 ## What AI is for
 
-Lucy's commands work without AI. It's for everything else: questions, writing and translation.
+AI in Lucy isn't meant for long chats. It helps where Lucy can't manage on her own: she misheard a command, the request is too long, or it's a question and not a command. Regular commands work without AI.
 
 | Say | What happens |
 |---|---|
-| “how do I cook rice” | Answers out loud and on screen |
+| “what time is it in Tokyo” | A quick question: answers out loud and on screen |
+| “three tickets at 450 and two at 1200, how much is it with 15 percent off” | Works out what takes too long on a calculator |
+| “turn it down, open Discord and remind me about dinner in an hour” | Splits the request into commands and Lucy runs them in order |
 | “write a birthday wish for a friend and paste it in the chat” | Writes it and pastes it at the cursor |
 | “look at my screen, what does it say” | Reads, translates or explains what's on screen |
 | “and tomorrow” | Understands a follow-up to the last answer |
+
+You can just chat too, even with a free AI. But free plans have a request limit, so it's better to save it for short, quick things.
 
 ## Connecting for free
 
@@ -85,6 +89,16 @@ During a game an online AI answers instead of the model on your PC.
 Default: On.
 
 The first answer comes from the internet, without waiting.
+
+## What AI costs
+
+You don't have to pay: there are free plans and AI on this PC.
+
+With a paid key, one request to Claude Haiku 5.5 costs roughly 0.05 to 0.3 cents. One dollar covers roughly 300 to 2,000 requests.
+
+A short question costs less. A long answer costs more, and so does a question about Lucy herself, because a list of her settings is added to it. Web searches are charged separately, about 1 cent each.
+
+Based on real Lucy requests and Anthropic prices as of January 2, 2027. Prices change, so check the service's website for your exact spending. The history shows how many tokens a request used: say “Lucy, open the request history”.
 
 ## What it can do and how it answers
 
