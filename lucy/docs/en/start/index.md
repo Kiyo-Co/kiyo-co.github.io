@@ -14,6 +14,20 @@ Speech is recognized right on your PC, offline. The internet is needed for weath
 
 You need Windows 10 or 11 and a microphone. A built-in laptop one works too.
 
+## Where to buy and download
+
+Nowhere yet. Lucy is coming to Steam and we're waiting for Steam to finish its review. Until then you can't buy or download her.
+
+When the page opens, we'll post the link on the [Lucy website](https://kiyo-co.com/lucy/en/) and in our [Discord](https://discord.gg/gPZCd2weZ2). Look for the full name “Lucy: Personal Voice Assistant” by Kiyo Studio, published by Kiyo Co.
+
+### Someone offers a Lucy download right now
+
+It isn't us. A file posing as Lucy may steal your passwords and other data. Don't download or run it, and stay alert. If you see one, write to us at contact@kiyo-co.com.
+
+### There's already a LUCY on Steam
+
+That's a game by another developer with a similar name. It isn't related to our Lucy.
+
 ## First launch
 
 Lucy walks you through the setup. It takes about a minute, and any step can be skipped and done later.

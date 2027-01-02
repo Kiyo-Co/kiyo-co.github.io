@@ -2,7 +2,7 @@
 
 What Lucy can do, what every setting does and which words to use.
 
-Lucy is a voice assistant for Windows by Kiyo Studio, published by Kiyo Co.
+Lucy is a voice assistant for Windows by Kiyo Studio, published by Kiyo Co. Coming to Steam, not available to buy or download yet.
 
 Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/
 
@@ -12,6 +12,8 @@ Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/
 - **Voice macros**: One word, and Lucy presses the keys in your game. https://kiyo-co.com/lucy/docs/en/macros/
 - **Scenarios**: One phrase runs many actions in order. A scenario can also start by itself. https://kiyo-co.com/lucy/docs/en/scenarios/
 - **Speech is recognized on your PC**: Recognition works offline. AI is optional and connected separately. https://kiyo-co.com/lucy/docs/en/start/#what-is
+- **Taskbar widget**: Music, timers and Lucy's replies right on the taskbar. https://kiyo-co.com/lucy/docs/en/widget/
+- **Makes way for games**: About 250 MB of memory in the background, about 150 MB while you play. Speech recognition doesn't need the graphics card. https://kiyo-co.com/lucy/docs/en/performance/
 
 ## Sections
 
@@ -23,8 +25,10 @@ Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/
 - AI: https://kiyo-co.com/lucy/docs/en/ai/
 - Notes: https://kiyo-co.com/lucy/docs/en/notes/
 - Computer: https://kiyo-co.com/lucy/docs/en/computer/
+- Widget: https://kiyo-co.com/lucy/docs/en/widget/
 - Macros: https://kiyo-co.com/lucy/docs/en/macros/
 - Phone and smart home: https://kiyo-co.com/lucy/docs/en/phone/
+- Performance: https://kiyo-co.com/lucy/docs/en/performance/
 
 ## Getting started in Lucy
 
@@ -41,6 +45,20 @@ You don't have to leave your game. Lucy starts a song or presses a button in an 
 Speech is recognized right on your PC, offline. The internet is needed for weather, exchange rates, cloud AI and for downloading voices and models.
 
 You need Windows 10 or 11 and a microphone. A built-in laptop one works too.
+
+### Where to buy and download
+
+Nowhere yet. Lucy is coming to Steam and we're waiting for Steam to finish its review. Until then you can't buy or download her.
+
+When the page opens, we'll post the link on the [Lucy website](https://kiyo-co.com/lucy/en/) and in our [Discord](https://discord.gg/gPZCd2weZ2). Look for the full name “Lucy: Personal Voice Assistant” by Kiyo Studio, published by Kiyo Co.
+
+#### Someone offers a Lucy download right now
+
+It isn't us. A file posing as Lucy may steal your passwords and other data. Don't download or run it, and stay alert. If you see one, write to us at contact@kiyo-co.com.
+
+#### There's already a LUCY on Steam
+
+That's a game by another developer with a similar name. It isn't related to our Lucy.
 
 ### First launch
 
@@ -1046,85 +1064,9 @@ Default: 30 minutes.
 
 How long the timer runs if you just say “sleep timer”.
 
-### Taskbar widget
+### Player on the taskbar
 
-Where: Computer → Widget
-
-A small player right on the taskbar: artwork, title, buttons and progress. It hides in full-screen games.
-
-##### Taskbar widget
-
-Default: Off.
-
-Shows the widget. Works when the taskbar is at the bottom or top of the screen.
-
-Who it's for: if you want to see the song and change it with the mouse.
-
-##### Artwork, player buttons, track progress
-
-Default: On.
-
-What the widget is made of. Each part can be hidden separately.
-
-Hide parts if the taskbar is crowded.
-
-##### Like, dislike and shuffle buttons
-
-Default: Off.
-
-Add buttons to the widget. Like works with Yandex Music and Spotify, dislike only with Yandex Music.
-
-##### Seek with the bar
-
-Default: Off.
-
-Click the progress bar to seek. Off so you don't hit it by accident.
-
-##### Volume with the wheel
-
-Default: On.
-
-Scroll over the widget to change the volume.
-
-##### Equalizer
-
-Default: Off.
-
-Bars that move with the music. They don't change the sound.
-
-##### Hide music when paused
-
-Default: Off.
-
-Removes the player from the taskbar while music is paused. “Hide after pause in” sets a delay of up to 10 seconds.
-
-##### Match artwork color
-
-Default: On.
-
-Tints the widget with the artwork colors.
-
-##### Timer next to the music
-
-Default: On.
-
-Shows a running timer next to the player instead of replacing it.
-
-##### Whose music to show
-
-Default: All players.
-
-Which players to follow: all, only checked ones or all except checked.
-
-Example: You choose “All except checked” and check the browser. Browser videos no longer show up in the widget.
-
-##### Work more precisely
-
-Default: Off.
-
-Updates the widget, lyrics and in-game animations more often. Motion is smoother but the PC works harder.
-
-For powerful PCs only.
+You can see the song right on the taskbar: artwork, title, buttons and progress. All settings are in [Music in the widget](https://kiyo-co.com/lucy/docs/en/widget/#widget-music).
 
 ### Song lyrics
 
@@ -1764,29 +1706,9 @@ All, only those that worked or only failures.
 
 Erases the whole history.
 
-### Taskbar widget
+### Widget
 
-Where: Computer → Widget
-
-The widget shows music, timers, volume and what Lucy heard. Its music part is covered in Music, here is the rest.
-
-##### What Lucy heard and replied
-
-Your phrase and Lucy's reply right on the taskbar.
-
-##### Timers and alarms
-
-Countdown and ringing.
-
-##### Taskbar position
-
-Left or right, by the tray. The “Offset” slider moves it precisely.
-
-##### Animations
-
-Smooth appearance and scrolling titles. Turn off on a slow PC.
-
-Who it's for: if your PC is slow.
+Music, timers and Lucy's replies right on the taskbar. The widget has its own section: [What the widget shows](https://kiyo-co.com/lucy/docs/en/widget/#widget-what).
 
 ### Apps and quiet hours
 
@@ -1869,6 +1791,153 @@ Background recording must be on in Windows Settings → Gaming → Captures.
 #### A command doesn't work on one window
 
 That window runs as administrator. Run Lucy as administrator too.
+
+
+## Widget in Lucy
+
+Lucy lives right on your taskbar: music, timers and her replies are always in sight.
+
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/widget/
+
+### What the widget shows
+
+Where: Computer → Widget
+
+The widget sits in the free space of the taskbar and never covers other windows. It changes with what's going on.
+
+| When | What you see |
+|---|---|
+| Music is playing | Artwork, title, buttons and track progress |
+| You talk to Lucy | Your words as you speak, then her reply |
+| A timer is running | A countdown next to the song |
+| The sleep timer is on | How much time is left |
+| Nothing is happening | Lucy's character. Click it to open Lucy |
+
+In a full-screen game the widget hides together with the taskbar and frees its memory.
+
+##### Taskbar widget
+
+Default: Off.
+
+Shows the widget. Works when the taskbar is at the bottom or top of the screen.
+
+Who it's for: if you want to see the song and change it with the mouse.
+
+### Music in the widget
+
+Where: Computer → Widget
+
+Pause, skip and change the volume without opening the player. Lyrics can run here too: [Song lyrics](https://kiyo-co.com/lucy/docs/en/music/#lyrics).
+
+##### Artwork, player buttons, track progress
+
+Default: On.
+
+What the widget is made of. Each part can be hidden separately.
+
+Hide parts if the taskbar is crowded.
+
+##### Like, dislike and shuffle buttons
+
+Default: Off.
+
+Add buttons to the widget. Like works with Yandex Music and Spotify, dislike only with Yandex Music.
+
+##### Seek with the bar
+
+Default: Off.
+
+Click the progress bar to seek. Off so you don't hit it by accident.
+
+##### Volume with the wheel
+
+Default: On.
+
+Scroll over the widget to change the volume.
+
+##### Equalizer
+
+Default: Off.
+
+Bars that move with the music. They don't change the sound.
+
+##### Hide music when paused
+
+Default: Off.
+
+Removes the player from the taskbar while music is paused. “Hide after pause in” sets a delay of up to 10 seconds.
+
+##### Match artwork color
+
+Default: On.
+
+Tints the widget with the artwork colors.
+
+##### Whose music to show
+
+Default: All players.
+
+Which players to follow: all, only checked ones or all except checked.
+
+Example: You choose “All except checked” and check the browser. Browser videos no longer show up in the widget.
+
+### Replies and timers
+
+Where: Computer → Widget
+
+##### What Lucy heard and replied
+
+Default: On.
+
+Your phrase and Lucy's reply right on the taskbar.
+
+##### Timers and alarms
+
+Default: On.
+
+Countdown and ringing.
+
+##### Timer next to the music
+
+Default: On.
+
+Shows a running timer next to the player instead of replacing it.
+
+### Place and look
+
+Where: Computer → Widget
+
+##### Taskbar position
+
+Default: Left.
+
+Left or right, by the tray. The “Offset” slider moves it precisely.
+
+##### Animations
+
+Default: On.
+
+Smooth appearance and scrolling titles. Turn off on a slow PC.
+
+Who it's for: if your PC is slow.
+
+##### Work more precisely
+
+Default: Off.
+
+Updates the widget, lyrics and in-game animations more often. Motion is smoother but the PC works harder.
+
+For powerful PCs only.
+
+### Common problems
+
+#### The widget isn't showing
+
+Check that it's on and that the taskbar is at the bottom or top of the screen. It doesn't show on a side taskbar. If that's fine, say “Lucy, restart the widget”.
+
+#### The widget is on the right though “Left” is chosen
+
+The taskbar's own icons are on the left. In that case the widget moves next to the clock.
 
 
 ## Macros in Lucy
@@ -2072,3 +2141,82 @@ Check that the PC is on, Lucy is running and “Control Lucy from your phone” 
 #### Lucy doesn't see a light
 
 Add it in the Yandex smart home app or Smart Life, then press “Refresh” in Lucy.
+
+
+## Performance in Lucy
+
+How much of your PC Lucy uses, how she makes way for games and what to turn off on a slower PC.
+
+Updated: 2027-01-02. https://kiyo-co.com/lucy/docs/en/performance/
+
+### How much Lucy uses
+
+| When | Memory and processor |
+|---|---|
+| In the background, window closed | About 250 MB of memory and 1 to 2% of the processor |
+| While you play | About 150 MB of memory |
+
+We measured this on a regular gaming laptop, so your numbers may differ. While Lucy recognizes speech she needs more memory, by about 270 MB.
+
+Speech recognition doesn't need the graphics card, so it stays free for games.
+
+### What Lucy does in games
+
+There's nothing to turn on. When a game is running, Lucy makes way for it herself.
+
+| What | What changes in a game |
+|---|---|
+| Processor | The game gets it first, Lucy takes what's left |
+| Widget | Hides and frees its memory |
+| AI on your PC | Leaves video memory after 3 minutes without questions |
+
+Music still starts in the background and your game stays on screen: [Music stays out of your game](https://kiyo-co.com/lucy/docs/en/music/#music-in-game).
+
+### Full saver
+
+Where: Settings → Other → Full saver
+
+One button, “Save everything”, turns off all the extras at once. “Restore previous” brings your settings back.
+
+Lucy stays in the tray and still hears her name, but she replies with text and hears worse in noise.
+
+You can also pick one by one in “Choose what to turn off”:
+
+| Option | What you get |
+|---|---|
+| No character | Up to 150 MB of memory |
+| Character rests when idle | Less work for the processor |
+| No widget | Memory and the graphics card |
+| No “No name” commands | Speech is recognized only after the name |
+| Name only | Less work for the processor |
+| Memory saver | Up to 500 MB of memory. The first command after a pause takes a second longer |
+| Light recognition | Up to 650 MB of memory |
+| Text replies | Up to 200 MB of memory |
+
+##### What Lucy uses
+
+Shows what each part uses on its own: hearing, voice, widget, windows.
+
+Look here if Lucy feels heavy.
+
+### What PC you need
+
+#### Minimum
+
+| Part | How much |
+|---|---|
+| System | Windows 10, 64-bit |
+| Processor | 4 cores |
+| Memory | 4 GB |
+| Graphics card | Not required |
+| Disk space | 1 GB |
+
+#### Recommended
+
+| Part | How much |
+|---|---|
+| System | Windows 11 |
+| Processor | 6 cores |
+| Memory | 8 GB, or 16 GB for AI on your PC |
+| Graphics card | 4 GB of video memory, only for AI on your PC |
+| Disk space | 3 GB, plus room for AI models if you want them |

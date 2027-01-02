@@ -138,29 +138,9 @@ All, only those that worked or only failures.
 
 Erases the whole history.
 
-## Taskbar widget
+## Widget
 
-Where: Computer → Widget
-
-The widget shows music, timers, volume and what Lucy heard. Its music part is covered in Music, here is the rest.
-
-#### What Lucy heard and replied
-
-Your phrase and Lucy's reply right on the taskbar.
-
-#### Timers and alarms
-
-Countdown and ringing.
-
-#### Taskbar position
-
-Left or right, by the tray. The “Offset” slider moves it precisely.
-
-#### Animations
-
-Smooth appearance and scrolling titles. Turn off on a slow PC.
-
-Who it's for: if your PC is slow.
+Music, timers and Lucy's replies right on the taskbar. The widget has its own section: [What the widget shows](https://kiyo-co.com/lucy/docs/en/widget/#widget-what).
 
 ## Apps and quiet hours
 

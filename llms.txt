@@ -13,6 +13,8 @@
 - **Voice macros**: One word, and Lucy presses the keys in your game. https://kiyo-co.com/lucy/docs/en/macros/
 - **Scenarios**: One phrase runs many actions in order. A scenario can also start by itself. https://kiyo-co.com/lucy/docs/en/scenarios/
 - **Speech is recognized on your PC**: Recognition works offline. AI is optional and connected separately. https://kiyo-co.com/lucy/docs/en/start/#what-is
+- **Taskbar widget**: Music, timers and Lucy's replies right on the taskbar. https://kiyo-co.com/lucy/docs/en/widget/
+- **Makes way for games**: About 250 MB of memory in the background, about 150 MB while you play. Speech recognition doesn't need the graphics card. https://kiyo-co.com/lucy/docs/en/performance/
 
 ## Чем интересна Lucy
 
@@ -20,6 +22,8 @@
 - **Макросы голосом**: Одно слово, и Lucy нажимает клавиши в игре. https://kiyo-co.com/lucy/docs/macros/
 - **Сценарии**: Одна фраза запускает много действий по порядку. Сценарий может начаться и сам. https://kiyo-co.com/lucy/docs/scenarios/
 - **Речь распознаётся на вашем ПК**: Для распознавания не нужен интернет. ИИ подключается отдельно, по желанию. https://kiyo-co.com/lucy/docs/start/#what-is
+- **Виджет на панели задач**: Музыка, таймеры и ответы Lucy прямо на панели задач. https://kiyo-co.com/lucy/docs/widget/
+- **Уступает играм**: В фоне около 250 МБ памяти, во время игры около 150 МБ. Видеокарта для распознавания речи не нужна. https://kiyo-co.com/lucy/docs/performance/
 
 ## Docs
 
@@ -31,8 +35,10 @@
 - [AI](https://kiyo-co.com/lucy/docs/en/ai/index.md): How to connect AI for free, what it can do and what goes online.
 - [Notes](https://kiyo-co.com/lucy/docs/en/notes/index.md): Lucy remembers what you ask her to and answers from her notes.
 - [Computer](https://kiyo-co.com/lucy/docs/en/computer/index.md): Windows, screenshots, brightness, power, timers and instant answers by voice.
+- [Widget](https://kiyo-co.com/lucy/docs/en/widget/index.md): Lucy lives right on your taskbar: music, timers and her replies are always in sight.
 - [Macros](https://kiyo-co.com/lucy/docs/en/macros/index.md): One word, and Lucy presses the keys in your game.
 - [Phone and smart home](https://kiyo-co.com/lucy/docs/en/phone/index.md): How to control your PC from a phone and your lights from the PC.
+- [Performance](https://kiyo-co.com/lucy/docs/en/performance/index.md): How much of your PC Lucy uses, how she makes way for games and what to turn off on a slower PC.
 
 ## Документация
 
@@ -44,8 +50,10 @@
 - [ИИ](https://kiyo-co.com/lucy/docs/ai/index.md): Как подключить ИИ бесплатно, что он умеет и что уходит в интернет.
 - [Заметки](https://kiyo-co.com/lucy/docs/notes/index.md): Lucy запоминает то, что вы попросили, и отвечает по своим заметкам.
 - [Компьютер](https://kiyo-co.com/lucy/docs/computer/index.md): Окна, скриншоты, яркость, питание, таймеры и мгновенные ответы голосом.
+- [Виджет](https://kiyo-co.com/lucy/docs/widget/index.md): Lucy живёт прямо на панели задач: музыка, таймеры и её ответы всегда перед глазами.
 - [Макросы](https://kiyo-co.com/lucy/docs/macros/index.md): Одно слово, и Lucy нажимает клавиши в игре.
 - [Телефон и умный дом](https://kiyo-co.com/lucy/docs/phone/index.md): Как управлять компьютером с телефона и светом с компьютера.
+- [Производительность](https://kiyo-co.com/lucy/docs/performance/index.md): Сколько Lucy берёт у компьютера, как она уступает играм и что выключить на слабом ПК.
 
 ## Website
 
