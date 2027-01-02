@@ -162,7 +162,9 @@
   const fold = (s) => s.toLowerCase().replace(/ё/g, "е");
   const words = (s) => fold(s).match(/[\p{L}\p{N}]+/gu) ?? [];
   /* «лайки», «лайком» → «лайк»: у длинного слова не смотрим на последние буквы. */
-  const stem = (w) => (w.length > 7 ? w.slice(0, -3) : w.length > 5 ? w.slice(0, -2) : w.length > 4 ? w.slice(0, -1) : w);
+  const stem = (w) => (w.length > 7 ? w.slice(0, -3) : w.length > 5 ? w.slice(0, -2) : w.length > 4 || /[аяоеуюыиь]$/.test(w) && w.length > 3 ? w.slice(0, -1) : w);
+  /* «темы» находит «тема» и «тёмная», но не «тем» и не «температура» */
+  const alike = (w, q) => w.startsWith(q) || (q.length > 3 && w.startsWith(stem(q)) && w.length > 3 && (stem(q).length > 3 || w.length <= q.length + 2));
   const near = (a, b) => { /* одна опечатка */
     if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false;
     let i = 0, j = 0, miss = 0;
@@ -174,37 +176,56 @@
     return miss + (a.length - i) + (b.length - j) <= 1;
   };
   let index = [];
-  const weigh = (q, list, full) => {
+  const weigh = (q, list, full, typo) => {
     let best = 0;
     for (const w of list) {
       if (w === q) return full;
       if (w.startsWith(q)) best = Math.max(best, full * 0.8);
-      else if (w.startsWith(stem(q))) best = Math.max(best, full * 0.6);
-      else if (near(q, w.slice(0, q.length)) || near(q, w)) best = Math.max(best, full * 0.3);
+      else if (alike(w, q)) best = Math.max(best, full * (q.length > 4 && stem(w) === stem(q) ? 0.9 : 0.6)); /* то же слово в другом падеже */
+      else if (typo && (near(q, w.slice(0, q.length)) || near(q, w))) best = Math.max(best, full * 0.3);
     }
     return best;
   };
-  const LITTLE = new Set("и в на не по с у как что а или для из the a to is in on of how do i my".split(" "));
+  const LITTLE = new Set("и в на не по с у как что а или для из про об о где найти люси lucy the a to is in on of how do i my".split(" "));
+  const asked = (text) => { const qs = words(text), big = qs.filter((w) => !LITTLE.has(w)); return big.length ? big : qs; };
+  /* важность: сам раздел, потом подраздел, потом строки внутри */
+  const score = (e, q, typo) => Math.max(weigh(q, e.tw, e.p ? 16 : e.top ? 12 : 10, typo), weigh(q, e.kw, 6, typo), weigh(q, e.xw, 3, typo));
+  const best = (rate, n) => index.map((e, i) => ({ e, i, s: rate(e) })).filter((r) => r.s).sort((a, b) => b.s - a.s || a.i - b.i).filter((r, i, l) => i < 4 || r.s >= l[0].s * 0.35).slice(0, n).map((r) => r.e); /* слабые, когда хватает сильных, уходят в «Может, вы искали это» */
   function search(text) {
-    let qs = words(text); const big = qs.filter((w) => !LITTLE.has(w)); if (big.length) qs = big;
-    if (!qs.length) return index.filter((e) => e.top);
-    return index.map((e, i) => {
-      let sum = 0;
-      for (const q of qs) { const s = Math.max(weigh(q, e.tw, 10), weigh(q, e.kw, 6), weigh(q, e.xw, 3)); if (!s) return null; sum += s; }
-      return { e, s: sum, i };
-    }).filter(Boolean).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 12).map((r) => r.e);
+    const qs = asked(text); if (!qs.length) return index.filter((e) => e.top);
+    const all = (typo) => best((e) => { let sum = 0; for (const q of qs) { const s = score(e, q, typo); if (!s) return 0; sum += s; } return sum + (e.tw.length <= qs.length && qs.every((q) => weigh(q, e.tw, 1)) ? 2 : 0); }, 12); /* название целиком из этих слов ещё выше */
+    const exact = all(false); return exact.length ? exact : all(true); /* опечатку прощаем, только когда без неё ничего нет */
+  }
+  /* «Может, вы искали это»: те же слова другими словами. Список общий с приложением, src/data/synonyms.json. */
+  const others = (q) => {
+    const mine = (s) => s === q || (q.length > 2 && s.startsWith(q)) || (s.length > 2 && (q.startsWith(s) && s.length > 3 || alike(s, q)));
+    return [...new Set((window.DOCS?.same ?? []).filter((g) => g.some(mine)).flat())].filter((s) => !mine(s));
+  };
+  const means = (e, s) => { if (s.includes(" ")) return fold(e.t).includes(s) ? 5 : 0; const f = (l) => l.some((w) => (s.length > 3 ? w.startsWith(s) : w === s)); return f(e.tw) ? 5 : f(e.kw) ? 2 : f(e.xw) ? 1 : 0; };
+  function maybe(text, hits) {
+    const qs = asked(text), had = new Set(hits); if (!qs.length) return { list: [], also: [] };
+    const also = qs.map(others), few = hits.length < 3;
+    const list = best((e) => {
+      if (had.has(e)) return 0;
+      let sum = 0, miss = 0;
+      qs.forEach((q, n) => { const s = Math.max(score(e, q), ...also[n].map((a) => means(e, a))); if (s) sum += s; else miss++; });
+      return miss && (!few || miss === qs.length || sum < 5) ? 0 : sum / (1 + miss);
+    }, 4);
+    return { list, also: also.flat().flatMap((s) => s.split(" ")) };
   }
   const safe = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const lit = (s, qs) => s.split(/([\p{L}\p{N}]+)/u).map((w) => (w && qs.some((q) => fold(w).startsWith(q.length > 2 ? stem(q) : q)) ? `<mark>${safe(w)}</mark>` : safe(w))).join("");
-  let sel = 0;
+  const lit = (s, qs) => s.split(/([\p{L}\p{N}]+)/u).map((w) => (w && qs.some((q) => alike(fold(w), q)) ? `<mark>${safe(w)}</mark>` : safe(w))).join("");
+  let sel = 0, want = null; /* want: что подчеркнуть, когда приедем */
   const box = () => document.getElementById("docs-q");
   function show() {
-    const d = document.querySelector(".sd"), q = box().value, hits = search(q), qs = words(q).filter((w) => !LITTLE.has(w));
-    sel = 0;
-    const ul = d.querySelector("ul");
-    ul.innerHTML = hits.map((e, i) => `<li role="presentation"><a id="hit-${i}" role="option" aria-selected="${!i}" tabindex="-1" href="${e.u}"${i ? "" : ' class="sel"'}><b>${lit(e.t, qs)}</b><span>${lit(e.x, qs)}</span></a></li>`).join("");
-    ul.scrollTop = 0; d.querySelector(".none").hidden = !!hits.length;
-    if (hits.length) box().setAttribute("aria-activedescendant", "hit-0"); else box().removeAttribute("aria-activedescendant");
+    const d = document.querySelector(".sd"), q = box().value, hits = search(q), qs = words(q).filter((w) => !LITTLE.has(w)), more = maybe(q, hits);
+    sel = 0; want = null;
+    const ul = d.querySelector("ul"), all = [...hits, ...more.list], sub = [...qs, ...more.also];
+    const row = (e, i, w) => `<li role="presentation"><a id="hit-${i}" role="option" aria-selected="${!i}" tabindex="-1" href="${e.u}"${i ? "" : ' class="sel"'}><b>${lit(e.t, w)}</b><span>${lit(e.x, w)}</span></a></li>`;
+    ul.innerHTML = hits.map((e, i) => row(e, i, qs)).join("") + (more.list.length ? `<li class="maybe" role="presentation">${root.lang === "ru" ? "Может, вы искали это" : "Maybe you were looking for"}</li>` : "") + more.list.map((e, i) => row(e, i + hits.length, sub)).join("");
+    d.pens = (a) => { const n = +a.id.slice(4); return { id: a.hash.slice(1), words: n < hits.length ? qs : sub }; };
+    ul.scrollTop = 0; d.querySelector(".none").hidden = !!all.length;
+    if (all.length) box().setAttribute("aria-activedescendant", "hit-0"); else box().removeAttribute("aria-activedescendant");
   }
   function pick(n, mouse) {
     const all = [...document.querySelectorAll(".sd li a")]; if (!all.length) return;
@@ -238,7 +259,7 @@
   };
   function underline(id, same) {
     document.querySelectorAll(".pen").forEach((e) => { e.style.opacity = 0; setTimeout(() => e.remove(), 250); });
-    const el = id && document.getElementById(id);
+    const el = id ? document.getElementById(id) : null;
     const t = el && (el.matches("h3") ? el : el.querySelector(":scope > h2 .t, h4 .t, td span"));
     if (!t) return;
     t.classList.add("penned");
@@ -255,6 +276,32 @@
     }
   }
 
+  /* Пришли из поиска: ручка подчёркивает найденные слова и через 3 секунды уходит тем же ходом. */
+  let pens = null;
+  const lift = () => { const p = pens; pens = null; if (!p) return; clearTimeout(p.timer); p.box.style.opacity = 0; setTimeout(() => p.box.remove(), 250); };
+  function trace(id) {
+    const w = want; want = null; lift(); if (!w || w.id !== id) return;
+    const el = document.getElementById(id), main = document.querySelector("main"); if (!el || !main) return;
+    const found = [], deep = el.matches("section") ? 3 : 6, walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode()) && found.length < deep;) {
+      if (n.parentElement.closest(".def, .beta, .tip, .go, .pen, thead, svg")) continue;
+      let last = null;
+      for (const m of n.data.matchAll(/[\p{L}\p{N}]+/gu)) {
+        if (!w.words.some((q) => alike(fold(m[0]), q))) { last = null; continue; }
+        if (last) last.to = m.index + m[0].length; else found.push(last = { n, from: m.index, to: m.index + m[0].length }); /* соседние слова одной чертой */
+      }
+    }
+    const range = document.createRange(), home = main.getBoundingClientRect(), all = [];
+    const add = () => { for (const b of range.getClientRects()) if (b.width > 3) all.push(b); };
+    for (const f of found.slice(0, deep)) { range.setStart(f.n, f.from); range.setEnd(f.n, f.to); add(); }
+    if (!all.length) { const t = el.matches("h3") ? el : el.querySelector(":scope > h2 .t, h4 .t, td span"); if (!t) return; range.selectNodeContents(t); add(); }
+    const box = document.createElement("div"); box.className = "pens"; box.setAttribute("aria-hidden", "true");
+    box.innerHTML = all.map((b) => { const wide = Math.max(18, b.width); return `<svg style="left:${(b.left - home.left).toFixed(1)}px;top:${(b.bottom - home.top - (b.height > 30 ? 7 : 4)).toFixed(1)}px" width="${wide}" height="14" viewBox="0 0 ${wide} 14" fill="none" stroke="currentColor" stroke-width="${b.height > 30 ? 2.6 : 2}" stroke-linecap="round"><path d="${pen(wide)}"/></svg>`; }).join("");
+    main.append(box); const mine = pens = { box, timer: 0 };
+    const go = (from, to, ms, gap, fill) => Promise.all([...box.querySelectorAll("path")].map((p, i) => { const n = p.getTotalLength() + 4; p.style.strokeDasharray = n; return p.animate([{ strokeDashoffset: from * n }, { strokeDashoffset: to * n }], { duration: calm.matches ? 1 : ms, delay: calm.matches ? 0 : i * gap, easing: "cubic-bezier(.45,.05,.3,1)", fill }).finished; }));
+    go(1, 0, 600, 140, "both").then(() => { if (pens === mine) mine.timer = setTimeout(() => go(0, -1, 700, 90, "both").then(() => { box.remove(); if (pens === mine) pens = null; }, () => {}), 3000); }, () => {});
+  }
+
   /* ---- переходы внутри страницы: плавно туда и, по «назад», плавно обратно ---- */
   const path = () => window.docsPath ?? location.pathname;
   const where = new Map();
@@ -265,8 +312,8 @@
     const el = id ? document.getElementById(id) : null, part = el?.closest("section");
     const top = y ?? (el ? el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(root).scrollPaddingTop) : 0);
     const far = Math.abs(Math.min(top, root.scrollHeight - innerHeight) - scrollY) > 2;
-    let done = false;
-    const end = () => { if (done) return; done = true; hold = 0; if (y == null && part) { mark(part.id); if (draws) underline(id); } else look(); };
+    let done = false; lift();
+    const end = () => { if (done) return; done = true; hold = 0; if (y == null && part) { mark(part.id); if (draws) underline(id); trace(id); } else look(); };
     underline(null);
     if (part && y == null) mark(part.id);
     hold = performance.now() + 1500;
@@ -275,7 +322,7 @@
   }
   const inside = (a) => { const [u, h] = (a.getAttribute("href") ?? "").split("#"); return h && (!u || u === path()) && document.getElementById(h) ? h : null; };
   document.addEventListener("click", (e) => {
-    const a = e.target.closest?.("a"), id = a && !e.ctrlKey && !e.metaKey && !e.shiftKey && inside(a);
+    const a = e.target.closest?.("a"), id = a && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && inside(a);
     if (!id) return;
     land(); e.preventDefault(); seek(false); drawer(false);
     keep(); push(id); ride(id, undefined, !!a.closest(".sub, .toc")); /* линия только по кнопкам подразделов */
@@ -286,6 +333,7 @@
     where.set(step, scrollY); step = e.state.i;
     const u = e.state.v, to = where.get(step);
     if (window.docsPath ? u !== path() : u !== here) {
+      if (/\/en\//.test(u) === (root.lang === "en")) { visit(u, location.hash.slice(1), to ?? null); return; }
       if (window.docsPath) swap(() => window.docsShow(u), to); else load(u).then((v) => swap(() => put(u, v), to), () => location.reload());
       return;
     }
@@ -297,7 +345,7 @@
   /* ---- смена языка: каждая строка расшифровывается слева направо, русское слово сразу становится английским ----
      Первый кадр точно такой, как был: прежние строки стоят на прежних местах. */
   const ABC = { ru: "абвгдежзиклмнопрстуфхцчшыэюя", en: "abcdefghijklmnopqrstuvwxyz" };
-  const view = () => document.getElementById("view"), skip = (n) => n.nodeType === 1 && n.matches(".pen, .tip, svg, img, .sd, .haze, script");
+  const view = () => document.getElementById("view"), skip = (n) => n.nodeType === 1 && n.matches(".pen, .pens, .tip, svg, img, .sd, .haze, script");
   const kids = (el) => [...el.childNodes].filter((n) => (n.nodeType === 1 || (n.nodeType === 3 && n.data.trim())) && !skip(n));
   const seenBox = (b) => b.bottom > -60 && b.top < innerHeight + 60 && b.width > 0;
   const ruler = document.createRange();
@@ -448,9 +496,53 @@
   const rise = (el) => { if (el && !calm.matches) el.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "cubic-bezier(.2,.7,.2,1)" }); };
   const put = (u, v) => { here = u; page = v; root.lang = v.lang; document.title = v.title; view().innerHTML = v.html; mount(); };
   let page = { lang: root.lang, title: document.title, html: view().innerHTML };
+  /* Как в Telegram: прежняя страница уезжает, новая въезжает следом одной лентой. Шапка и поиск остаются на месте. */
+  const EASE = { duration: 480, easing: "cubic-bezier(.22,.75,.2,1)" };
+  const rows = () => new Map([...document.querySelectorAll(".side > ul > li > a")].map((a) => [a.pathname, a.getBoundingClientRect().top]));
+  function slide(u, v, place) {
+    const old = document.querySelector("main"), cols = document.querySelector(".cols"), side = document.querySelector(".side"), b = old.getBoundingClientRect(), was = rows(), to = [...was.keys()];
+    const way = to.indexOf(u) >= to.indexOf(path()) ? 1 : -1, moves = !calm.matches;
+    if (moves) for (const a of old.getAnimations()) a.cancel();
+    const gone = document.createElement("div"), next = document.createElement("template"); next.innerHTML = v.html; gone.className = "gone"; gone.setAttribute("aria-hidden", "true"); gone.inert = true;
+    old.replaceWith(next.content.querySelector("main")); document.querySelector(".toc").replaceWith(next.content.querySelector(".toc"));
+    const top = side.scrollTop; side.innerHTML = next.content.querySelector(".side").innerHTML; side.scrollTop = top;
+    document.querySelector(".top .lang").setAttribute("href", next.content.querySelector(".lang").getAttribute("href"));
+    root.lang = v.lang; document.title = v.title;
+    if (window.docsPath) window.docsAt(u); else { here = u; page = v; }
+    mount(); hold = 0; place();
+    if (!moves) return Promise.resolve();
+    hold = performance.now() + 3000; /* пока едет, подраздел слева не пересчитываем */
+    const main = document.querySelector("main"), far = innerHeight * way;
+    Object.assign(old.style, { position: "absolute", left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, margin: 0 });
+    gone.append(old); document.body.append(gone); cols.classList.add("sliding");
+    const n = main.getBoundingClientRect(); main.style.clipPath = `inset(${Math.max(0, -n.top)}px -60px ${Math.max(0, n.bottom - innerHeight)}px)`; /* только то, что на экране: полосы не перекрываются */
+    gone.animate([{ transform: "none" }, { transform: `translateY(${-far}px)` }], { ...EASE, fill: "both" });
+    for (const a of document.querySelectorAll(".side > ul > li > a")) { const d = was.get(a.pathname) - a.getBoundingClientRect().top; if (d && !narrow.matches) a.parentNode.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], EASE); }
+    const subs = document.querySelector(".side .subs"); if (subs && !narrow.matches) subs.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, {}], EASE);
+    rise(document.querySelector(".toc"));
+    return main.animate([{ transform: `translateY(${far}px)` }, { transform: "none" }], EASE).finished.catch(() => {}).then(() => { gone.remove(); if (!main.isConnected || main.getAnimations().length) return; main.style.clipPath = ""; cols.classList.remove("sliding"); hold = 0; });
+  }
+  let trip = 0;
+  async function visit(u, id, y) { /* y: вернулись «назад» на прежнее место */
+    const mine = ++trip, back = y !== undefined; let v;
+    try { v = window.docsView ? window.docsView(u) : await load(u); } catch { location.href = u + (id ? `#${id}` : ""); return; }
+    if (mine !== trip) return;
+    land(); lift(); seek(false); drawer(false); if (!back) keep();
+    const done = slide(u, v, () => {
+      const el = id ? document.getElementById(id) : null;
+      scrollTo({ top: y ?? (el ? el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(root).scrollPaddingTop) : 0), behavior: "instant" });
+      const part = el?.closest("section"); if (part && y == null) mark(part.id); else look();
+    });
+    if (!back) { step++; try { history.pushState({ i: step, v: u }, "", window.docsPath ? undefined : u + (id ? `#${id}` : "")); } catch { /* в рамке без истории */ } window.goatcounter?.count?.({ path: u, title: v.title }); }
+    await done; if (mine === trip) { if (!id || back) look(); trace(id); }
+  }
+  window.docsVisit = visit;
+  const other = (a) => { const u = a?.pathname; return a && a.origin === location.origin && !a.target && !a.matches(".lang") && /^\/lucy\/docs\/(en\/)?([a-z]+\/)?$/.test(u) && u !== here && /\/en\//.test(u) === (root.lang === "en") ? u : null; };
   const swap = (change, y) => { const u = window.docsPath ?? here, v = page; tongue(change, y, () => (window.docsPath ? window.docsShow(u) : put(u, v))); };
   if (!window.docsPath) {
     pages.set(here, Promise.resolve(page));
+    for (const ev of ["pointerover", "touchstart"]) document.addEventListener(ev, (e) => { const u = other(e.target.closest?.("a")); if (u) load(u).catch(() => {}); }, { passive: true });
+    document.addEventListener("click", (e) => { const a = e.target.closest?.("a"), u = other(a); if (!u || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); visit(u, a.hash.slice(1)); });
     addEventListener("load", () => setTimeout(() => { const a = document.querySelector(".lang"); if (a) load(a.pathname).catch(() => {}); }, 800));
     document.addEventListener("click", async (e) => {
       const a = e.target.closest?.(".lang"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -523,7 +615,7 @@
     q.onfocus = () => seek(true); q.oninput = show;
     d.onmousedown = (e) => e.preventDefault(); /* курсор остаётся в поле */
     d.onmousemove = (e) => { const a = e.target.closest("a"), n = a ? [...d.querySelectorAll("li a")].indexOf(a) : sel; if (n !== sel) pick(n, true); };
-    d.onclick = (e) => { if (e.target.closest("a") && !e.ctrlKey && !e.metaKey) setTimeout(() => seek(false)); };
+    d.onclick = (e) => { if (e.target.closest("a") && !e.ctrlKey && !e.metaKey) { want = d.pens(e.target.closest("a")); setTimeout(() => seek(false)); } };
     q.onkeydown = (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); pick(sel + 1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); pick(sel - 1); }

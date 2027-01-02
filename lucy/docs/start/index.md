@@ -112,17 +112,41 @@ Lucy сама проведёт вас по шагам. Это занимает �
 | Раздел | Что это |
 |---|---|
 | Главная | Включить микрофон, последняя фраза и подсказки |
-| Быстрые команды | Программы, игры, папки и сайты, которые Lucy открывает |
-| Сценарии | Много действий одной фразой, интеграции и окна программ |
-| ИИ | Ответы на любые вопросы |
-| Заметки | Всё, что вы просили запомнить |
-| Компьютер | Музыка, поиск, команды Windows, виджет и история запросов |
-| Макросы | Клавиши в играх по одному слову |
-| Настройки | Имя, микрофон, голос, персонаж, телефон и умный дом |
+| [Быстрые команды](https://kiyo-co.com/lucy/docs/commands/) | Программы, игры, папки и сайты, которые Lucy открывает |
+| [Сценарии](https://kiyo-co.com/lucy/docs/scenarios/) | Много действий одной фразой, [интеграции](https://kiyo-co.com/lucy/docs/scenarios/#scenario-press) и [окна программ](https://kiyo-co.com/lucy/docs/commands/#app-windows) |
+| [ИИ](https://kiyo-co.com/lucy/docs/ai/) | Ответы на любые вопросы |
+| [Заметки](https://kiyo-co.com/lucy/docs/notes/) | Всё, что вы просили запомнить |
+| [Компьютер](https://kiyo-co.com/lucy/docs/computer/) | [Музыка](https://kiyo-co.com/lucy/docs/music/), [поиск](https://kiyo-co.com/lucy/docs/computer/#pc-search), [команды Windows](https://kiyo-co.com/lucy/docs/computer/#pc-commands), [виджет](https://kiyo-co.com/lucy/docs/widget/) и [история запросов](https://kiyo-co.com/lucy/docs/computer/#pc-history) |
+| [Макросы](https://kiyo-co.com/lucy/docs/macros/) | Клавиши в играх по одному слову |
+| Настройки | [Имя](https://kiyo-co.com/lucy/docs/voice/#the-name), [микрофон](https://kiyo-co.com/lucy/docs/voice/#hear-better), [голос](https://kiyo-co.com/lucy/docs/voice/#reply-voice), [персонаж](https://kiyo-co.com/lucy/docs/start/#look), [телефон](https://kiyo-co.com/lucy/docs/phone/) и [умный дом](https://kiyo-co.com/lucy/docs/phone/#home-yandex) |
 
 Искать руками не обязательно. Спросите Lucy: «где поменять голос», и она откроет нужное место.
 
 Где найти: Настройки
+
+## Тема и цвет Lucy
+
+Где найти: Настройки → Другое → Оформление
+
+#### Оформление
+
+По умолчанию: Как в Windows.
+
+Светлое или тёмное окно Lucy. «Как в Windows» меняется вместе с системой.
+
+#### Фон окна
+
+По умолчанию: Монохром.
+
+Чёрно-белый «Монохром» или Mica, которая берёт оттенок ваших обоев. Mica Alt плотнее.
+
+#### Цвет Lucy
+
+Цвет кнопок и переключателей. В «Монохроме» не меняется.
+
+#### Менять цвет персонажа
+
+Персонаж и окно команды берут тот же цвет.
 
 ## Запуск вместе с Windows
 

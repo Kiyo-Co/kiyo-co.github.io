@@ -131,7 +131,7 @@ x-l { position: absolute; white-space: pre; line-height: normal; pointer-events:
 .bare .side { opacity: 0; visibility: hidden; transform: translateX(-24px); }
 
 /* текст */
-main { min-width: 0; max-width: 760px; width: 100%; margin: 0 auto; padding: 48px 0 96px; }
+main { position: relative; min-width: 0; max-width: 760px; width: 100%; margin: 0 auto; padding: 48px 0 96px; }
 h1 { font-size: clamp(2.5rem, 7vw, 3.75rem); letter-spacing: -.035em; line-height: 1.05; }
 .lead { margin-top: 16px; font-size: clamp(1.125rem, 2.2vw, 1.3125rem); line-height: 1.45; color: var(--soft); text-wrap: pretty; }
 .meta { margin-top: 16px; font-size: .875rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 20px; }
@@ -243,7 +243,7 @@ a.path, a.go { user-select: text; -webkit-user-select: text; -webkit-user-drag: 
 .foot a { color: var(--muted); } .foot a:hover { color: var(--text); text-decoration: none; }
 
 /* ответы поиска под полем */
-.sd { position: absolute; top: 46px; right: 0; width: min(480px, 42vw); max-height: min(560px, calc(var(--seen, 100dvh) - 72px)); display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; background: rgb(var(--glass) / .72); line-height: 1.5; overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .25s var(--ease), visibility .2s; }
+.sd { position: absolute; top: 46px; right: 0; width: min(480px, 42vw); max-height: min(680px, calc(var(--seen, 100dvh) - 72px)); display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; background: rgb(var(--glass) / .72); line-height: 1.5; overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .25s var(--ease), visibility .2s; }
 .seek .sd { opacity: 1; visibility: visible; transform: none; }
 .sd ul { list-style: none; margin: 0; padding: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; } .sd ul:empty { display: none; }
 .sd li a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--text); }
@@ -251,6 +251,7 @@ a.path, a.go { user-select: text; -webkit-user-select: text; -webkit-user-drag: 
 .sd li b { display: block; font-weight: 600; font-size: 1rem; }
 .sd li span { display: block; font-size: .875rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sd mark { background: var(--mark); color: inherit; border-radius: 3px; }
+.sd .maybe { padding: 14px 12px 6px; font-size: .8125rem; font-weight: 600; color: var(--muted); } .sd li:not(.maybe) + .maybe { margin-top: 8px; border-top: 1px solid var(--line); }
 .sd .none { padding: 28px 18px; color: var(--muted); text-align: center; }
 .sd .none[hidden] { display: none; }
 /* линия от руки */
@@ -259,6 +260,10 @@ a.path, a.go { user-select: text; -webkit-user-select: text; -webkit-user-drag: 
 h2 .pen { top: calc(100% - 1px); }
 .cmd td:first-child .pen { display: block; margin: 0; top: calc(100% - 4px); }
 .pen svg { display: block; overflow: visible; }
+.pens { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; color: var(--text); transition: opacity .25s; } .pens svg { position: absolute; overflow: visible; }
+/* переход на другую страницу: прежняя уезжает в .gone, под шапку */
+.gone { position: fixed; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; will-change: transform; }
+.sliding { overflow-y: clip; } .sliding > main { will-change: transform; }
 
 @media (max-width: 1180px) { .cols { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; } .toc { display: none; } .side { width: 200px; } .bare .cols { grid-template-columns: 0 minmax(0, 1fr); } }
 @media (max-width: 860px) {

@@ -144,17 +144,41 @@ The main sections are on the left in Lucy's window. Here is what each one holds.
 | Section | What it is |
 |---|---|
 | Home | The microphone switch, your last phrase and tips |
-| Quick commands | Apps, games, folders and sites Lucy opens |
-| Scenarios | Many actions from one phrase, integrations and app windows |
-| AI | Answers to any question |
-| Notes | Everything you asked her to remember |
-| Computer | Music, search, Windows commands, widget and request history |
-| Macros | Keys in games from a single word |
-| Settings | Name, microphone, voice, character, phone and smart home |
+| [Quick commands](https://kiyo-co.com/lucy/docs/en/commands/) | Apps, games, folders and sites Lucy opens |
+| [Scenarios](https://kiyo-co.com/lucy/docs/en/scenarios/) | Many actions from one phrase, [integrations](https://kiyo-co.com/lucy/docs/en/scenarios/#scenario-press) and [app windows](https://kiyo-co.com/lucy/docs/en/commands/#app-windows) |
+| [AI](https://kiyo-co.com/lucy/docs/en/ai/) | Answers to any question |
+| [Notes](https://kiyo-co.com/lucy/docs/en/notes/) | Everything you asked her to remember |
+| [Computer](https://kiyo-co.com/lucy/docs/en/computer/) | [Music](https://kiyo-co.com/lucy/docs/en/music/), [search](https://kiyo-co.com/lucy/docs/en/computer/#pc-search), [Windows commands](https://kiyo-co.com/lucy/docs/en/computer/#pc-commands), [widget](https://kiyo-co.com/lucy/docs/en/widget/) and [request history](https://kiyo-co.com/lucy/docs/en/computer/#pc-history) |
+| [Macros](https://kiyo-co.com/lucy/docs/en/macros/) | Keys in games from a single word |
+| Settings | [Name](https://kiyo-co.com/lucy/docs/en/voice/#the-name), [microphone](https://kiyo-co.com/lucy/docs/en/voice/#hear-better), [voice](https://kiyo-co.com/lucy/docs/en/voice/#reply-voice), [character](https://kiyo-co.com/lucy/docs/en/start/#look), [phone](https://kiyo-co.com/lucy/docs/en/phone/) and [smart home](https://kiyo-co.com/lucy/docs/en/phone/#home-yandex) |
 
 You don't have to look for it yourself. Ask Lucy “where do I change the voice” and she opens the right place.
 
 Where: Settings
+
+### Lucy's theme and color
+
+Where: Settings → Other → Theme
+
+##### Theme
+
+Default: Same as Windows.
+
+A light or dark Lucy window. “Same as Windows” follows the system.
+
+##### Window background
+
+Default: Monochrome.
+
+Black and white Monochrome, or Mica, which picks up the tint of your wallpaper. Mica Alt is denser.
+
+##### Lucy color
+
+The color of buttons and switches. It doesn't change in Monochrome.
+
+##### Recolor the character
+
+The character and the command window take the same color.
 
 ### Starting with Windows
 
