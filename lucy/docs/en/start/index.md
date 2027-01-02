@@ -118,35 +118,11 @@ The main sections are on the left in Lucy's window. Here is what each one holds.
 | [Notes](https://kiyo-co.com/lucy/docs/en/notes/) | Everything you asked her to remember |
 | [Computer](https://kiyo-co.com/lucy/docs/en/computer/) | [Music](https://kiyo-co.com/lucy/docs/en/music/), [search](https://kiyo-co.com/lucy/docs/en/computer/#pc-search), [Windows commands](https://kiyo-co.com/lucy/docs/en/computer/#pc-commands), [widget](https://kiyo-co.com/lucy/docs/en/widget/) and [request history](https://kiyo-co.com/lucy/docs/en/computer/#pc-history) |
 | [Macros](https://kiyo-co.com/lucy/docs/en/macros/) | Keys in games from a single word |
-| Settings | [Name](https://kiyo-co.com/lucy/docs/en/voice/#the-name), [microphone](https://kiyo-co.com/lucy/docs/en/voice/#hear-better), [voice](https://kiyo-co.com/lucy/docs/en/voice/#reply-voice), [character](https://kiyo-co.com/lucy/docs/en/start/#look), [phone](https://kiyo-co.com/lucy/docs/en/phone/) and [smart home](https://kiyo-co.com/lucy/docs/en/phone/#home-yandex) |
+| Settings | [Name](https://kiyo-co.com/lucy/docs/en/voice/#the-name), [microphone](https://kiyo-co.com/lucy/docs/en/voice/#hear-better), [voice](https://kiyo-co.com/lucy/docs/en/voice/#reply-voice), [character](https://kiyo-co.com/lucy/docs/en/look/#character), [phone](https://kiyo-co.com/lucy/docs/en/phone/) and [smart home](https://kiyo-co.com/lucy/docs/en/phone/#home-yandex) |
 
 You don't have to look for it yourself. Ask Lucy “where do I change the voice” and she opens the right place.
 
 Where: Settings
-
-## Lucy's theme and color
-
-Where: Settings → Other → Theme
-
-#### Theme
-
-Default: Same as Windows.
-
-A light or dark Lucy window. “Same as Windows” follows the system.
-
-#### Window background
-
-Default: Monochrome.
-
-Black and white Monochrome, or Mica, which picks up the tint of your wallpaper. Mica Alt is denser.
-
-#### Lucy color
-
-The color of buttons and switches. It doesn't change in Monochrome.
-
-#### Recolor the character
-
-The character and the command window take the same color.
 
 ## Starting with Windows
 
@@ -160,7 +136,89 @@ Lucy starts in the tray with no window and listens right away.
 
 Who it's for: almost everyone: otherwise you have to open Lucy yourself.
 
+#### Move startup apps to Lucy
+
+Lucy opens your Windows startup apps herself: minimized and half a minute later, so the PC starts faster. It works if Lucy starts with Windows. “Return to Windows” undoes it.
+
+Who it's for: if your PC takes long to start.
+
 Closing the window doesn't turn Lucy off, she stays in the tray and keeps listening. To quit, right-click the tray icon and choose “Exit”.
+
+## Language, city and currency
+
+Where: Settings → Other
+
+#### Display language
+
+Russian or English. Changes the text in Lucy.
+
+#### City
+
+So you can ask “what's the weather” without naming the city.
+
+#### Your currency
+
+Default: US dollar.
+
+Lucy converts to it when you ask for a rate: dram, ruble, dollar, euro, tenge, hryvnia, Belarusian ruble, lari, yuan, pound or lira.
+
+## Safe mode
+
+Where: Settings → Other → Safe mode
+
+For when Lucy crashes or won't start. After two crashes in a row she opens in it by herself: no widget, graphics card or plugins.
+
+#### Restart in safe mode
+
+Restarts Lucy in safe mode. “Restart normally” brings everything back.
+
+#### What to keep on
+
+Turn parts on one at a time to see which one causes trouble.
+
+## Feedback and reports
+
+Where: Settings → Other
+
+#### Feedback button
+
+An icon under Lucy's reply: press it if the reply was wrong. Nothing is sent until you do.
+
+#### Ask whether to send a request to the developers
+
+Default: Off.
+
+When Lucy can't do something she asks “Send to the developers?”. If you say yes, that phrase, the reply and the Lucy version are sent.
+
+#### Send error reports
+
+Sends the error text and the last lines of the log. Your phrases, name, voice and keys aren't in it.
+
+#### Report a problem
+
+Write to us right from Lucy, the log is attached for you.
+
+#### Help improve name recognition
+
+Default: Off.
+
+With your consent, short clips of the name, about 2 seconds, go to Kiyo Co. for training. Ages 16+. “Delete my recordings” erases them.
+
+## About and news
+
+Where: About → Other → Info
+
+#### Info
+
+Lucy's version and details that help when you write to support.
+
+#### Replay intro
+
+Goes through the first-launch steps again. Your settings stay.
+
+#### What's new in this update
+
+Changes version by version, with “Past updates” below. “Read aloud” tells them by voice.
 
 ## Common problems
 

@@ -46,6 +46,8 @@ You can also pick one by one in “Choose what to turn off”:
 | Name only | Less work for the processor |
 | Memory saver | Up to 500 MB of memory. The first command after a pause takes a second longer |
 | Light recognition | Up to 650 MB of memory |
+| No background hearing helpers | Turns off the clap, gamepad, “Watch a movie with me” and words without the name |
+| No noise or echo cancelling | Less work for the processor, but Lucy hears worse in noise |
 | Text replies | Up to 200 MB of memory |
 
 #### What Lucy uses

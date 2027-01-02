@@ -68,6 +68,25 @@ Every command can be turned off. Next to it are the keys it presses and a warnin
 
 Off at the start: close window, turning on Magnifier and Narrator, HDR, emptying the recycle bin and temp files, signing out of Windows, Game Bar recording and AI rewriting of selected text. Turn on what you need.
 
+| Group | What's inside |
+|---|---|
+| Desktop | Show desktop, virtual desktops |
+| Windows | Alt+Tab, minimize, maximize, other monitor |
+| Start and search | The Start menu and Windows search |
+| Windows apps | File Explorer, Task Manager and others |
+| Windows panels | Notifications, projector, second screen |
+| Screenshots and recording | Screenshots, recording and clips |
+| Text and clipboard | Copy, paste, clipboard, emoji |
+| Language and keys | Keyboard layout and “press …” |
+| Browser | Tabs, incognito, zoom, reload |
+| Accessibility | Magnifier, Narrator, on-screen keyboard |
+| System | Bluetooth, Wi-Fi, brightness, HDR, recycle bin |
+| Power | Shut down, restart, sleep, lock the PC |
+| Sound and music | Volume, pause, track, like |
+| Instant answers | Coin, dice, dates, unit and time zone conversion |
+
+All the phrases with examples are in Lucy too: Computer → Main → What you can say.
+
 ## Timers and quick answers
 
 ### Time

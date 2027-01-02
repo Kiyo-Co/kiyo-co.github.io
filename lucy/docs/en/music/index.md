@@ -441,15 +441,33 @@ Lucy shows lyrics in time with the song, karaoke style. Lyrics come from the ope
 
 Default: Off.
 
-Shows the current line in the widget. “As the main line” puts it in place of the song title.
+Shows the current line in the widget.
 
 #### Big on screen (Beta)
 
 Default: Off.
 
-Shows the line in big letters over all windows. Choose the place, bottom or top, and a text size from 18 to 72.
+Shows the line in big letters over all windows.
 
 Who it's for: if you like to sing along.
+
+#### As the main line
+
+Default: Off.
+
+In the widget the lyric takes the place of the song title.
+
+#### Where on screen
+
+Default: Bottom.
+
+Bottom or top.
+
+#### Text size
+
+Default: 34.
+
+From 18 to 72.
 
 #### Line style
 

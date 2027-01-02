@@ -31,6 +31,10 @@ There are two free ways: a key from an online service or AI right on your PC.
 2. Press “Get a key”. The site opens, sign in.
 3. Copy the key. Lucy fills it in and checks it herself.
 
+#### API key
+
+The key stays on this PC only.
+
 | Service | What it is |
 |---|---|
 | Gemini | Free, for ages 18+ and not in every country |
@@ -45,6 +49,12 @@ Works without the internet, a key or an account, and your questions stay here. L
 
 1. Open “AI on this PC”.
 2. Find the model marked “Best for your PC” and press “Download”.
+
+#### Server address
+
+If a model already runs in another app, such as LM Studio, enter its address.
+
+Who it's for: if you already have your own server.
 
 #### Free video memory in games
 

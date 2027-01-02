@@ -46,6 +46,12 @@ Example: “Lucy, open Steam” in one breath. Steam opens, no need to wait for 
 
 Where: Settings → Microphone
 
+#### Listen to microphone
+
+Default: On.
+
+The main hearing switch. When it's off Lucy hears nothing, not even her name.
+
 1. Choose the right microphone. If it's unplugged, Lucy waits until it's back.
 2. Stay silent and watch “Microphone level”. If it's bright in silence, the microphone picks up other sound.
 3. Press “Train name recognition” and say the name 8 times the way you usually do. Everyone who calls her should record.
@@ -73,6 +79,52 @@ Who it's for: if you listen through speakers.
 #### What I heard
 
 Recent phrases as Lucy understood them. Use “That was the name” and “Wasn't me” to correct her.
+
+#### Keep recent phrases even when this page is closed
+
+Default: 5.
+
+How many phrases to keep: 3, 5, 10 or none.
+
+### Teaching your words
+
+#### Train “stop” recognition
+
+Record “stop” words so speech cuts off at once.
+
+#### Teach my own words
+
+Volume and music commands get “Teach” and “Didn't say it” buttons: record how you say them.
+
+#### Add a variant as text
+
+If “What I heard” shows another word instead of the name, type it in and Lucy will respond to it.
+
+#### Learned variants
+
+Words Lucy takes for her name. Remove the wrong ones.
+
+#### Learned phrases
+
+Phrases you taught her. “Forget” removes any of them.
+
+#### Hearing check
+
+Uses your recordings to see how often Lucy hears the name and how often she's wrong.
+
+### Speech model
+
+#### Language and speech model
+
+Default: Russian and English.
+
+The model Lucy understands speech with. “Russian and English” suits almost everyone, it's the most accurate and the lightest. Under “Other languages and models” there are Russian uncompressed, Russian small, English, 25 languages and Multilingual by OpenAI.
+
+#### Speech recognition device
+
+Default: CPU.
+
+On the processor or the graphics card. The processor is better for gaming: the graphics card stays free.
 
 ### Noise and speakers
 
@@ -132,6 +184,14 @@ Default: Normal.
 
 Not obeying you: Soft. Obeying others: Strict.
 
+#### Add voice
+
+Records another person's voice. A voice model is downloaded once for this. “Listening to this voice” can be turned off for each person.
+
+#### What to call you
+
+What Lucy calls the owner of this voice.
+
 #### Own phrases
 
 Default: Empty.
@@ -147,6 +207,14 @@ Families sharing one PC.
 Where: Settings → No name
 
 Short commands can work without the name. Say just the command: “pause” works, “pause it, I'm stepping away” doesn't. AI questions always need the name.
+
+#### Words without the name (Beta)
+
+Default: Off.
+
+Lucy always hears “louder” and “quieter”, and “next” and “back” while music plays. A separate small network handles them, so the response is almost instant.
+
+### Command groups
 
 #### Macros
 
@@ -214,6 +282,12 @@ Default: Off.
 
 Two claps or snaps instead of the name. They can make Lucy listen, pause music or run your command.
 
+#### Clap sensitivity
+
+Default: Normal.
+
+High hears even a soft snap, Low only a loud clap.
+
 #### Gamepad push-to-talk
 
 Default: Off.
@@ -254,27 +328,33 @@ Who it's for: if you stay up while others sleep.
 
 Cuts off speech, an AI answer or a scenario at once. If it isn't set, Ctrl+Alt+Backspace works while Lucy is busy.
 
-### Sounds
+#### Voice volume
 
-#### Sounds
+Default: Normal.
+
+Quieter, normal or louder. The PC volume doesn't change.
+
+#### Stress and «ё»
+
+The Russian voice puts stress by meaning. Needs a 38 MB download.
+
+#### Stop key ends listening
 
 Default: On.
 
-Short sounds for the name, a finished command, an error and a timer.
+If Lucy started listening by mistake, the Stop shortcut ends it.
 
-#### Sound theme
+### Which voices there are
 
-Changes all sounds at once. You can also change each one.
+| Pack | Who's in it |
+|---|---|
+| Russian voices | Vera, Anna, Maria, Dmitry, Alexey |
+| Russian voices: Sveta and Masha | Sveta and Masha |
+| Russian voices: Olga, Artyom and 8 more | Ten voices in one pack |
+| English voices | American and British |
+| Old English voices | From past versions, pick or delete them |
 
-#### Where Lucy plays
-
-Default: Same as Windows.
-
-The device for Lucy's voice and sounds.
-
-Example: You stream and choose headphones. Only you hear Lucy.
-
-Streamers.
+Lucy's short sounds and choosing headphones: [Sounds](https://kiyo-co.com/lucy/docs/en/sounds/).
 
 ## How Lucy understands you
 
@@ -298,6 +378,20 @@ Who it's for: if you think mid-sentence.
 Default: On.
 
 If a command isn't clear, Lucy offers two or three similar ones. Say “the first one” or click.
+
+#### “Say it again” hint
+
+Default: On.
+
+If Lucy almost caught the name, a hint shows up next to the character.
+
+#### “No, I said …”
+
+Default: On.
+
+Correct her by voice and Lucy does the right thing and remembers the fix.
+
+Example: “Lucy, open Steam” and she hears “stem”. “No, I said Steam”. Steam opens, and next time she gets it right away.
 
 #### Remembers what you're talking about
 

@@ -42,6 +42,18 @@ What the widget is made of. Each part can be hidden separately.
 
 Hide parts if the taskbar is crowded.
 
+#### Second line
+
+Default: On.
+
+The artist under the song title.
+
+#### Character
+
+Default: On.
+
+A small Lucy character in the widget.
+
 #### Like, dislike and shuffle buttons
 
 Default: Off.
@@ -108,6 +120,36 @@ Default: On.
 
 Shows a running timer next to the player instead of replacing it.
 
+#### Sleep timer
+
+Default: On.
+
+How long until the music stops.
+
+#### Words like voice typing
+
+Default: On.
+
+Your phrase appears word by word as you speak.
+
+#### Voice wave
+
+Default: On.
+
+While Lucy listens you see your voice as a wave, and dots in silence.
+
+#### Action instead of “Thinking…”
+
+Default: On.
+
+Shows what Lucy is doing, for example “Rolling the dice…”.
+
+#### Lively captions
+
+Default: On.
+
+Captions change every time and have some humor.
+
 ## Place and look
 
 Where: Computer → Widget
@@ -126,11 +168,73 @@ Smooth appearance and scrolling titles. Turn off on a slow PC.
 
 Who it's for: if your PC is slow.
 
+#### Offset
+
+Default: 0.
+
+Moves the widget away from the edge, up to 1200 pixels.
+
+#### Text width
+
+Default: 180.
+
+How much room the title takes, from 80 to 360.
+
+#### Style
+
+Default: Like Windows buttons.
+
+Like Windows buttons, No background, Glass or Artwork color.
+
+#### Border
+
+Default: On.
+
+A thin line around the widget.
+
+#### Button order
+
+Drag the buttons with the mouse. “Reset” brings back the usual order.
+
+#### Text animation
+
+Default: Dictation.
+
+How the text changes: Dictation, Scramble, Letter roll, Letter flip or Word highlight.
+
+#### Animation speed
+
+Default: 450 ms.
+
+The smaller the number, the faster the motion.
+
+### How long things stay
+
+#### Heard and reply
+
+Default: 8 s.
+
+How long Lucy's reply stays.
+
+#### Timer went off
+
+Default: 6 s.
+
+How long the finished timer stays.
+
+#### Hide after pause in
+
+Default: 1.5 s.
+
+Works when “Hide music when paused” is on.
+
+### For powerful PCs
+
 #### Work more precisely
 
 Default: Off.
 
-Updates the widget, lyrics and in-game animations more often. Motion is smoother but the PC works harder.
+Three switches: Widget, Song lyrics and Animations in games. Everything updates more often and moves more smoothly, but the PC works harder.
 
 For powerful PCs only.
 

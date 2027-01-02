@@ -20,6 +20,10 @@ At home the phone and PC talk over Wi-Fi. Elsewhere commands go over the interne
 
 There's no iPhone app yet. Open the code with the camera and the remote appears in the browser. It works only at home over Wi-Fi and the connection isn't protected, so use it only on your own home network.
 
+#### Browser remote
+
+The code for iPhone and phones without the app.
+
 ## What the remote can do
 
 | Tab | What it is |
@@ -78,6 +82,24 @@ Lucy controls lights, plugs and switches from the Yandex smart home app and Smar
 | “turn on the light”, “turn off the light” | Controls the lights |
 | “light to 30” | Changes the lights' brightness |
 | “run the movie scenario” | Runs a scenario from the Yandex app |
+
+#### Data center
+
+Smart Life only: Europe, America, China or India, the same as in your account.
+
+#### Scenes by name
+
+Default: On.
+
+Say the name of a scene from the Yandex app and it runs.
+
+Example: “Lucy, good night”. Runs the scene with that name.
+
+#### Station announces
+
+Default: Nothing.
+
+What the speaker says when a timer or reminder goes off: nothing, what happened, your own text or an Alice scene. In your text {что} becomes the event and {время} the time.
 
 #### Speaker directly (Beta)
 

@@ -180,7 +180,7 @@
     let best = 0;
     for (const w of list) {
       if (w === q) return full;
-      if (w.startsWith(q)) best = Math.max(best, full * 0.8);
+      if (w.startsWith(q)) best = Math.max(best, full * (q.length > 3 && w.length - q.length < 3 ? 0.9 : 0.8)); /* таймер, таймеры */
       else if (alike(w, q)) best = Math.max(best, full * (q.length > 4 && stem(w) === stem(q) ? 0.9 : 0.6)); /* то же слово в другом падеже */
       else if (typo && (near(q, w.slice(0, q.length)) || near(q, w))) best = Math.max(best, full * 0.3);
     }
@@ -193,7 +193,7 @@
   const best = (rate, n) => index.map((e, i) => ({ e, i, s: rate(e) })).filter((r) => r.s).sort((a, b) => b.s - a.s || a.i - b.i).filter((r, i, l) => i < 4 || r.s >= l[0].s * 0.35).slice(0, n).map((r) => r.e); /* слабые, когда хватает сильных, уходят в «Может, вы искали это» */
   function search(text) {
     const qs = asked(text); if (!qs.length) return index.filter((e) => e.top);
-    const all = (typo) => best((e) => { let sum = 0; for (const q of qs) { const s = score(e, q, typo); if (!s) return 0; sum += s; } return sum + (e.tw.length <= qs.length && qs.every((q) => weigh(q, e.tw, 1)) ? 2 : 0); }, 12); /* название целиком из этих слов ещё выше */
+    const all = (typo) => best((e) => { let sum = 0; for (const q of qs) { const s = score(e, q, typo); if (!s) return 0; sum += s; } return sum + (e.tw.length <= qs.length && qs.every((q) => weigh(q, e.tw, 1)) ? (e.top ? 2 : 0.5) : 0); }, 12); /* название целиком из этих слов ещё выше */
     const exact = all(false); return exact.length ? exact : all(true); /* опечатку прощаем, только когда без неё ничего нет */
   }
   /* «Может, вы искали это»: те же слова другими словами. Список общий с приложением, src/data/synonyms.json. */

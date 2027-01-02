@@ -28,7 +28,9 @@
 ## Docs
 
 - [Getting started](https://kiyo-co.com/lucy/docs/en/start/index.md): First launch, first command and where to find things in Lucy.
+- [Lucy's look](https://kiyo-co.com/lucy/docs/en/look/index.md): Theme, window background and color, the character, the clock, the command window and Home: everything you can make your own.
 - [Name and voice](https://kiyo-co.com/lucy/docs/en/voice/index.md): How to call Lucy so she hears you, which voice she answers with and what works without the name.
+- [Sounds](https://kiyo-co.com/lucy/docs/en/sounds/index.md): The sounds Lucy makes, how to change each one and how to switch headphones and speakers by voice.
 - [Quick commands](https://kiyo-co.com/lucy/docs/en/commands/index.md): How to open and close apps, games, folders and sites with your own words.
 - [Music](https://kiyo-co.com/lucy/docs/en/music/index.md): How Lucy plays and pauses music, what every switch does and which words to use.
 - [Scenarios](https://kiyo-co.com/lucy/docs/en/scenarios/index.md): One phrase runs many actions in order. Or the scenario starts by itself.
@@ -43,7 +45,9 @@
 ## Документация
 
 - [Начало работы](https://kiyo-co.com/lucy/docs/start/index.md): Первый запуск, первая команда и где что лежит в Lucy.
+- [Внешний вид Lucy](https://kiyo-co.com/lucy/docs/look/index.md): Тема, фон и цвет окна, персонаж, часы, окно команды и Главная: всё, что можно настроить под себя.
 - [Имя и голос](https://kiyo-co.com/lucy/docs/voice/index.md): Как звать Lucy, чтобы она слышала, каким голосом она отвечает и что работает без имени.
+- [Звуки](https://kiyo-co.com/lucy/docs/sounds/index.md): Какими звуками отвечает Lucy, как поменять каждый и как переключать наушники и колонки голосом.
 - [Быстрые команды](https://kiyo-co.com/lucy/docs/commands/index.md): Как открывать и закрывать программы, игры, папки и сайты своими словами.
 - [Музыка](https://kiyo-co.com/lucy/docs/music/index.md): Как Lucy включает и останавливает музыку, что делает каждый переключатель и какими словами её просить.
 - [Сценарии](https://kiyo-co.com/lucy/docs/scenarios/index.md): Одна фраза запускает много действий по порядку. Или сценарий начинается сам.

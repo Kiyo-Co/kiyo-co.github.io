@@ -32,6 +32,14 @@ An app, shortcut, folder, game or site can become a command.
 
 Even faster: drag an app, shortcut, folder or link onto Lucy's window and let go.
 
+#### Ready commands
+
+What Lucy can do from the start, nothing to add.
+
+#### Edit
+
+Changes the phrase, file or section of a card.
+
 #### Add another word for this app
 
 One app can have any number of words.
@@ -66,6 +74,10 @@ For each app you can choose how its window appears: full screen, minimized or in
 
 1. Choose an app and “In its own place”.
 2. Put the window where you like and press “Remember the place”.
+
+#### Add a program
+
+Pick one that's open now, one Lucy knows or any other.
 
 #### App windows
 
