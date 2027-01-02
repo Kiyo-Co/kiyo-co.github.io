@@ -263,6 +263,7 @@ h2 .pen { top: calc(100% - 1px); }
 .pens { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; color: var(--text); transition: opacity .25s; } .pens svg { position: absolute; overflow: visible; }
 /* переход на другую страницу: прежняя уезжает в .gone, под шапку */
 .gone { position: fixed; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; will-change: transform; }
+.seam { position: fixed; z-index: 1; height: 120px; margin-top: -60px; pointer-events: none; will-change: transform; background: linear-gradient(transparent, var(--bg) 42%, var(--bg) 58%, transparent); }
 .sliding { overflow-y: clip; } .sliding > main { will-change: transform; }
 
 @media (max-width: 1180px) { .cols { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; } .toc { display: none; } .side { width: 200px; } .bare .cols { grid-template-columns: 0 minmax(0, 1fr); } }

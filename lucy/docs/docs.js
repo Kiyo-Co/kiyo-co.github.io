@@ -501,7 +501,7 @@
   const rows = () => new Map([...document.querySelectorAll(".side > ul > li > a")].map((a) => [a.pathname, a.getBoundingClientRect().top]));
   function slide(u, v, place) {
     const old = document.querySelector("main"), cols = document.querySelector(".cols"), side = document.querySelector(".side"), b = old.getBoundingClientRect(), was = rows(), to = [...was.keys()];
-    const way = to.indexOf(u) >= to.indexOf(path()) ? 1 : -1, moves = !calm.matches;
+    const way = to.indexOf(u) >= to.indexOf(window.docsPath ?? here) ? 1 : -1 /* при «назад» адрес уже новый, поэтому откуда едем, смотрим по here */, moves = !calm.matches;
     if (moves) for (const a of old.getAnimations()) a.cancel();
     const gone = document.createElement("div"), next = document.createElement("template"); next.innerHTML = v.html; gone.className = "gone"; gone.setAttribute("aria-hidden", "true"); gone.inert = true;
     old.replaceWith(next.content.querySelector("main")); document.querySelector(".toc").replaceWith(next.content.querySelector(".toc"));
@@ -514,13 +514,17 @@
     hold = performance.now() + 3000; /* пока едет, подраздел слева не пересчитываем */
     const main = document.querySelector("main"), far = innerHeight * way;
     Object.assign(old.style, { position: "absolute", left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, margin: 0 });
-    gone.append(old); document.body.append(gone); cols.classList.add("sliding");
+    gone.append(old); document.body.append(gone);
+    const seam = document.createElement("div"); seam.className = "seam"; seam.setAttribute("aria-hidden", "true"); /* стык двух страниц: без него обрезанные строки наползают друг на друга */
+    Object.assign(seam.style, { left: `${b.left - 60}px`, width: `${b.width + 120}px`, top: way > 0 ? "100vh" : 0 }); document.body.append(seam); cols.classList.add("sliding");
     const n = main.getBoundingClientRect(); main.style.clipPath = `inset(${Math.max(0, -n.top)}px -60px ${Math.max(0, n.bottom - innerHeight)}px)`; /* только то, что на экране: полосы не перекрываются */
     gone.animate([{ transform: "none" }, { transform: `translateY(${-far}px)` }], { ...EASE, fill: "both" });
+    seam.animate([{ transform: "none" }, { transform: `translateY(${-far}px)` }], { ...EASE, fill: "both" });
+    seam.animate([{ opacity: 0 }, { opacity: 1, offset: 0.08 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], { duration: EASE.duration, fill: "both" });
     for (const a of document.querySelectorAll(".side > ul > li > a")) { const d = was.get(a.pathname) - a.getBoundingClientRect().top; if (d && !narrow.matches) a.parentNode.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], EASE); }
-    const subs = document.querySelector(".side .subs"); if (subs && !narrow.matches) subs.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, {}], EASE);
+    const subs = document.querySelector(".side .subs"); if (subs && !narrow.matches) subs.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, {}], { duration: 600 }) /* когда разделы уже разъехались, иначе надписи ложатся друг на друга */;
     rise(document.querySelector(".toc"));
-    return main.animate([{ transform: `translateY(${far}px)` }, { transform: "none" }], EASE).finished.catch(() => {}).then(() => { gone.remove(); if (!main.isConnected || main.getAnimations().length) return; main.style.clipPath = ""; cols.classList.remove("sliding"); hold = 0; });
+    return main.animate([{ transform: `translateY(${far}px)` }, { transform: "none" }], EASE).finished.catch(() => {}).then(() => { gone.remove(); seam.remove(); if (!main.isConnected || main.getAnimations().length) return; main.style.clipPath = ""; cols.classList.remove("sliding"); hold = 0; });
   }
   let trip = 0;
   async function visit(u, id, y) { /* y: вернулись «назад» на прежнее место */
