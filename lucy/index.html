@@ -82,7 +82,10 @@
   .btn.off { background: transparent; color: var(--muted); border: 1px solid var(--line); cursor: default; }
 
   /* hero */
-  .hero { padding-block: 6rem 2.5rem; text-align: center; }
+  .hero { position: relative; isolation: isolate; padding-block: 6rem 2.5rem; text-align: center; }
+  .hero::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: min(40rem, 110vw + 12rem); pointer-events: none;
+    background: radial-gradient(closest-side, rgba(139,108,255,.22), rgba(79,168,255,.07) 60%, transparent); animation: glow 1.6s .15s var(--ease) backwards; }
+  @keyframes glow { from { opacity: 0; transform: scale(.8); } }
   .hero .badge { display: inline-block; font-size: .8125rem; letter-spacing: .01em; color: #d2d2d7; border: 1px solid var(--line); border-radius: 980px; padding: 5px 14px; margin-bottom: 24px; }
   .film { margin: 64px auto 0; max-width: 1000px; border-radius: 24px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,.08);
           box-shadow: 0 2.5rem 7.5rem rgba(139,108,255,.14), 0 1rem 2.5rem rgba(0,0,0,.6); }
@@ -152,7 +155,7 @@
   /* reveal */
   .rv { opacity: 0; transform: translateY(32px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
   .rv.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .rv { transform: none; transition: opacity .4s ease; } .btn:active { transform: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } .rv { transform: none; transition: opacity .4s ease; } .btn:active { transform: none; } html { scroll-behavior: auto; } }
   :focus-visible { outline: 2px solid #5ac8fa; outline-offset: 3px; border-radius: 6px; }
 </style>
 <link rel="canonical" href="https://kiyo-co.com/lucy/">

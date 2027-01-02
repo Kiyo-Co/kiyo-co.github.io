@@ -38,10 +38,11 @@ nav .links a[aria-current] { color: var(--muted); }
 /* заголовок */
 .head { position: relative; padding-block: 6rem 4.5rem; text-align: center; }
 .head::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 26rem; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(139,108,255,.22), rgba(79,168,255,.07) 60%, transparent); }
+  background: radial-gradient(closest-side, rgba(139,108,255,.22), rgba(79,168,255,.07) 60%, transparent); animation: glow 1.6s .15s cubic-bezier(.2,.7,.2,1) backwards; }
+@keyframes glow { from { opacity: 0; transform: scale(.8); } }
+@media (prefers-reduced-motion: reduce) { .head::before { animation: none; } }
 h1, h2 { margin: 0; font-weight: 700; }
 h1 { font-size: clamp(1.75rem, 8.2vw, 4.5rem); letter-spacing: -.035em; line-height: 1.08; }
-.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
 .date { margin-top: 20px; font-size: .9375rem; color: var(--muted); }
 .lead { max-width: 760px; margin: 24px auto 0; font-size: clamp(1.0625rem, 2vw, 1.3125rem); line-height: 1.45; font-weight: 500; letter-spacing: -.01em; color: var(--soft); }
 
@@ -80,4 +81,4 @@ footer .si, footer .more { text-decoration: none; }
 :focus-visible { outline: 2px solid #5ac8fa; outline-offset: 3px; border-radius: 6px; }
 @media (prefers-reduced-transparency: reduce) { nav { background: #000; backdrop-filter: none; -webkit-backdrop-filter: none; } }
 @media (prefers-contrast: more) { nav { background: #000; border-bottom: 1px solid #fff; } nav::after { display: none; } .card p, .card ul, .lead { color: #fff; } }
-@media print { :root { --bg: #fff; --text: #000; --soft: #000; --muted: #444; } nav, footer { display: none; } .grad { color: #000; background: none; } }
+@media print { :root { --bg: #fff; --text: #000; --soft: #000; --muted: #444; } nav, footer { display: none; } }

@@ -279,9 +279,14 @@
   /* Пришли из поиска: ручка подчёркивает найденные слова и через 3 секунды уходит тем же ходом. */
   let pens = null;
   const lift = () => { const p = pens; pens = null; if (!p) return; clearTimeout(p.timer); p.box.style.opacity = 0; setTimeout(() => p.box.remove(), 250); };
+  /* Пришли по ссылке из текста или новостей: та же ручка подчёркивает заголовок, с которого начинать читать. */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.("main a[href]"), h = a?.getAttribute("href") ?? "";
+    if (a && !a.closest(".pages") && !/\.txt$/.test(h) && /^(\/lucy\/docs\/|#)/.test(h)) want = { id: h.split("#")[1] ?? "", words: [] };
+  }, true);
   function trace(id) {
-    const w = want; want = null; lift(); if (!w || w.id !== id) return;
-    const el = document.getElementById(id), main = document.querySelector("main"); if (!el || !main) return;
+    const w = want; want = null; lift(); if (!w || w.id !== (id || "")) return;
+    const main = document.querySelector("main"), el = id ? document.getElementById(id) : main?.querySelector("h1"); if (!el || !main) return;
     const found = [], deep = el.matches("section") ? 3 : 6, walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     for (let n; (n = walk.nextNode()) && found.length < deep;) {
       if (n.parentElement.closest(".def, .beta, .tip, .go, .pen, thead, svg")) continue;
@@ -294,7 +299,7 @@
     const range = document.createRange(), home = main.getBoundingClientRect(), all = [];
     const add = () => { for (const b of range.getClientRects()) if (b.width > 3) all.push(b); };
     for (const f of found.slice(0, deep)) { range.setStart(f.n, f.from); range.setEnd(f.n, f.to); add(); }
-    if (!all.length) { const t = el.matches("h3") ? el : el.querySelector(":scope > h2 .t, h4 .t, td span"); if (!t) return; range.selectNodeContents(t); add(); }
+    if (!all.length) { const t = el.matches("h1, h3") ? el : el.querySelector(":scope > h2 .t, h4 .t, td span"); if (!t) return; range.selectNodeContents(t); add(); }
     const box = document.createElement("div"); box.className = "pens"; box.setAttribute("aria-hidden", "true");
     box.innerHTML = all.map((b) => { const wide = Math.max(18, b.width); return `<svg style="left:${(b.left - home.left).toFixed(1)}px;top:${(b.bottom - home.top - (b.height > 30 ? 7 : 4)).toFixed(1)}px" width="${wide}" height="14" viewBox="0 0 ${wide} 14" fill="none" stroke="currentColor" stroke-width="${b.height > 30 ? 2.6 : 2}" stroke-linecap="round"><path d="${pen(wide)}"/></svg>`; }).join("");
     main.append(box); const mine = pens = { box, timer: 0 };
