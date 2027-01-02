@@ -155,11 +155,16 @@ html:not(.win) a.path { pointer-events: none; }
 .path .tip { display: none; }
 .win a.path { position: relative; }
 .win a.path:hover { text-decoration: none; }
-/* Плашка рисунком (build.py, tip_svg) и всегда своим слоем: выезжает вправо, чёткость в движении и в покое одна.
-   Место до целого пикселя ставит docs.js, иначе Firefox в конце доводит её рывком. */
-.win a.path .tip { display: block; position: absolute; left: calc(100% + 8px); top: calc(50% - 21px); color: var(--text); pointer-events: none; will-change: transform, opacity;
-  transform: translateX(-10px); opacity: 0; visibility: hidden; transition: transform .35s var(--ease), opacity .2s, visibility .2s; }
-.win a.path:hover .tip, .win a.path:focus-visible .tip { transform: none; opacity: 1; visibility: visible; }
+/* Выезжает и чуть доворачивается. Сдвиг и наклон считаются числами (--tx, --ta), поэтому каждый кадр рисуется так же чётко, как покой:
+   обычный переход transform растягивал бы готовую картинку. Место до целого пикселя ставит docs.js. */
+@property --tx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --ta { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.win a.path .tip { display: block; position: absolute; left: calc(100% + 12px); top: calc(50% - 15px); color: var(--text); pointer-events: none; user-select: none; -webkit-user-select: none; will-change: opacity; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.win a.path .tip i { display: block; position: relative; padding: 5px 15px; line-height: 20px; font-style: normal; font-weight: 500; white-space: nowrap; --tx: -10px; --ta: 1deg; transform: translateX(var(--tx)) rotate(var(--ta)); transition: --tx .35s var(--ease), --ta .35s var(--ease); }
+.win a.path .tip svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--bg); stroke: currentColor; stroke-width: 1.1; }
+.win a.path .tip span { position: relative; }
+.win a.path:hover .tip, .win a.path:focus-visible .tip { opacity: 1; visibility: visible; }
+.win a.path:hover .tip i, .win a.path:focus-visible .tip i { --tx: 0px; --ta: -2.5deg; }
 /* путь можно выделить и скопировать, как обычный текст */
 a.path, a.go { user-select: text; -webkit-user-select: text; -webkit-user-drag: none; }
 .win .go { display: inline-flex; line-height: 22px; align-items: center; gap: 6px; margin-top: 8px; font-size: .875rem; color: var(--muted); text-decoration: none; transition: color .2s; }
